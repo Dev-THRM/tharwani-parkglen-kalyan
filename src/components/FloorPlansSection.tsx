@@ -70,7 +70,8 @@ export function FloorPlansSection({ onEnquire }: FloorPlansSectionProps) {
         </div>
 
         {/* Selected Plan Showcase Card */}
-        <div className="mt-10 rounded-3xl border-2 border-[#dfd3be] bg-white overflow-hidden shadow-[0_24px_64px_rgba(13,32,22,0.1)]">
+        <Reveal delay={0.1}>
+          <div className="mt-10 rounded-3xl border-2 border-[#dfd3be] bg-white overflow-hidden shadow-[0_24px_64px_rgba(13,32,22,0.1)]">
           <AnimatePresence mode="wait">
             <motion.div
               key={selected.id}
@@ -159,7 +160,8 @@ export function FloorPlansSection({ onEnquire }: FloorPlansSectionProps) {
               </div>
             </motion.div>
           </AnimatePresence>
-        </div>
+          </div>
+        </Reveal>
 
         {/* All 3 Typologies Compact Summary Strip */}
         <Reveal delay={0.14}>

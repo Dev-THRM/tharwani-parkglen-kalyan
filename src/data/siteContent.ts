@@ -36,13 +36,14 @@ export const NAV_LINKS = [
   { label: 'Amenities', href: '#amenities' },
   { label: 'Floor Plans', href: '#floor-plans' },
   { label: 'Location', href: '#location' },
+  { label: 'Blogs', href: '#blogs' },
   { label: 'FAQs', href: '#faqs' },
-  { label: 'Contact Us', href: '#contact' },
+  { label: 'Contact', href: '#contact' },
 ];
 
 export const HERO_STATS = [
   { value: 5.19, decimals: 2, suffix: ' Acres', label: 'Lush Land Parcel' },
-  { value: 425, decimals: 0, suffix: '', label: 'Villa Residences' },
+  { value: 425, decimals: 0, suffix: '', label: 'Total Units' },
   { value: 35, decimals: 0, suffix: '+', label: 'Curated Amenities' },
   { value: 2031, decimals: 0, suffix: '', label: 'Possession · June', noComma: true },
 ];

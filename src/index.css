@@ -19,9 +19,10 @@
   --color-slate-body: #4e5852;
   --color-slate-muted: #5b635d;
 
-  /* Crisp bundled webfonts — Montserrat headings & Lato body */
-  --font-serif: "Montserrat", "Lato", -apple-system, BlinkMacSystemFont, sans-serif;
+  /* Clean unified Lato typography + distinct Montserrat navbar */
+  --font-serif: "Lato", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   --font-sans: "Lato", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-nav: "Montserrat", "Lato", sans-serif;
 }
 
 @layer base {
@@ -88,7 +89,7 @@ html.lenis body {
   background: linear-gradient(
     112deg,
     transparent 0%,
-    rgba(255, 255, 255, 0.36) 50%,
+    rgba(255, 255, 255, 0.16) 50%,
     transparent 100%
   );
   transform: skewX(-20deg);
@@ -177,6 +178,61 @@ html.lenis body {
 }
 
 .animate-marquee:hover {
+  animation-play-state: paused;
+}
+
+/* Dual-row opposing image marquee (Agilitas-inspired) */
+@keyframes marquee-left {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes marquee-right {
+  0% {
+    transform: translate3d(-50%, 0, 0);
+  }
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.marquee-mask {
+  -webkit-mask-image: linear-gradient(
+    90deg,
+    transparent 0%,
+    #000 7%,
+    #000 93%,
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    90deg,
+    transparent 0%,
+    #000 7%,
+    #000 93%,
+    transparent 100%
+  );
+}
+
+.animate-img-marquee-left {
+  display: flex;
+  width: max-content;
+  animation: marquee-left 42s linear infinite;
+  will-change: transform;
+}
+
+.animate-img-marquee-right {
+  display: flex;
+  width: max-content;
+  animation: marquee-right 46s linear infinite;
+  will-change: transform;
+}
+
+.marquee-mask:hover .animate-img-marquee-left,
+.marquee-mask:hover .animate-img-marquee-right {
   animation-play-state: paused;
 }
 

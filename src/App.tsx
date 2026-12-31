@@ -8,6 +8,8 @@ import { MasterLayout } from './components/MasterLayout';
 import { AmenitiesSection } from './components/AmenitiesSection';
 import { FloorPlansSection } from './components/FloorPlansSection';
 import { ConnectivitySection } from './components/ConnectivitySection';
+import { BlogsSection } from './components/BlogsSection';
+import { AdminBlogStudio } from './components/AdminBlogStudio';
 import { FaqAndContact } from './components/FaqAndContact';
 import {
   EnquiryModal,
@@ -31,12 +33,23 @@ function pathToHash(pathname: string): string {
 }
 
 export default function App() {
+  const [isAdminRoute, setIsAdminRoute] = useState<boolean>(
+    () => window.location.pathname.replace(/\/+$/, '') === '/admin'
+  );
   const [enquiryContext, setEnquiryContext] = useState<string | null>(null);
   const [lightbox, setLightbox] = useState<{ src: string; title: string } | null>(null);
   const [legalKey, setLegalKey] = useState<'disclaimer' | 'privacy' | 'terms' | null>(null);
   const lenisRef = useRef<Lenis | null>(null);
 
   useEffect(() => {
+    if (isAdminRoute) {
+      const onPopAdmin = () => {
+        setIsAdminRoute(window.location.pathname.replace(/\/+$/, '') === '/admin');
+      };
+      window.addEventListener('popstate', onPopAdmin);
+      return () => window.removeEventListener('popstate', onPopAdmin);
+    }
+
     const lenis = new Lenis({
       duration: 0.9,
       easing: (t) => 1 - Math.pow(1 - t, 3.2),
@@ -72,6 +85,10 @@ export default function App() {
 
     // Handle browser back / forward buttons cleanly
     const onPopState = () => {
+      if (window.location.pathname.replace(/\/+$/, '') === '/admin') {
+        setIsAdminRoute(true);
+        return;
+      }
       const targetHref = pathToHash(window.location.pathname);
       if (targetHref === '#top') {
         lenis.scrollTo(0, { duration: 1.0 });
@@ -89,10 +106,16 @@ export default function App() {
       lenis.destroy();
       lenisRef.current = null;
     };
-  }, []);
+  }, [isAdminRoute]);
 
   const scrollToSection = useCallback(
     (href: string, onDone?: () => void, pushHistory = true) => {
+      if (href === '/admin') {
+        window.history.pushState(null, '', '/admin');
+        setIsAdminRoute(true);
+        window.scrollTo({ top: 0 });
+        return;
+      }
       const normalizedHash = href === '/' ? '#top' : href;
       const nextPath = hashToPath(normalizedHash);
 
@@ -140,6 +163,20 @@ export default function App() {
   const openEnquire = (ctx: string) => setEnquiryContext(ctx);
   const openLightbox = (src: string, title: string) => setLightbox({ src, title });
 
+  if (isAdminRoute) {
+    return (
+      <MotionConfig reducedMotion="user">
+        <AdminBlogStudio
+          onExit={() => {
+            window.history.pushState(null, '', '/');
+            setIsAdminRoute(false);
+            window.scrollTo({ top: 0 });
+          }}
+        />
+      </MotionConfig>
+    );
+  }
+
   return (
     <MotionConfig reducedMotion="user">
       <div className="min-h-screen bg-[#f6f1e8] text-[#1b221e]">
@@ -154,6 +191,7 @@ export default function App() {
           <AmenitiesSection onOpenLightbox={openLightbox} onEnquire={openEnquire} />
           <FloorPlansSection onEnquire={openEnquire} />
           <ConnectivitySection onEnquire={openEnquire} />
+          <BlogsSection onEnquire={openEnquire} />
           <FaqAndContact
             onEnquire={openEnquire}
             onOpenLegal={(k) => setLegalKey(k)}

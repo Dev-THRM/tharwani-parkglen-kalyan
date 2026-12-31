@@ -19,12 +19,12 @@ import {
 import {
   BRAND,
   CONTACT_CALLOUT,
-  DEVELOPER_PHILOSOPHY,
   OVERVIEW_PARAGRAPHS,
   PROJECT_HIGHLIGHTS,
   WHY_CHOOSE_POINTS,
   type HighlightItem,
 } from '../data/siteContent';
+import { PhilosophyScrollShowcase } from './PhilosophyScrollShowcase';
 import {
   EASE_LUXURY,
   MagneticWrap,
@@ -90,10 +90,10 @@ export function AboutAndHighlights({ onEnquire }: AboutAndHighlightsProps) {
         </div>
       </div>
 
-      {/* Overview & About Section (Cream White) */}
+      {/* Overview & About Section (Cream White) — overflow-x-clip keeps sticky children working */}
       <section
         id="about"
-        className="cream-pattern relative py-24 sm:py-32 bg-[#f6f1e8] overflow-hidden"
+        className="cream-pattern relative py-24 sm:py-32 bg-[#f6f1e8] overflow-x-clip"
       >
         <RoyalCrest className="absolute -right-12 top-16 hidden md:block" />
 
@@ -167,42 +167,9 @@ export function AboutAndHighlights({ onEnquire }: AboutAndHighlightsProps) {
             </div>
           </div>
 
-          {/* Core Development Philosophy with 3D Tilt Cards */}
-          <div className="mt-24 sm:mt-28 pt-14">
-            <ScrollHairline className="mb-12" />
-            <Reveal blur>
-              <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
-                <div>
-                  <p className="text-[11px] font-bold uppercase tracking-[0.22em] text-[#0d2016] mb-2">
-                    Tharwani Realty · MMR Legacy
-                  </p>
-                  <h3 className="font-serif text-3xl sm:text-4xl text-[#0d2016] font-semibold">
-                    Core Development <span className="italic text-[#8b6729]">Philosophy</span>
-                  </h3>
-                </div>
-                <p className="max-w-md text-sm leading-relaxed text-[#4e5852]">
-                  Each development undergoes careful planning to integrate modern amenities, space
-                  optimization, structural integrity, and safety protocols from concept to handover.
-                </p>
-              </div>
-            </Reveal>
-
-            <div className="grid md:grid-cols-3 gap-6">
-              {DEVELOPER_PHILOSOPHY.map((item, idx) => (
-                <Reveal key={item.title} delay={idx * 0.1}>
-                  <TiltCard className="group rounded-2xl bg-white border border-[#dfd3be] p-7 hover:border-[#0d2016]/45 shadow-[0_10px_30px_rgba(13,32,22,0.06)] hover:shadow-[0_22px_48px_rgba(13,32,22,0.14)] transition-all duration-300">
-                    <div className="w-12 h-12 rounded-xl bg-[#0d2016] text-[#dfbe78] font-serif text-xl font-bold flex items-center justify-center shadow-md group-hover:scale-110 transition-transform">
-                      0{idx + 1}
-                    </div>
-                    <h4 className="mt-4 font-serif text-[23px] font-semibold text-[#0d2016]">
-                      {item.title}
-                    </h4>
-                    <p className="mt-3 text-[14.2px] leading-[1.7] text-[#4e5852]">{item.desc}</p>
-                  </TiltCard>
-                </Reveal>
-              ))}
-            </div>
-          </div>
+          {/* Core Development Philosophy — Agilitas-inspired Sticky Scroll-Scrubbed Showcase */}
+          <ScrollHairline className="mt-20" />
+          <PhilosophyScrollShowcase />
         </div>
       </section>
 
@@ -228,7 +195,7 @@ export function AboutAndHighlights({ onEnquire }: AboutAndHighlightsProps) {
               <MagneticWrap>
                 <button
                   onClick={() => onEnquire('Request Complete Cost Sheet & Payment Plan')}
-                  className="btn-sheen shrink-0 inline-flex items-center gap-2 rounded-full px-7 py-4 bg-gradient-to-r from-[#c5a059] via-[#dfbe78] to-[#b89247] text-[#0d2016] text-xs font-bold uppercase tracking-[0.14em] transition-all shadow-xl cursor-pointer"
+                  className="btn-sheen shrink-0 inline-flex items-center gap-2 rounded-full px-7 py-4 bg-[#c59f56] hover:bg-[#b58f47] text-[#0d2016] border border-[#e2c68b]/35 text-xs font-bold uppercase tracking-[0.14em] transition-all shadow-[0_8px_22px_rgba(0,0,0,0.22)] cursor-pointer"
                 >
                   Schedule Appointment
                   <ArrowUpRight className="w-4 h-4" />
@@ -273,8 +240,8 @@ export function AboutAndHighlights({ onEnquire }: AboutAndHighlightsProps) {
         </div>
       </section>
 
-      {/* Why Choose Tharwani Parkglen — Scroll-Drawn Royal Timeline */}
-      <section className="cream-pattern py-24 sm:py-28 bg-[#fcf9f4]">
+      {/* Why Choose Tharwani Parkglen — Sticky Stacked Brochure Cards */}
+      <section className="cream-pattern py-24 sm:py-28 bg-[#fcf9f4] overflow-x-clip">
         <div className="max-w-[1380px] mx-auto px-5 sm:px-8">
           <div className="grid lg:grid-cols-12 gap-12 lg:gap-16 items-start">
             <div className="lg:col-span-5 lg:sticky lg:top-28">
@@ -307,16 +274,16 @@ export function AboutAndHighlights({ onEnquire }: AboutAndHighlightsProps) {
                 className="absolute left-3 sm:left-3.5 top-3 bottom-3 w-[2px] bg-gradient-to-b from-[#0d2016] via-[#8b6729] to-[#0d2016]"
               />
 
-              <div className="space-y-5">
+              <div className="space-y-6">
                 {WHY_CHOOSE_POINTS.map((pt, idx) => (
                   <motion.div
                     key={pt.num}
-                    initial={{ opacity: 0, x: 28 }}
-                    whileInView={{ opacity: 1, x: 0 }}
+                    style={{ top: `${110 + idx * 18}px`, zIndex: idx + 1 }}
+                    initial={{ opacity: 0, y: 28 }}
+                    whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true, amount: 'some' }}
-                    transition={{ duration: 0.6, delay: idx * 0.08, ease: EASE_LUXURY }}
-                    whileHover={{ x: 6 }}
-                    className="relative rounded-2xl bg-white border border-[#dfd3be] p-6 sm:p-7 shadow-[0_8px_24px_rgba(13,32,22,0.05)] hover:border-[#0d2016]/40 transition-all group"
+                    transition={{ duration: 0.58, delay: 0.04, ease: EASE_LUXURY }}
+                    className="lg:sticky relative rounded-2xl bg-white border border-[#dfd3be] p-6 sm:p-8 shadow-[0_16px_42px_rgba(13,32,22,0.08)] hover:border-[#c5a059] transition-colors group"
                   >
                     <motion.span
                       initial={{ scale: 0.6 }}

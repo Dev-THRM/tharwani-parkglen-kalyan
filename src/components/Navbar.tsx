@@ -125,7 +125,7 @@ export function Navbar({ onEnquire, onNavigate }: NavbarProps) {
 
   return (
     <>
-      <header className="fixed top-0 left-0 right-0 z-50 px-3 sm:px-6 pt-3 sm:pt-4 pointer-events-none">
+      <header className="font-nav fixed top-0 left-0 right-0 z-50 px-3 sm:px-6 pt-3 sm:pt-4 pointer-events-none">
         <motion.div
           initial={{ y: -24, opacity: 0 }}
           animate={{ y: 0, opacity: 1 }}
@@ -174,7 +174,7 @@ export function Navbar({ onEnquire, onNavigate }: NavbarProps) {
                   key={link.href}
                   href={`/${link.href.slice(1)}`}
                   onClick={(e) => handleLinkClick(e, link.href)}
-                  className={`relative px-3.5 py-2 rounded-full text-[13.5px] font-semibold tracking-[0.02em] whitespace-nowrap transition-colors duration-150 ${
+                  className={`relative px-3.5 py-2 rounded-full text-[12px] font-semibold uppercase tracking-[0.06em] whitespace-nowrap transition-colors duration-150 ${
                     isActive
                       ? scrolled
                         ? 'text-[#dfbe78]'
@@ -188,10 +188,10 @@ export function Navbar({ onEnquire, onNavigate }: NavbarProps) {
                     <motion.span
                       layoutId="navActivePill"
                       transition={{ type: 'spring', stiffness: 240, damping: 28 }}
-                      className={`absolute inset-0 rounded-full shadow-sm ${
+                      className={`absolute inset-0 rounded-full ${
                         scrolled
                           ? 'bg-[#0d2016]'
-                          : 'bg-gradient-to-r from-[#c5a059] via-[#dfbe78] to-[#b89247]'
+                          : 'bg-[#c9a55e] border border-[#e3c88e]/30'
                       }`}
                     />
                   )}
@@ -224,7 +224,7 @@ export function Navbar({ onEnquire, onNavigate }: NavbarProps) {
             <MagneticWrap className="hidden sm:inline-block">
               <button
                 onClick={() => onEnquire('General Project Enquiry')}
-                className="btn-sheen inline-flex items-center gap-1.5 rounded-full px-5 py-2.5 text-[12.5px] font-bold uppercase tracking-[0.11em] bg-gradient-to-r from-[#c5a059] via-[#dfbe78] to-[#b89247] text-[#0d2016] shadow-[0_8px_22px_rgba(197,160,89,0.34)] hover:shadow-[0_12px_30px_rgba(197,160,89,0.5)] transition-all duration-300 cursor-pointer"
+                className="btn-sheen inline-flex items-center gap-1.5 rounded-full px-5 py-2.5 text-[12.5px] font-bold uppercase tracking-[0.11em] bg-[#c59f56] hover:bg-[#b58f47] text-[#0d2016] border border-[#e2c68b]/35 shadow-[0_4px_14px_rgba(0,0,0,0.22)] transition-all duration-300 cursor-pointer"
               >
                 <span>Enquire</span>
                 <ArrowUpRight className="w-4 h-4" />
@@ -262,7 +262,7 @@ export function Navbar({ onEnquire, onNavigate }: NavbarProps) {
               animate={{ x: 0 }}
               exit={{ x: '100%' }}
               transition={{ duration: 0.38, ease: EASE_LUXURY }}
-              className="fixed top-0 right-0 bottom-0 z-[85] w-[86vw] max-w-sm bg-[#0d2016] text-[#f6f1e8] p-7 flex flex-col justify-between shadow-2xl border-l border-[#dfbe78]/30"
+              className="font-nav fixed top-0 right-0 bottom-0 z-[85] w-[86vw] max-w-sm bg-[#0d2016] text-[#f6f1e8] p-7 flex flex-col justify-between shadow-2xl border-l border-[#dfbe78]/30"
             >
               <div>
                 <div className="flex items-center justify-between pb-6 border-b border-[#f6f1e8]/15">
@@ -334,7 +334,7 @@ export function Navbar({ onEnquire, onNavigate }: NavbarProps) {
                     setMobileOpen(false);
                     onEnquire('Schedule a Site Visit');
                   }}
-                  className="btn-sheen w-full rounded-full py-3.5 bg-gradient-to-r from-[#c5a059] via-[#dfbe78] to-[#b89247] text-[#0d2016] text-xs font-bold uppercase tracking-[0.14em] cursor-pointer"
+                  className="btn-sheen w-full rounded-full py-3.5 bg-[#c59f56] hover:bg-[#b58f47] text-[#0d2016] border border-[#e2c68b]/35 text-xs font-bold uppercase tracking-[0.14em] transition-colors cursor-pointer"
                 >
                   Book Site Visit
                 </button>

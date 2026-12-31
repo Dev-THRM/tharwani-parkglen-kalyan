@@ -1,7 +1,8 @@
 import { useEffect, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { ArrowUp, CheckCircle2, MessageCircle, Phone, Sparkles, X } from 'lucide-react';
+import { ArrowUp, CheckCircle2, Loader2, MessageCircle, Phone, Sparkles, X } from 'lucide-react';
 import { BRAND, LEGAL_DOCUMENTS } from '../data/siteContent';
+import { submitLead } from '../lib/submitLead';
 import { EASE_LUXURY } from './MotionPrimitives';
 
 interface EnquiryModalProps {
@@ -14,10 +15,17 @@ export function EnquiryModal({ open, context, onClose }: EnquiryModalProps) {
   const [fullName, setFullName] = useState('');
   const [mobile, setMobile] = useState('');
   const [email, setEmail] = useState('');
+  const [botcheck, setBotcheck] = useState('');
+  const [submitting, setSubmitting] = useState(false);
+  const [error, setError] = useState('');
+  const [emailConfigured, setEmailConfigured] = useState(true);
   const [done, setDone] = useState(false);
 
   useEffect(() => {
-    if (open) setDone(false);
+    if (open) {
+      setDone(false);
+      setError('');
+    }
   }, [open, context]);
 
   useEffect(() => {
@@ -28,9 +36,30 @@ export function EnquiryModal({ open, context, onClose }: EnquiryModalProps) {
     return () => window.removeEventListener('keydown', onKey);
   }, [open, onClose]);
 
-  const submit = (e: React.FormEvent) => {
+  const submit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!fullName.trim() || !mobile.trim()) return;
+    if (!fullName.trim() || !mobile.trim()) {
+      setError('Please enter your full name and mobile number.');
+      return;
+    }
+
+    setError('');
+    setSubmitting(true);
+    const result = await submitLead({
+      name: fullName,
+      phone: mobile,
+      email,
+      source: context || 'Enquiry Modal',
+      botcheck,
+    });
+    setSubmitting(false);
+
+    if (!result.ok) {
+      setError(result.error || 'Could not send enquiry. Please try again.');
+      return;
+    }
+
+    setEmailConfigured(result.configured);
     setDone(true);
   };
 
@@ -75,6 +104,12 @@ export function EnquiryModal({ open, context, onClose }: EnquiryModalProps) {
                   Our sales desk will share the requested details on <strong>{mobile}</strong>{' '}
                   shortly.
                 </p>
+                {!emailConfigured && (
+                  <p className="mt-2 text-[11px] text-[#8b6729] bg-[#f6f1e8] border border-[#dfbe78]/40 rounded-lg px-3 py-1.5">
+                    Demo mode: add <code>VITE_WEB3FORMS_ACCESS_KEY</code> in <code>.env</code> for
+                    live email delivery.
+                  </p>
+                )}
                 <a
                   href={`https://wa.me/917888179243?text=${encodeURIComponent(
                     `Hi, I'm ${fullName}. Requesting: ${context} for Tharwani Parkglen Kalyan West.`
@@ -89,6 +124,16 @@ export function EnquiryModal({ open, context, onClose }: EnquiryModalProps) {
               </div>
             ) : (
               <form onSubmit={submit} className="mt-5 space-y-3.5">
+                <input
+                  type="text"
+                  name="botcheck"
+                  tabIndex={-1}
+                  autoComplete="off"
+                  value={botcheck}
+                  onChange={(e) => setBotcheck(e.target.value)}
+                  className="hidden"
+                  aria-hidden="true"
+                />
                 <input
                   type="text"
                   required
@@ -112,11 +157,18 @@ export function EnquiryModal({ open, context, onClose }: EnquiryModalProps) {
                   placeholder="Email Address (Optional)"
                   className="w-full rounded-xl border-2 border-[#dfd3be] bg-white px-4 py-3 text-sm focus:outline-none focus:border-[#0d2016]"
                 />
+                {error && (
+                  <p className="text-[12px] text-red-700 bg-red-50 border border-red-200 rounded-lg px-3 py-2">
+                    {error}
+                  </p>
+                )}
                 <button
                   type="submit"
-                  className="btn-sheen w-full rounded-full bg-gradient-to-r from-[#c5a059] via-[#dfbe78] to-[#b89247] text-[#0d2016] py-3.5 text-xs font-bold uppercase tracking-[0.14em] shadow-md cursor-pointer mt-2"
+                  disabled={submitting}
+                  className="btn-sheen w-full inline-flex items-center justify-center gap-2 rounded-full bg-[#c59f56] hover:bg-[#b58f47] text-[#0d2016] border border-[#e2c68b]/40 py-3.5 text-xs font-bold uppercase tracking-[0.14em] shadow-[0_6px_18px_rgba(0,0,0,0.12)] cursor-pointer mt-2 disabled:opacity-70 disabled:cursor-not-allowed"
                 >
-                  Request Instant Details
+                  {submitting && <Loader2 className="w-4 h-4 animate-spin" />}
+                  {submitting ? 'Sending...' : 'Request Instant Details'}
                 </button>
                 <p className="text-center text-[11px] text-[#4e5852]">
                   For Site Visit, Appointment Compulsory ·{' '}
@@ -293,7 +345,7 @@ export function FloatingDock({ onEnquire, onScrollTop }: FloatingDockProps) {
         </a>
         <button
           onClick={() => onEnquire('Mobile Quick Enquiry')}
-          className="flex flex-col items-center justify-center gap-1 rounded-xl py-2 bg-gradient-to-r from-[#c5a059] to-[#dfbe78] text-[#0d2016] text-[11px] font-bold cursor-pointer"
+          className="flex flex-col items-center justify-center gap-1 rounded-xl py-2 bg-[#c59f56] text-[#0d2016] text-[11px] font-bold cursor-pointer"
         >
           <Sparkles className="w-4 h-4" />
           Enquire

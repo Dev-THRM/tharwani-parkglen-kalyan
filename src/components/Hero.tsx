@@ -21,9 +21,9 @@ export function Hero({ onEnquire, onNavigate }: HeroProps) {
     offset: ['start start', 'end start'],
   });
 
-  const bgY = useTransform(scrollYProgress, [0, 1], ['0%', '20%']);
-  const bgScale = useTransform(scrollYProgress, [0, 1], [1.02, 1.14]);
-  const contentY = useTransform(scrollYProgress, [0, 1], ['0%', '24%']);
+  const bgY = useTransform(scrollYProgress, [0, 1], ['0%', '18%']);
+  const bgScale = useTransform(scrollYProgress, [0, 1], [1.02, 1.08]);
+  const contentY = useTransform(scrollYProgress, [0, 1], ['0%', '22%']);
   const contentOpacity = useTransform(scrollYProgress, [0, 0.72], [1, 0]);
 
   return (
@@ -42,12 +42,11 @@ export function Hero({ onEnquire, onNavigate }: HeroProps) {
           alt="Tharwani Parkglen Kalyan West architectural twilight view"
           className="w-full h-full object-cover object-center animate-kenburns"
         />
-        {/* Royal Green atmospheric overlays for rich brand identity & readability */}
         <div className="absolute inset-0 bg-gradient-to-r from-[#08150e]/92 via-[#0b1c13]/68 to-[#08150e]/30" />
         <div className="absolute inset-0 bg-gradient-to-t from-[#08150e] via-transparent to-[#08150e]/55" />
       </motion.div>
 
-      {/* Breathing Royal Green & Gold ambient orbs */}
+      {/* Breathing ambient orbs */}
       <div className="pointer-events-none absolute -top-24 -left-24 w-[420px] h-[420px] rounded-full bg-[#2d5a34]/35 blur-[100px] animate-orb z-[1]" />
       <div className="pointer-events-none absolute bottom-20 right-10 w-[340px] h-[340px] rounded-full bg-[#dfbe78]/20 blur-[110px] animate-orb z-[1]" />
 
@@ -60,12 +59,12 @@ export function Hero({ onEnquire, onNavigate }: HeroProps) {
       >
         <div className="max-w-3xl">
           {/* Main Project Title */}
-          <div className="overflow-hidden">
+          <div className="overflow-hidden pb-3 -mb-3 pr-2">
             <motion.h1
               initial={{ y: '100%', opacity: 0 }}
               animate={{ y: '0%', opacity: 1 }}
               transition={{ duration: 0.9, delay: 0.92, ease: EASE_LUXURY }}
-              className="font-serif text-[2.8rem] sm:text-[4rem] lg:text-[4.85rem] leading-[1.04] font-bold text-[#f6f1e8] tracking-[-0.015em]"
+              className="font-serif text-[2.8rem] sm:text-[4rem] lg:text-[4.85rem] leading-[1.15] font-bold text-[#f6f1e8] tracking-[-0.015em]"
             >
               Tharwani{' '}
               <span className="italic font-semibold text-[#dfbe78]">Parkglen</span>
@@ -101,7 +100,7 @@ export function Hero({ onEnquire, onNavigate }: HeroProps) {
             <MagneticWrap>
               <button
                 onClick={() => onEnquire('Download Digital Brochure')}
-                className="btn-sheen inline-flex items-center gap-2.5 rounded-full px-7 py-4 bg-gradient-to-r from-[#c5a059] via-[#dfbe78] to-[#b89247] text-[#0d2016] text-[12.5px] font-bold uppercase tracking-[0.15em] shadow-[0_12px_32px_rgba(197,160,89,0.35)] hover:translate-y-[-2px] transition-all duration-300 cursor-pointer"
+                className="btn-sheen inline-flex items-center gap-2.5 rounded-full px-7 py-4 bg-[#c59f56] hover:bg-[#b58f47] text-[#0d2016] border border-[#e2c68b]/35 text-[12.5px] font-bold uppercase tracking-[0.15em] shadow-[0_8px_22px_rgba(0,0,0,0.26)] hover:translate-y-[-2px] transition-all duration-300 cursor-pointer"
               >
                 <Download className="w-4 h-4" />
                 Digital Brochure
@@ -111,7 +110,7 @@ export function Hero({ onEnquire, onNavigate }: HeroProps) {
             <MagneticWrap>
               <button
                 onClick={() => onEnquire('Schedule Site Visit Appointment')}
-                className="inline-flex items-center gap-2.5 rounded-full px-7 py-4 border-2 border-[#dfbe78]/70 bg-[#0d2016]/65 backdrop-blur-md text-[#f6f1e8] text-[12.5px] font-bold uppercase tracking-[0.13em] hover:bg-[#dfbe78] hover:text-[#08150e] transition-all duration-300 cursor-pointer"
+                className="inline-flex items-center gap-2.5 rounded-full px-7 py-4 border-2 border-[#dfbe78]/70 bg-[#0d2016]/65 backdrop-blur-md text-[#f6f1e8] text-[12.5px] font-bold uppercase tracking-[0.13em] hover:bg-[#c59f56] hover:text-[#0d2016] hover:border-[#c59f56] transition-all duration-300 cursor-pointer"
               >
                 <CalendarCheck className="w-4 h-4 text-[#dfbe78]" />
                 Schedule Appointment

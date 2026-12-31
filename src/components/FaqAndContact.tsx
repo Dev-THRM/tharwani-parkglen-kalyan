@@ -3,6 +3,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import {
   CheckCircle2,
   ExternalLink,
+  Loader2,
   Mail,
   MapPin,
   Minus,
@@ -12,6 +13,7 @@ import {
   ShieldCheck,
 } from 'lucide-react';
 import { BRAND, FAQ_ITEMS } from '../data/siteContent';
+import { submitLead } from '../lib/submitLead';
 import { EASE_LUXURY, MagneticWrap, Reveal, SectionHeading } from './MotionPrimitives';
 
 interface FaqAndContactProps {
@@ -33,16 +35,19 @@ export function FaqAndContact({ onEnquire, onOpenLegal, onNavigate }: FaqAndCont
   const [phone, setPhone] = useState('');
   const [email, setEmail] = useState('');
   const [captchaInput, setCaptchaInput] = useState('');
+  const [botcheck, setBotcheck] = useState('');
   const [captcha, setCaptcha] = useState(() => makeCaptcha());
   const [error, setError] = useState('');
+  const [submitting, setSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
+  const [emailConfigured, setEmailConfigured] = useState(true);
 
   const whatsappPrefill = useMemo(() => {
     const msg = `Hello! I'm ${name || 'interested'}. I would like to know more about Tharwani Parkglen Kalyan West.`;
     return `https://wa.me/917888179243?text=${encodeURIComponent(msg)}`;
   }, [name]);
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!name.trim() || !phone.trim()) {
       setError('Please enter your full name and mobile number.');
@@ -52,7 +57,24 @@ export function FaqAndContact({ onEnquire, onOpenLegal, onNavigate }: FaqAndCont
       setError('Incorrect security sum. Please try again.');
       return;
     }
+
     setError('');
+    setSubmitting(true);
+    const result = await submitLead({
+      name,
+      phone,
+      email,
+      source: 'Contact Sales Office Form',
+      botcheck,
+    });
+    setSubmitting(false);
+
+    if (!result.ok) {
+      setError(result.error || 'Could not send enquiry. Please try again.');
+      return;
+    }
+
+    setEmailConfigured(result.configured);
     setSubmitted(true);
   };
 
@@ -269,10 +291,17 @@ export function FaqAndContact({ onEnquire, onOpenLegal, onNavigate }: FaqAndCont
                       Thank You, {name}!
                     </h4>
                     <p className="mt-2 text-[13.5px] leading-relaxed text-[#4e5852]">
-                      Your enquiry for <strong>Tharwani Parkglen Kalyan West</strong> is ready.
-                      Our advisor will reach out on <strong>{phone}</strong> shortly, or connect
-                      instantly on WhatsApp.
+                      Your enquiry for <strong>Tharwani Parkglen Kalyan West</strong> has been{' '}
+                      {emailConfigured ? 'received by our sales team' : 'prepared'}. Our advisor
+                      will reach out on <strong>{phone}</strong> shortly, or connect instantly on
+                      WhatsApp.
                     </p>
+                    {!emailConfigured && (
+                      <p className="mt-2 text-[11px] text-[#8b6729] bg-[#f6f1e8] border border-[#dfbe78]/40 rounded-lg px-3 py-1.5">
+                        Demo mode: add <code>VITE_WEB3FORMS_ACCESS_KEY</code> in <code>.env</code>{' '}
+                        to enable live email delivery.
+                      </p>
+                    )}
                     <div className="mt-5 flex flex-wrap justify-center gap-3">
                       <a
                         href={whatsappPrefill}
@@ -300,6 +329,17 @@ export function FaqAndContact({ onEnquire, onOpenLegal, onNavigate }: FaqAndCont
                   </motion.div>
                 ) : (
                   <form onSubmit={handleSubmit} className="mt-7 space-y-4">
+                    {/* Hidden spam honeypot */}
+                    <input
+                      type="text"
+                      name="botcheck"
+                      tabIndex={-1}
+                      autoComplete="off"
+                      value={botcheck}
+                      onChange={(e) => setBotcheck(e.target.value)}
+                      className="hidden"
+                      aria-hidden="true"
+                    />
                     <div>
                       <label className="block text-[11px] uppercase tracking-[0.16em] font-bold text-[#0d2016] mb-1.5">
                         Full Name *
@@ -382,9 +422,11 @@ export function FaqAndContact({ onEnquire, onOpenLegal, onNavigate }: FaqAndCont
 
                     <button
                       type="submit"
-                      className="btn-sheen w-full rounded-full bg-gradient-to-r from-[#c5a059] via-[#dfbe78] to-[#b89247] text-[#0d2016] py-4 text-[12.5px] font-bold uppercase tracking-[0.15em] shadow-lg transition-all cursor-pointer mt-2"
+                      disabled={submitting}
+                      className="btn-sheen w-full inline-flex items-center justify-center gap-2 rounded-full bg-[#c59f56] hover:bg-[#b58f47] text-[#0d2016] border border-[#e2c68b]/40 py-4 text-[12.5px] font-bold uppercase tracking-[0.15em] shadow-[0_6px_18px_rgba(0,0,0,0.12)] transition-all cursor-pointer mt-2 disabled:opacity-70 disabled:cursor-not-allowed"
                     >
-                      Submit Enquiry
+                      {submitting && <Loader2 className="w-4 h-4 animate-spin" />}
+                      {submitting ? 'Sending Enquiry...' : 'Submit Enquiry'}
                     </button>
 
                     <p className="text-center text-[11.5px] text-[#4e5852]">
@@ -443,6 +485,17 @@ export function FaqAndContact({ onEnquire, onOpenLegal, onNavigate }: FaqAndCont
                 Amenities
               </a>
               <span className="text-[#f6f1e8]/25">|</span>
+              <a
+                href="/blogs"
+                onClick={(e) => {
+                  e.preventDefault();
+                  onNavigate('#blogs');
+                }}
+                className="hover:text-[#dfbe78] transition-colors"
+              >
+                Blogs
+              </a>
+              <span className="text-[#f6f1e8]/25">|</span>
               <button
                 onClick={() => onOpenLegal('disclaimer')}
                 className="hover:text-[#dfbe78] transition-colors cursor-pointer"
@@ -463,6 +516,17 @@ export function FaqAndContact({ onEnquire, onOpenLegal, onNavigate }: FaqAndCont
               >
                 Terms &amp; Conditions
               </button>
+              <span className="text-[#f6f1e8]/25">|</span>
+              <a
+                href="/admin"
+                onClick={(e) => {
+                  e.preventDefault();
+                  onNavigate('/admin');
+                }}
+                className="hover:text-[#dfbe78] transition-colors text-[#dfbe78]/80"
+              >
+                Admin
+              </a>
             </div>
           </div>
 

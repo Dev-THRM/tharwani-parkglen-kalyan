@@ -84,7 +84,7 @@ export function ParallaxImage({
   alt,
   className = '',
   imgClassName = '',
-  depth = 28,
+  depth = 26,
 }: ParallaxImageProps) {
   const ref = useRef<HTMLDivElement>(null);
   const { scrollYProgress } = useScroll({
@@ -92,7 +92,6 @@ export function ParallaxImage({
     offset: ['start end', 'end start'],
   });
   const y = useTransform(scrollYProgress, [0, 1], [-depth, depth]);
-  const scale = useTransform(scrollYProgress, [0, 0.5, 1], [1.14, 1.09, 1.14]);
 
   return (
     <motion.div
@@ -100,14 +99,14 @@ export function ParallaxImage({
       initial={{ clipPath: 'inset(10% 0% 10% 0% round 22px)', opacity: 0.45 }}
       whileInView={{ clipPath: 'inset(0% 0% 0% 0% round 22px)', opacity: 1 }}
       viewport={{ once: true, amount: 'some' }}
-      transition={{ duration: 0.95, ease: EASE_LUXURY }}
+      transition={{ duration: 0.9, ease: EASE_LUXURY }}
       className={`relative overflow-hidden ${className}`}
     >
       <motion.img
         src={src}
         alt={alt}
         loading="lazy"
-        style={{ y, scale }}
+        style={{ y, scale: 1.12 }}
         className={`w-full h-full object-cover will-change-transform ${imgClassName}`}
       />
     </motion.div>
@@ -368,7 +367,10 @@ export function SectionHeading({
         }`}
       >
         {words.map((w, i) => (
-          <span key={i} className="inline-block overflow-hidden align-bottom mr-[0.26em]">
+          <span
+            key={i}
+            className="inline-block overflow-hidden align-bottom pb-[0.16em] -mb-[0.16em] mr-[0.26em]"
+          >
             <motion.span
               className="inline-block"
               initial={{ y: '105%', opacity: 0 }}
@@ -381,7 +383,7 @@ export function SectionHeading({
           </span>
         ))}
         {italicAccent && (
-          <span className="inline-block overflow-hidden align-bottom">
+          <span className="inline-block overflow-hidden align-bottom pb-[0.16em] -mb-[0.16em] pr-[0.08em]">
             <motion.span
               initial={{ y: '105%', opacity: 0 }}
               whileInView={{ y: '0%', opacity: 1 }}

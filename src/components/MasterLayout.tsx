@@ -1,5 +1,5 @@
-import { useRef, useState } from 'react';
-import { motion, AnimatePresence, useScroll, useTransform } from 'framer-motion';
+import { useState } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
 import { Expand, MapPin, Navigation } from 'lucide-react';
 import { MASTER_LAYOUT_HOTSPOTS } from '../data/siteContent';
 import { EASE_LUXURY, Reveal, SectionHeading } from './MotionPrimitives';
@@ -15,13 +15,6 @@ export function MasterLayout({ onOpenLightbox }: MasterLayoutProps) {
     MASTER_LAYOUT_HOTSPOTS.findIndex((h) => h.id === activeId)
   );
   const active = MASTER_LAYOUT_HOTSPOTS[activeIdx];
-
-  const boardRef = useRef<HTMLDivElement>(null);
-  const { scrollYProgress } = useScroll({
-    target: boardRef,
-    offset: ['start end', 'center center'],
-  });
-  const boardScale = useTransform(scrollYProgress, [0, 1], [0.95, 1]);
 
   return (
     <section
@@ -60,18 +53,15 @@ export function MasterLayout({ onOpenLightbox }: MasterLayoutProps) {
           </div>
         </Reveal>
 
-        {/* Scroll-Scaled Master Layout Interactive Board */}
-        <motion.div
-          ref={boardRef}
-          style={{ scale: boardScale }}
-          className="mt-9 relative rounded-3xl overflow-hidden border-2 border-[#0d2016]/20 bg-white shadow-[0_30px_80px_rgba(13,32,22,0.15)] will-change-transform"
-        >
-          <div className="relative aspect-[2/1] w-full">
-            <img
-              src="/images/boards/master-layout.jpg"
-              alt="Tharwani Parkglen Master Layout showing Tower A Fern, Tower B Flora, Tower C Willow, and Tower D Fauna"
-              className="w-full h-full object-cover"
-            />
+        {/* Master Layout Interactive Board */}
+        <Reveal delay={0.18}>
+          <div className="mt-9 relative rounded-3xl overflow-hidden border-2 border-[#0d2016]/20 bg-white shadow-[0_30px_80px_rgba(13,32,22,0.15)]">
+            <div className="relative aspect-[2/1] w-full overflow-hidden">
+              <img
+                src="/images/boards/master-layout.jpg"
+                alt="Tharwani Parkglen Master Layout showing Tower A Fern, Tower B Flora, Tower C Willow, and Tower D Fauna"
+                className="w-full h-full object-cover"
+              />
 
             <div className="absolute inset-0 bg-[#08150e]/5 pointer-events-none" />
 
@@ -179,7 +169,8 @@ export function MasterLayout({ onOpenLightbox }: MasterLayoutProps) {
               </motion.div>
             </AnimatePresence>
           </div>
-        </motion.div>
+          </div>
+        </Reveal>
       </div>
     </section>
   );

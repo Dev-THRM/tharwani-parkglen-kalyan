@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { CheckCircle2, Expand, FileImage, Sparkles } from 'lucide-react';
 import { AMENITIES_LIST, CORE_FEATURES, type AmenityCategory } from '../data/siteContent';
-import { EASE_LUXURY, Reveal, RoyalCrest, SectionHeading, TiltCard } from './MotionPrimitives';
+import { EASE_LUXURY, Reveal, RoyalCrest, TiltCard } from './MotionPrimitives';
 
 const TABS: { id: AmenityCategory; label: string; count: number }[] = [
   { id: 'all', label: 'All Amenities', count: AMENITIES_LIST.length },
@@ -47,7 +47,7 @@ interface AmenitiesSectionProps {
 }
 
 export function AmenitiesSection({ onOpenLightbox, onEnquire }: AmenitiesSectionProps) {
-  const [activeTab, setActiveTab] = useState<AmenityCategory>('legend-23-35');
+  const [activeTab, setActiveTab] = useState<AmenityCategory>('all');
   const [showAll, setShowAll] = useState(false);
 
   const filtered =
@@ -60,22 +60,14 @@ export function AmenitiesSection({ onOpenLightbox, onEnquire }: AmenitiesSection
   return (
     <section
       id="amenities"
-      className="relative py-24 sm:py-32 bg-[#0d2016] text-[#f6f1e8] overflow-hidden"
+      className="relative py-20 sm:py-24 bg-[#0d2016] text-[#f6f1e8] overflow-hidden"
     >
       <div className="pointer-events-none absolute top-0 left-1/4 w-[480px] h-[480px] rounded-full bg-[#dfbe78]/12 blur-[130px] animate-orb" />
       <RoyalCrest light className="absolute -right-12 top-20 hidden lg:block" />
 
       <div className="max-w-[1380px] mx-auto px-5 sm:px-8 relative z-10">
-        <SectionHeading
-          eyebrow="Project Amenities"
-          title="Legend"
-          italicAccent="Amenities"
-          subtitle="Thoughtfully curated across ground-level botanical pockets, elevated podium decks, and twilight signature lounges—designed for every generation of your family in Kalyan West near Godrej Hills."
-          light
-        />
-
-        {/* Animated layoutId Category Tabs */}
-        <div className="mt-11 flex flex-wrap justify-center gap-2 sm:gap-2.5">
+        {/* Animated layoutId Category Tabs — Starts directly at tabs */}
+        <div className="flex flex-wrap justify-center gap-2 sm:gap-2.5">
           {TABS.map((tab) => {
             const isActive = activeTab === tab.id;
             return (
@@ -95,7 +87,7 @@ export function AmenitiesSection({ onOpenLightbox, onEnquire }: AmenitiesSection
                   <motion.span
                     layoutId="amenityTabPill"
                     transition={{ type: 'spring', stiffness: 360, damping: 32 }}
-                    className="absolute inset-0 rounded-full bg-gradient-to-r from-[#c5a059] via-[#dfbe78] to-[#b89247] shadow-lg"
+                    className="absolute inset-0 rounded-full bg-[#c59f56] border border-[#e2c68b]/35"
                   />
                 )}
                 <span className="relative z-10 flex items-center gap-2">
@@ -224,7 +216,7 @@ export function AmenitiesSection({ onOpenLightbox, onEnquire }: AmenitiesSection
                   type="button"
                   whileHover={{ y: -5 }}
                   onClick={() => onOpenLightbox(board.src, board.title)}
-                  className="text-left group rounded-2xl overflow-hidden border border-[#dfbe78]/22 bg-[#143021]/65 text-[#fcf9f4] hover:border-[#dfbe78]/65 transition-all cursor-pointer shadow-lg"
+                  className="w-full text-left group rounded-2xl overflow-hidden border border-[#dfbe78]/22 bg-[#143021]/65 text-[#fcf9f4] hover:border-[#dfbe78]/65 transition-all cursor-pointer shadow-lg"
                 >
                   <div className="aspect-[2/1] overflow-hidden">
                     <img
