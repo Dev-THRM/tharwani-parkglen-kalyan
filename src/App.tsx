@@ -1,0 +1,176 @@
+import { useCallback, useEffect, useRef, useState } from 'react';
+import { MotionConfig } from 'framer-motion';
+import Lenis from 'lenis';
+import { Navbar } from './components/Navbar';
+import { Hero } from './components/Hero';
+import { AboutAndHighlights } from './components/AboutAndHighlights';
+import { MasterLayout } from './components/MasterLayout';
+import { AmenitiesSection } from './components/AmenitiesSection';
+import { FloorPlansSection } from './components/FloorPlansSection';
+import { ConnectivitySection } from './components/ConnectivitySection';
+import { FaqAndContact } from './components/FaqAndContact';
+import {
+  EnquiryModal,
+  FloatingDock,
+  LegalModal,
+  LightboxModal,
+} from './components/ModalsAndDock';
+import { Preloader, ScrollProgressBar } from './components/MotionPrimitives';
+import { NAV_LINKS } from './data/siteContent';
+
+function hashToPath(href: string): string {
+  if (!href || href === '#top' || href === '/') return '/';
+  return href.startsWith('#') ? `/${href.slice(1)}` : href;
+}
+
+function pathToHash(pathname: string): string {
+  const clean = pathname.replace(/\/+$/, '');
+  if (!clean || clean === '/') return '#top';
+  const match = NAV_LINKS.find((l) => hashToPath(l.href) === clean);
+  return match ? match.href : '#top';
+}
+
+export default function App() {
+  const [enquiryContext, setEnquiryContext] = useState<string | null>(null);
+  const [lightbox, setLightbox] = useState<{ src: string; title: string } | null>(null);
+  const [legalKey, setLegalKey] = useState<'disclaimer' | 'privacy' | 'terms' | null>(null);
+  const lenisRef = useRef<Lenis | null>(null);
+
+  useEffect(() => {
+    const lenis = new Lenis({
+      duration: 0.9,
+      easing: (t) => 1 - Math.pow(1 - t, 3.2),
+      smoothWheel: true,
+    });
+    lenisRef.current = lenis;
+
+    let rafId = 0;
+    const raf = (time: number) => {
+      lenis.raf(time);
+      rafId = requestAnimationFrame(raf);
+    };
+    rafId = requestAnimationFrame(raf);
+
+    // Strip any legacy hash (#top etc.) on initial load and deep-link to path section
+    const initialHref = window.location.hash
+      ? window.location.hash
+      : pathToHash(window.location.pathname);
+
+    if (window.location.hash) {
+      window.history.replaceState(null, '', hashToPath(window.location.hash));
+    }
+
+    let deepLinkTimer: number | null = null;
+    if (initialHref !== '#top') {
+      deepLinkTimer = window.setTimeout(() => {
+        const el = document.querySelector(initialHref) as HTMLElement | null;
+        if (el) {
+          lenis.scrollTo(el, { offset: -84, duration: 0.9, immediate: false });
+        }
+      }, 300);
+    }
+
+    // Handle browser back / forward buttons cleanly
+    const onPopState = () => {
+      const targetHref = pathToHash(window.location.pathname);
+      if (targetHref === '#top') {
+        lenis.scrollTo(0, { duration: 1.0 });
+      } else {
+        const el = document.querySelector(targetHref) as HTMLElement | null;
+        if (el) lenis.scrollTo(el, { offset: -84, duration: 1.0 });
+      }
+    };
+    window.addEventListener('popstate', onPopState);
+
+    return () => {
+      window.removeEventListener('popstate', onPopState);
+      if (deepLinkTimer) window.clearTimeout(deepLinkTimer);
+      cancelAnimationFrame(rafId);
+      lenis.destroy();
+      lenisRef.current = null;
+    };
+  }, []);
+
+  const scrollToSection = useCallback(
+    (href: string, onDone?: () => void, pushHistory = true) => {
+      const normalizedHash = href === '/' ? '#top' : href;
+      const nextPath = hashToPath(normalizedHash);
+
+      if (pushHistory && window.location.pathname !== nextPath) {
+        window.history.pushState(null, '', nextPath);
+      }
+
+      const lenis = lenisRef.current;
+      if (normalizedHash === '#top') {
+        if (lenis) {
+          lenis.scrollTo(0, {
+            duration: 1.15,
+            easing: (t) => 1 - Math.pow(1 - t, 3.5),
+            onComplete: () => onDone?.(),
+          });
+        } else {
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+          onDone?.();
+        }
+        return;
+      }
+
+      const target = document.querySelector(normalizedHash) as HTMLElement | null;
+      if (!target) {
+        onDone?.();
+        return;
+      }
+
+      if (lenis) {
+        lenis.scrollTo(target, {
+          offset: -84,
+          duration: 1.25,
+          easing: (t) => 1 - Math.pow(1 - t, 3.5),
+          onComplete: () => onDone?.(),
+        });
+      } else {
+        const y = target.getBoundingClientRect().top + window.scrollY - 84;
+        window.scrollTo({ top: y, behavior: 'smooth' });
+        onDone?.();
+      }
+    },
+    []
+  );
+
+  const openEnquire = (ctx: string) => setEnquiryContext(ctx);
+  const openLightbox = (src: string, title: string) => setLightbox({ src, title });
+
+  return (
+    <MotionConfig reducedMotion="user">
+      <div className="min-h-screen bg-[#f6f1e8] text-[#1b221e]">
+        <Preloader />
+        <ScrollProgressBar />
+        <Navbar onEnquire={openEnquire} onNavigate={scrollToSection} />
+
+        <main>
+          <Hero onEnquire={openEnquire} onNavigate={scrollToSection} />
+          <AboutAndHighlights onEnquire={openEnquire} />
+          <MasterLayout onOpenLightbox={openLightbox} />
+          <AmenitiesSection onOpenLightbox={openLightbox} onEnquire={openEnquire} />
+          <FloorPlansSection onEnquire={openEnquire} />
+          <ConnectivitySection onEnquire={openEnquire} />
+          <FaqAndContact
+            onEnquire={openEnquire}
+            onOpenLegal={(k) => setLegalKey(k)}
+            onNavigate={scrollToSection}
+          />
+        </main>
+
+        <FloatingDock onEnquire={openEnquire} onScrollTop={() => scrollToSection('#top')} />
+
+        <EnquiryModal
+          open={enquiryContext !== null}
+          context={enquiryContext ?? ''}
+          onClose={() => setEnquiryContext(null)}
+        />
+        <LightboxModal image={lightbox} onClose={() => setLightbox(null)} />
+        <LegalModal docKey={legalKey} onClose={() => setLegalKey(null)} />
+      </div>
+    </MotionConfig>
+  );
+}

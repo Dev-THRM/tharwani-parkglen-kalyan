@@ -1,0 +1,313 @@
+import { useEffect, useState } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
+import { ArrowUp, CheckCircle2, MessageCircle, Phone, Sparkles, X } from 'lucide-react';
+import { BRAND, LEGAL_DOCUMENTS } from '../data/siteContent';
+import { EASE_LUXURY } from './MotionPrimitives';
+
+interface EnquiryModalProps {
+  open: boolean;
+  context: string;
+  onClose: () => void;
+}
+
+export function EnquiryModal({ open, context, onClose }: EnquiryModalProps) {
+  const [fullName, setFullName] = useState('');
+  const [mobile, setMobile] = useState('');
+  const [email, setEmail] = useState('');
+  const [done, setDone] = useState(false);
+
+  useEffect(() => {
+    if (open) setDone(false);
+  }, [open, context]);
+
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') onClose();
+    };
+    if (open) window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [open, onClose]);
+
+  const submit = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!fullName.trim() || !mobile.trim()) return;
+    setDone(true);
+  };
+
+  return (
+    <AnimatePresence>
+      {open && (
+        <div className="fixed inset-0 z-[90] flex items-center justify-center p-4">
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            onClick={onClose}
+            className="absolute inset-0 bg-[#08150e]/78 backdrop-blur-sm"
+          />
+          <motion.div
+            initial={{ opacity: 0, scale: 0.93, y: 20 }}
+            animate={{ opacity: 1, scale: 1, y: 0 }}
+            exit={{ opacity: 0, scale: 0.95, y: 12 }}
+            transition={{ duration: 0.34, ease: EASE_LUXURY }}
+            className="relative w-full max-w-md rounded-3xl bg-[#f6f1e8] text-[#1b221e] p-7 sm:p-8 shadow-2xl border-2 border-[#dfbe78]/60"
+          >
+            <button
+              onClick={onClose}
+              aria-label="Close modal"
+              className="absolute top-4 right-4 w-9 h-9 rounded-full border border-[#dfd3be] bg-white flex items-center justify-center text-[#4e5852] hover:bg-[#0d2016] hover:text-[#f6f1e8] transition-colors cursor-pointer"
+            >
+              <X className="w-4 h-4" />
+            </button>
+
+            <div className="text-[10.5px] font-bold uppercase tracking-[0.22em] text-[#8b6729] mb-1">
+              Tharwani Parkglen Kalyan
+            </div>
+            <h3 className="font-serif text-[26px] font-bold leading-tight text-[#0d2016] pr-6">
+              {context || 'Enquire Now'}
+            </h3>
+
+            {done ? (
+              <div className="mt-6 rounded-2xl bg-white border border-[#0d2016]/20 p-6 text-center">
+                <CheckCircle2 className="w-11 h-11 text-[#0d2016] mx-auto mb-3" />
+                <p className="font-serif text-2xl font-bold text-[#0d2016]">Request Received</p>
+                <p className="mt-1.5 text-[13px] text-[#4e5852] leading-relaxed">
+                  Our sales desk will share the requested details on <strong>{mobile}</strong>{' '}
+                  shortly.
+                </p>
+                <a
+                  href={`https://wa.me/917888179243?text=${encodeURIComponent(
+                    `Hi, I'm ${fullName}. Requesting: ${context} for Tharwani Parkglen Kalyan West.`
+                  )}`}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="mt-5 inline-flex items-center justify-center gap-2 rounded-full bg-[#0d2016] text-[#f6f1e8] px-6 py-3 text-xs font-bold uppercase tracking-[0.12em]"
+                >
+                  <MessageCircle className="w-4 h-4" />
+                  Connect on WhatsApp
+                </a>
+              </div>
+            ) : (
+              <form onSubmit={submit} className="mt-5 space-y-3.5">
+                <input
+                  type="text"
+                  required
+                  value={fullName}
+                  onChange={(e) => setFullName(e.target.value)}
+                  placeholder="Full Name *"
+                  className="w-full rounded-xl border-2 border-[#dfd3be] bg-white px-4 py-3 text-sm focus:outline-none focus:border-[#0d2016]"
+                />
+                <input
+                  type="tel"
+                  required
+                  value={mobile}
+                  onChange={(e) => setMobile(e.target.value)}
+                  placeholder="Mobile Number *"
+                  className="w-full rounded-xl border-2 border-[#dfd3be] bg-white px-4 py-3 text-sm focus:outline-none focus:border-[#0d2016]"
+                />
+                <input
+                  type="email"
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                  placeholder="Email Address (Optional)"
+                  className="w-full rounded-xl border-2 border-[#dfd3be] bg-white px-4 py-3 text-sm focus:outline-none focus:border-[#0d2016]"
+                />
+                <button
+                  type="submit"
+                  className="btn-sheen w-full rounded-full bg-gradient-to-r from-[#c5a059] via-[#dfbe78] to-[#b89247] text-[#0d2016] py-3.5 text-xs font-bold uppercase tracking-[0.14em] shadow-md cursor-pointer mt-2"
+                >
+                  Request Instant Details
+                </button>
+                <p className="text-center text-[11px] text-[#4e5852]">
+                  For Site Visit, Appointment Compulsory ·{' '}
+                  <a href={BRAND.phoneTel} className="font-bold text-[#0d2016]">
+                    {BRAND.phoneDisplay}
+                  </a>
+                </p>
+              </form>
+            )}
+          </motion.div>
+        </div>
+      )}
+    </AnimatePresence>
+  );
+}
+
+interface LightboxProps {
+  image: { src: string; title: string } | null;
+  onClose: () => void;
+}
+
+export function LightboxModal({ image, onClose }: LightboxProps) {
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') onClose();
+    };
+    if (image) window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [image, onClose]);
+
+  return (
+    <AnimatePresence>
+      {image && (
+        <div className="fixed inset-0 z-[95] flex items-center justify-center p-4 sm:p-8">
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            onClick={onClose}
+            className="absolute inset-0 bg-[#08150e]/92 backdrop-blur-md"
+          />
+          <motion.div
+            initial={{ opacity: 0, scale: 0.93 }}
+            animate={{ opacity: 1, scale: 1 }}
+            exit={{ opacity: 0, scale: 0.93 }}
+            transition={{ duration: 0.3, ease: EASE_LUXURY }}
+            className="relative max-w-5xl w-full flex flex-col items-center"
+          >
+            <button
+              onClick={onClose}
+              aria-label="Close lightbox"
+              className="self-end mb-3 w-10 h-10 rounded-full bg-[#f6f1e8] text-[#0d2016] flex items-center justify-center hover:bg-[#dfbe78] transition-colors cursor-pointer shadow-lg"
+            >
+              <X className="w-5 h-5" />
+            </button>
+            <img
+              src={image.src}
+              alt={image.title}
+              className="max-h-[78vh] w-auto rounded-2xl border-2 border-[#dfbe78]/45 shadow-2xl object-contain bg-white"
+            />
+            <p className="mt-4 font-serif text-xl font-semibold text-[#dfbe78] text-center">
+              {image.title}
+            </p>
+          </motion.div>
+        </div>
+      )}
+    </AnimatePresence>
+  );
+}
+
+interface LegalModalProps {
+  docKey: 'disclaimer' | 'privacy' | 'terms' | null;
+  onClose: () => void;
+}
+
+export function LegalModal({ docKey, onClose }: LegalModalProps) {
+  const doc = docKey ? LEGAL_DOCUMENTS[docKey] : null;
+  return (
+    <AnimatePresence>
+      {doc && (
+        <div className="fixed inset-0 z-[92] flex items-center justify-center p-4">
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            onClick={onClose}
+            className="absolute inset-0 bg-[#08150e]/82 backdrop-blur-sm"
+          />
+          <motion.div
+            initial={{ opacity: 0, y: 20, scale: 0.96 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={{ opacity: 0, y: 12, scale: 0.96 }}
+            transition={{ duration: 0.3, ease: EASE_LUXURY }}
+            data-lenis-prevent
+            className="relative max-w-2xl w-full max-h-[82vh] overflow-y-auto rounded-3xl bg-[#f6f1e8] text-[#1b221e] p-7 sm:p-9 shadow-2xl border-2 border-[#dfbe78]/50"
+          >
+            <button
+              onClick={onClose}
+              aria-label="Close legal notice"
+              className="sticky top-0 float-right w-9 h-9 rounded-full border border-[#dfd3be] bg-white flex items-center justify-center hover:bg-[#0d2016] hover:text-[#f6f1e8] transition-colors cursor-pointer"
+            >
+              <X className="w-4 h-4" />
+            </button>
+            <p className="text-[10.5px] uppercase tracking-[0.22em] text-[#8b6729] font-bold">
+              Legal Information
+            </p>
+            <h3 className="font-serif text-3xl font-bold text-[#0d2016] mt-1">{doc.title}</h3>
+            <div className="mt-5 space-y-4 text-[14px] leading-[1.75] text-[#4e5852]">
+              {doc.paragraphs.map((p, i) => (
+                <p key={i}>{p}</p>
+              ))}
+            </div>
+          </motion.div>
+        </div>
+      )}
+    </AnimatePresence>
+  );
+}
+
+interface FloatingDockProps {
+  onEnquire: (context: string) => void;
+  onScrollTop: () => void;
+}
+
+export function FloatingDock({ onEnquire, onScrollTop }: FloatingDockProps) {
+  const [showTop, setShowTop] = useState(false);
+
+  useEffect(() => {
+    const onScroll = () => setShowTop(window.scrollY > 520);
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
+
+  return (
+    <>
+      {/* Desktop Floating Action Buttons */}
+      <div className="hidden lg:flex fixed bottom-6 right-6 z-40 flex-col items-end gap-3">
+        <AnimatePresence>
+          {showTop && (
+            <motion.button
+              initial={{ opacity: 0, scale: 0.78 }}
+              animate={{ opacity: 1, scale: 1 }}
+              exit={{ opacity: 0, scale: 0.78 }}
+              onClick={onScrollTop}
+              aria-label="Scroll to top"
+              className="w-11 h-11 rounded-full bg-[#f6f1e8] text-[#0d2016] border-2 border-[#0d2016]/25 shadow-lg flex items-center justify-center hover:bg-[#0d2016] hover:text-[#f6f1e8] transition-colors cursor-pointer"
+            >
+              <ArrowUp className="w-4.5 h-4.5" />
+            </motion.button>
+          )}
+        </AnimatePresence>
+
+        <motion.a
+          href={BRAND.whatsappUrl}
+          target="_blank"
+          rel="noreferrer"
+          aria-label="Chat on WhatsApp"
+          whileHover={{ scale: 1.06, y: -2 }}
+          className="flex items-center gap-2.5 rounded-full bg-[#0d2016] border border-[#dfbe78]/50 text-[#f6f1e8] pl-4 pr-5 py-3 shadow-[0_12px_30px_rgba(8,21,14,0.4)]"
+        >
+          <MessageCircle className="w-5 h-5 text-[#dfbe78]" />
+          <span className="text-xs font-bold tracking-wide">WhatsApp</span>
+        </motion.a>
+      </div>
+
+      {/* Mobile Sticky Bottom Dock */}
+      <div className="lg:hidden fixed bottom-0 left-0 right-0 z-40 bg-[#0d2016]/97 backdrop-blur-xl border-t border-[#dfbe78]/40 px-3 py-2.5 grid grid-cols-3 gap-2">
+        <a
+          href={BRAND.phoneTel}
+          className="flex flex-col items-center justify-center gap-1 rounded-xl py-2 text-[#f6f1e8] text-[11px] font-bold"
+        >
+          <Phone className="w-4 h-4 text-[#dfbe78]" />
+          Call
+        </a>
+        <button
+          onClick={() => onEnquire('Mobile Quick Enquiry')}
+          className="flex flex-col items-center justify-center gap-1 rounded-xl py-2 bg-gradient-to-r from-[#c5a059] to-[#dfbe78] text-[#0d2016] text-[11px] font-bold cursor-pointer"
+        >
+          <Sparkles className="w-4 h-4" />
+          Enquire
+        </button>
+        <a
+          href={BRAND.whatsappUrl}
+          target="_blank"
+          rel="noreferrer"
+          className="flex flex-col items-center justify-center gap-1 rounded-xl py-2 text-[#f6f1e8] text-[11px] font-bold"
+        >
+          <MessageCircle className="w-4 h-4 text-[#7bf2a6]" />
+          WhatsApp
+        </a>
+      </div>
+    </>
+  );
+}

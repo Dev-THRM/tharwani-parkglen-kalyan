@@ -1,0 +1,247 @@
+@import "tailwindcss";
+
+@theme {
+  /* Royal Green & Cream White Palette (Exact match to parkglenkalyan.com) */
+  --color-cream: #f6f1e8;
+  --color-cream-warm: #fcf9f4;
+  --color-cream-soft: #fdfaf5;
+  --color-cream-border: #dfd3be;
+
+  --color-royal: #0d2016;
+  --color-royal-deep: #143021;
+  --color-royal-dark: #08150e;
+  --color-royal-light: #2d5a34;
+  --color-royal-tint: #efe8da;
+
+  --color-gold: #8b6729;
+  --color-gold-light: #dfbe78;
+  --color-slate-ink: #1b221e;
+  --color-slate-body: #4e5852;
+  --color-slate-muted: #5b635d;
+
+  /* Crisp bundled webfonts — Montserrat headings & Lato body */
+  --font-serif: "Montserrat", "Lato", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-sans: "Lato", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+@layer base {
+  html {
+    background-color: #f6f1e8;
+    color: #1b221e;
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    overflow-x: hidden;
+    background-color: #f6f1e8;
+    color: #1b221e;
+  }
+
+  h1, h2, h3, h4 {
+    font-feature-settings: "kern" 1, "liga" 1;
+  }
+
+  ::selection {
+    background-color: rgba(13,32,22, 0.2);
+    color: #08150e;
+  }
+}
+
+/* Lenis smooth scroll helper */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+/* Subtle warm cream silk texture */
+.cream-pattern {
+  position: relative;
+  background-image:
+    radial-gradient(rgba(13,32,22, 0.04) 0.8px, transparent 0.8px);
+  background-size: 24px 24px;
+}
+
+/* Button sheen sweep */
+.btn-sheen {
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-sheen::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -130%;
+  width: 65%;
+  height: 100%;
+  background: linear-gradient(
+    112deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.36) 50%,
+    transparent 100%
+  );
+  transform: skewX(-20deg);
+  transition: left 0.72s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+
+.btn-sheen:hover::before {
+  left: 150%;
+}
+
+/* Royal Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f6f1e8;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #0d2016;
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #143021;
+}
+
+/* Ken Burns gentle zoom */
+@keyframes kenburns-slow {
+  0% {
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+  50% {
+    transform: scale(1.08) translate3d(-1.2%, -0.8%, 0);
+  }
+  100% {
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+}
+
+.animate-kenburns {
+  animation: kenburns-slow 22s ease-in-out infinite;
+}
+
+/* Hotspot radar pulse ring */
+@keyframes pulse-ring {
+  0% {
+    transform: scale(0.92);
+    opacity: 0.85;
+  }
+  70% {
+    transform: scale(1.85);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1.85);
+    opacity: 0;
+  }
+}
+
+.hotspot-pulse::before {
+  content: "";
+  position: absolute;
+  inset: -4px;
+  border-radius: 9999px;
+  border: 2px solid #dfbe78;
+  animation: pulse-ring 2.1s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+/* Marquee smooth loop */
+@keyframes marquee-scroll {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marquee-scroll 30s linear infinite;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
+/* Gentle vertical float */
+@keyframes float-slow {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-9px);
+  }
+}
+
+.animate-float {
+  animation: float-slow 5.5s ease-in-out infinite;
+}
+
+/* Ambient royal breathing glow */
+@keyframes orb-breathe {
+  0%, 100% {
+    opacity: 0.22;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.42;
+    transform: scale(1.12);
+  }
+}
+
+.animate-orb {
+  animation: orb-breathe 8s ease-in-out infinite;
+}
+
+/* Scroll down dot animation */
+@keyframes scroll-dot {
+  0% {
+    transform: translateY(0);
+    opacity: 1;
+  }
+  70% {
+    transform: translateY(11px);
+    opacity: 0;
+  }
+  100% {
+    transform: translateY(0);
+    opacity: 0;
+  }
+}
+
+.animate-scroll-dot {
+  animation: scroll-dot 1.9s ease-in-out infinite;
+}
+
+/* 3D card perspective */
+.tilt-perspective {
+  perspective: 900px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-kenburns,
+  .animate-marquee,
+  .animate-float,
+  .animate-orb,
+  .animate-scroll-dot,
+  .hotspot-pulse::before {
+    animation: none !important;
+  }
+}
