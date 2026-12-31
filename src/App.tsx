@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { lazy, Suspense, useCallback, useEffect, useRef, useState } from 'react';
 import { MotionConfig } from 'framer-motion';
 import Lenis from 'lenis';
 import { Navbar } from './components/Navbar';
@@ -9,7 +9,6 @@ import { AmenitiesSection } from './components/AmenitiesSection';
 import { FloorPlansSection } from './components/FloorPlansSection';
 import { ConnectivitySection } from './components/ConnectivitySection';
 import { BlogsSection } from './components/BlogsSection';
-import { AdminBlogStudio } from './components/AdminBlogStudio';
 import { FaqAndContact } from './components/FaqAndContact';
 import {
   EnquiryModal,
@@ -19,6 +18,10 @@ import {
 } from './components/ModalsAndDock';
 import { Preloader, ScrollProgressBar } from './components/MotionPrimitives';
 import { NAV_LINKS } from './data/siteContent';
+
+const AdminBlogStudio = lazy(() =>
+  import('./components/AdminBlogStudio').then((m) => ({ default: m.AdminBlogStudio }))
+);
 
 function hashToPath(href: string): string {
   if (!href || href === '#top' || href === '/') return '/';
@@ -50,19 +53,25 @@ export default function App() {
       return () => window.removeEventListener('popstate', onPopAdmin);
     }
 
-    const lenis = new Lenis({
-      duration: 0.9,
-      easing: (t) => 1 - Math.pow(1 - t, 3.2),
-      smoothWheel: true,
-    });
+    // Only run Lenis on fine-pointer desktop; keep native 120Hz momentum scrolling on mobile
+    const isFinePointer = window.matchMedia('(pointer: fine)').matches;
+    const lenis = isFinePointer
+      ? new Lenis({
+          duration: 0.9,
+          easing: (t) => 1 - Math.pow(1 - t, 3.2),
+          smoothWheel: true,
+        })
+      : null;
     lenisRef.current = lenis;
 
     let rafId = 0;
-    const raf = (time: number) => {
-      lenis.raf(time);
+    if (lenis) {
+      const raf = (time: number) => {
+        lenis.raf(time);
+        rafId = requestAnimationFrame(raf);
+      };
       rafId = requestAnimationFrame(raf);
-    };
-    rafId = requestAnimationFrame(raf);
+    }
 
     // Strip any legacy hash (#top etc.) on initial load and deep-link to path section
     const initialHref = window.location.hash
@@ -78,9 +87,14 @@ export default function App() {
       deepLinkTimer = window.setTimeout(() => {
         const el = document.querySelector(initialHref) as HTMLElement | null;
         if (el) {
-          lenis.scrollTo(el, { offset: -84, duration: 0.9, immediate: false });
+          if (lenis) {
+            lenis.scrollTo(el, { offset: -84, duration: 0.9, immediate: false });
+          } else {
+            const y = el.getBoundingClientRect().top + window.scrollY - 76;
+            window.scrollTo({ top: y, behavior: 'smooth' });
+          }
         }
-      }, 300);
+      }, 260);
     }
 
     // Handle browser back / forward buttons cleanly
@@ -91,10 +105,14 @@ export default function App() {
       }
       const targetHref = pathToHash(window.location.pathname);
       if (targetHref === '#top') {
-        lenis.scrollTo(0, { duration: 1.0 });
+        if (lenis) lenis.scrollTo(0, { duration: 1.0 });
+        else window.scrollTo({ top: 0, behavior: 'smooth' });
       } else {
         const el = document.querySelector(targetHref) as HTMLElement | null;
-        if (el) lenis.scrollTo(el, { offset: -84, duration: 1.0 });
+        if (el) {
+          if (lenis) lenis.scrollTo(el, { offset: -84, duration: 1.0 });
+          else window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - 76, behavior: 'smooth' });
+        }
       }
     };
     window.addEventListener('popstate', onPopState);
@@ -102,8 +120,8 @@ export default function App() {
     return () => {
       window.removeEventListener('popstate', onPopState);
       if (deepLinkTimer) window.clearTimeout(deepLinkTimer);
-      cancelAnimationFrame(rafId);
-      lenis.destroy();
+      if (rafId) cancelAnimationFrame(rafId);
+      if (lenis) lenis.destroy();
       lenisRef.current = null;
     };
   }, [isAdminRoute]);
@@ -166,13 +184,21 @@ export default function App() {
   if (isAdminRoute) {
     return (
       <MotionConfig reducedMotion="user">
-        <AdminBlogStudio
-          onExit={() => {
-            window.history.pushState(null, '', '/');
-            setIsAdminRoute(false);
-            window.scrollTo({ top: 0 });
-          }}
-        />
+        <Suspense
+          fallback={
+            <div className="min-h-screen bg-[#0d2016] text-[#dfbe78] flex items-center justify-center text-sm font-semibold">
+              Loading Blog Studio...
+            </div>
+          }
+        >
+          <AdminBlogStudio
+            onExit={() => {
+              window.history.pushState(null, '', '/');
+              setIsAdminRoute(false);
+              window.scrollTo({ top: 0 });
+            }}
+          />
+        </Suspense>
       </MotionConfig>
     );
   }

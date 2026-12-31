@@ -40,15 +40,19 @@ export function Hero({ onEnquire, onNavigate }: HeroProps) {
         <img
           src="/images/editorial/hero-estate.jpg"
           alt="Tharwani Parkglen Kalyan West architectural twilight view"
+          width={1344}
+          height={756}
+          fetchPriority="high"
+          decoding="async"
           className="w-full h-full object-cover object-center animate-kenburns"
         />
         <div className="absolute inset-0 bg-gradient-to-r from-[#08150e]/92 via-[#0b1c13]/68 to-[#08150e]/30" />
         <div className="absolute inset-0 bg-gradient-to-t from-[#08150e] via-transparent to-[#08150e]/55" />
       </motion.div>
 
-      {/* Breathing ambient orbs */}
-      <div className="pointer-events-none absolute -top-24 -left-24 w-[420px] h-[420px] rounded-full bg-[#2d5a34]/35 blur-[100px] animate-orb z-[1]" />
-      <div className="pointer-events-none absolute bottom-20 right-10 w-[340px] h-[340px] rounded-full bg-[#dfbe78]/20 blur-[110px] animate-orb z-[1]" />
+      {/* Breathing ambient orbs (desktop only for crisp 60fps mobile scrolling) */}
+      <div className="hidden sm:block pointer-events-none absolute -top-24 -left-24 w-[420px] h-[420px] rounded-full bg-[#2d5a34]/35 blur-[100px] animate-orb z-[1]" />
+      <div className="hidden sm:block pointer-events-none absolute bottom-20 right-10 w-[340px] h-[340px] rounded-full bg-[#dfbe78]/20 blur-[110px] animate-orb z-[1]" />
 
       <AmbientParticles />
 
@@ -63,7 +67,7 @@ export function Hero({ onEnquire, onNavigate }: HeroProps) {
             <motion.h1
               initial={{ y: '100%', opacity: 0 }}
               animate={{ y: '0%', opacity: 1 }}
-              transition={{ duration: 0.9, delay: 0.92, ease: EASE_LUXURY }}
+              transition={{ duration: 0.65, delay: 0.18, ease: EASE_LUXURY }}
               className="font-serif text-[2.35rem] min-[400px]:text-[2.75rem] sm:text-[4rem] lg:text-[4.85rem] leading-[1.14] font-bold text-[#f6f1e8] tracking-[-0.015em]"
             >
               Tharwani{' '}
@@ -75,13 +79,13 @@ export function Hero({ onEnquire, onNavigate }: HeroProps) {
           <motion.div
             initial={{ opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.85, delay: 1.06, ease: EASE_LUXURY }}
+            transition={{ duration: 0.6, delay: 0.28, ease: EASE_LUXURY }}
             className="mt-3 sm:mt-4 flex items-center gap-2.5 sm:gap-3.5"
           >
             <motion.span
               initial={{ scaleX: 0 }}
               animate={{ scaleX: 1 }}
-              transition={{ duration: 0.85, delay: 1.12, ease: EASE_LUXURY }}
+              transition={{ duration: 0.6, delay: 0.34, ease: EASE_LUXURY }}
               style={{ transformOrigin: '0% 50%' }}
               className="h-[1.5px] w-8 sm:w-12 bg-[#dfbe78] shrink-0"
             />
@@ -94,7 +98,7 @@ export function Hero({ onEnquire, onNavigate }: HeroProps) {
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 1.2, ease: EASE_LUXURY }}
+            transition={{ duration: 0.6, delay: 0.38, ease: EASE_LUXURY }}
             className="mt-7 sm:mt-10 flex flex-col sm:flex-row sm:flex-wrap sm:items-center gap-3 sm:gap-4"
           >
             <MagneticWrap className="w-full sm:w-auto">
@@ -158,7 +162,7 @@ export function Hero({ onEnquire, onNavigate }: HeroProps) {
         <motion.div
           initial={{ opacity: 0, y: 28 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.85, delay: 1.38, ease: EASE_LUXURY }}
+          transition={{ duration: 0.6, delay: 0.45, ease: EASE_LUXURY }}
           className="grid grid-cols-2 lg:grid-cols-4 rounded-2xl bg-[#0b1b12]/74 text-[#f6f1e8] backdrop-blur-xl divide-y lg:divide-y-0 lg:divide-x divide-[#dfbe78]/18 overflow-hidden shadow-[0_24px_60px_rgba(0,0,0,0.38)] border border-[#dfbe78]/28"
         >
           {HERO_STATS.map((stat, i) => (
@@ -166,7 +170,7 @@ export function Hero({ onEnquire, onNavigate }: HeroProps) {
               key={stat.label}
               initial={{ opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.55, delay: 1.48 + i * 0.08, ease: EASE_LUXURY }}
+              transition={{ duration: 0.45, delay: 0.5 + i * 0.05, ease: EASE_LUXURY }}
               whileHover={{ backgroundColor: 'rgba(20,48,33,0.78)', y: -2 }}
               className={`px-4 py-4 sm:px-7 sm:py-6 flex flex-col justify-center transition-colors ${
                 i % 2 === 1 ? 'border-l border-[#dfbe78]/18 lg:border-l-0' : ''

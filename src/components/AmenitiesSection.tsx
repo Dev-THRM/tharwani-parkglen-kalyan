@@ -62,7 +62,7 @@ export function AmenitiesSection({ onOpenLightbox, onEnquire }: AmenitiesSection
       id="amenities"
       className="relative py-16 sm:py-24 bg-[#0d2016] text-[#f6f1e8] overflow-hidden"
     >
-      <div className="pointer-events-none absolute top-0 left-1/4 w-[480px] h-[480px] rounded-full bg-[#dfbe78]/12 blur-[130px] animate-orb" />
+      <div className="hidden sm:block pointer-events-none absolute top-0 left-1/4 w-[480px] h-[480px] rounded-full bg-[#dfbe78]/12 blur-[130px] animate-orb" />
       <RoyalCrest light className="absolute -right-12 top-20 hidden lg:block" />
 
       <div className="max-w-[1380px] mx-auto px-4 sm:px-8 relative z-10">
@@ -118,11 +118,11 @@ export function AmenitiesSection({ onOpenLightbox, onEnquire }: AmenitiesSection
             {visibleItems.map((item, idx) => (
               <motion.div
                 key={item.id}
-                initial={{ opacity: 0, y: 24, scale: 0.95, filter: 'blur(4px)' }}
-                animate={{ opacity: 1, y: 0, scale: 1, filter: 'blur(0px)' }}
+                initial={{ opacity: 0, y: 18, scale: 0.97 }}
+                animate={{ opacity: 1, y: 0, scale: 1 }}
                 transition={{
-                  duration: 0.5,
-                  delay: Math.min(idx * 0.038, 0.36),
+                  duration: 0.4,
+                  delay: Math.min(idx * 0.03, 0.28),
                   ease: EASE_LUXURY,
                 }}
               >
@@ -140,7 +140,10 @@ export function AmenitiesSection({ onOpenLightbox, onEnquire }: AmenitiesSection
                     <img
                       src={item.image}
                       alt={item.name}
+                      width={400}
+                      height={250}
                       loading="lazy"
+                      decoding="async"
                       className="w-full h-full object-cover scale-[1.1] group-hover:scale-[1.19] transition-transform duration-700 ease-out"
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-[#08150e]/70 via-transparent to-transparent opacity-60 group-hover:opacity-35 transition-opacity" />
@@ -222,7 +225,10 @@ export function AmenitiesSection({ onOpenLightbox, onEnquire }: AmenitiesSection
                     <img
                       src={board.src}
                       alt={board.title}
+                      width={1600}
+                      height={800}
                       loading="lazy"
+                      decoding="async"
                       className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                     />
                   </div>

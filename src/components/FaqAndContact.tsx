@@ -168,7 +168,7 @@ export function FaqAndContact({ onEnquire, onOpenLegal, onNavigate }: FaqAndCont
         id="contact"
         className="relative py-16 sm:py-24 lg:py-32 bg-[#0d2016] text-[#f6f1e8] overflow-hidden"
       >
-        <div className="pointer-events-none absolute -top-20 right-0 w-[440px] h-[440px] rounded-full bg-[#dfbe78]/16 blur-[120px] animate-orb" />
+        <div className="hidden sm:block pointer-events-none absolute -top-20 right-0 w-[440px] h-[440px] rounded-full bg-[#dfbe78]/16 blur-[120px] animate-orb" />
 
         <div className="max-w-[1380px] mx-auto px-4 sm:px-8 relative z-10">
           <div className="grid lg:grid-cols-12 gap-10 lg:gap-14 items-start">
@@ -341,11 +341,17 @@ export function FaqAndContact({ onEnquire, onOpenLegal, onNavigate }: FaqAndCont
                       aria-hidden="true"
                     />
                     <div>
-                      <label className="block text-[11px] uppercase tracking-[0.16em] font-bold text-[#0d2016] mb-1.5">
+                      <label
+                        htmlFor="contact-name"
+                        className="block text-[11px] uppercase tracking-[0.16em] font-bold text-[#0d2016] mb-1.5"
+                      >
                         Full Name *
                       </label>
                       <input
+                        id="contact-name"
+                        name="name"
                         type="text"
+                        autoComplete="name"
                         required
                         value={name}
                         onChange={(e) => setName(e.target.value)}
@@ -356,11 +362,17 @@ export function FaqAndContact({ onEnquire, onOpenLegal, onNavigate }: FaqAndCont
 
                     <div className="grid sm:grid-cols-2 gap-4">
                       <div>
-                        <label className="block text-[11px] uppercase tracking-[0.16em] font-bold text-[#0d2016] mb-1.5">
+                        <label
+                          htmlFor="contact-phone"
+                          className="block text-[11px] uppercase tracking-[0.16em] font-bold text-[#0d2016] mb-1.5"
+                        >
                           Mobile Number *
                         </label>
                         <input
+                          id="contact-phone"
+                          name="phone"
                           type="tel"
+                          autoComplete="tel"
                           required
                           value={phone}
                           onChange={(e) => setPhone(e.target.value)}
@@ -369,11 +381,17 @@ export function FaqAndContact({ onEnquire, onOpenLegal, onNavigate }: FaqAndCont
                         />
                       </div>
                       <div>
-                        <label className="block text-[11px] uppercase tracking-[0.16em] font-bold text-[#0d2016] mb-1.5">
+                        <label
+                          htmlFor="contact-email"
+                          className="block text-[11px] uppercase tracking-[0.16em] font-bold text-[#0d2016] mb-1.5"
+                        >
                           Email Address
                         </label>
                         <input
+                          id="contact-email"
+                          name="email"
                           type="email"
+                          autoComplete="email"
                           value={email}
                           onChange={(e) => setEmail(e.target.value)}
                           placeholder="you@example.com"
@@ -383,7 +401,10 @@ export function FaqAndContact({ onEnquire, onOpenLegal, onNavigate }: FaqAndCont
                     </div>
 
                     <div>
-                      <label className="block text-[11px] uppercase tracking-[0.16em] font-bold text-[#0d2016] mb-1.5">
+                      <label
+                        htmlFor="contact-captcha"
+                        className="block text-[11px] uppercase tracking-[0.16em] font-bold text-[#0d2016] mb-1.5"
+                      >
                         Captcha Verification *
                       </label>
                       <div className="flex items-center gap-2.5 sm:gap-3">
@@ -404,6 +425,8 @@ export function FaqAndContact({ onEnquire, onOpenLegal, onNavigate }: FaqAndCont
                           </button>
                         </div>
                         <input
+                          id="contact-captcha"
+                          name="captcha"
                           type="text"
                           inputMode="numeric"
                           required

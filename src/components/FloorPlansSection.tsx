@@ -75,10 +75,10 @@ export function FloorPlansSection({ onEnquire }: FloorPlansSectionProps) {
           <AnimatePresence mode="wait">
             <motion.div
               key={selected.id}
-              initial={{ opacity: 0, y: 16, filter: 'blur(4px)' }}
-              animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
-              exit={{ opacity: 0, y: -12, filter: 'blur(4px)' }}
-              transition={{ duration: 0.42, ease: EASE_LUXURY }}
+              initial={{ opacity: 0, y: 14 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -10 }}
+              transition={{ duration: 0.34, ease: EASE_LUXURY }}
               className="grid lg:grid-cols-12"
             >
               {/* Left Blurred Floorplan Preview */}

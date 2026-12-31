@@ -17,9 +17,20 @@ export function Navbar({ onEnquire, onNavigate }: NavbarProps) {
   // Prevents scroll-spy from bouncing across intermediate tabs while jumping to a clicked tab
   const navLockRef = useRef(false);
   const unlockTimerRef = useRef<number | null>(null);
+  const historyTimerRef = useRef<number | null>(null);
 
   useEffect(() => {
     let ticking = false;
+
+    const scheduleReplacePath = (path: string) => {
+      if (window.location.pathname === path && !window.location.hash) return;
+      if (historyTimerRef.current) window.clearTimeout(historyTimerRef.current);
+      historyTimerRef.current = window.setTimeout(() => {
+        if (window.location.pathname !== path || window.location.hash) {
+          window.history.replaceState(null, '', path);
+        }
+      }, 280);
+    };
 
     const updateSpy = () => {
       ticking = false;
@@ -31,9 +42,7 @@ export function Navbar({ onEnquire, onNavigate }: NavbarProps) {
 
       if (sy < 260) {
         setActiveHref('');
-        if (window.location.pathname !== '/' || window.location.hash) {
-          window.history.replaceState(null, '', '/');
-        }
+        scheduleReplacePath('/');
         return;
       }
 
@@ -43,10 +52,7 @@ export function Navbar({ onEnquire, onNavigate }: NavbarProps) {
       if (atBottom) {
         const lastHref = NAV_LINKS[NAV_LINKS.length - 1].href;
         setActiveHref(lastHref);
-        const lastPath = `/${lastHref.slice(1)}`;
-        if (window.location.pathname !== lastPath) {
-          window.history.replaceState(null, '', lastPath);
-        }
+        scheduleReplacePath(`/${lastHref.slice(1)}`);
         return;
       }
 
@@ -62,10 +68,7 @@ export function Navbar({ onEnquire, onNavigate }: NavbarProps) {
       }
       setActiveHref(current);
       if (current) {
-        const path = `/${current.slice(1)}`;
-        if (window.location.pathname !== path) {
-          window.history.replaceState(null, '', path);
-        }
+        scheduleReplacePath(`/${current.slice(1)}`);
       }
     };
 
@@ -97,6 +100,7 @@ export function Navbar({ onEnquire, onNavigate }: NavbarProps) {
       window.removeEventListener('wheel', releaseLock);
       window.removeEventListener('touchstart', releaseLock);
       if (unlockTimerRef.current) window.clearTimeout(unlockTimerRef.current);
+      if (historyTimerRef.current) window.clearTimeout(historyTimerRef.current);
     };
   }, []);
 
@@ -139,7 +143,7 @@ export function Navbar({ onEnquire, onNavigate }: NavbarProps) {
         <motion.div
           initial={{ y: -24, opacity: 0 }}
           animate={{ y: 0, opacity: 1 }}
-          transition={{ duration: 0.7, delay: 0.65, ease: EASE_LUXURY }}
+          transition={{ duration: 0.5, delay: 0.15, ease: EASE_LUXURY }}
           className={`pointer-events-auto max-w-[1440px] mx-auto rounded-full px-3 sm:px-4 py-2 sm:py-2.5 flex items-center justify-between gap-3 transition-all duration-400 ${
             scrolled
               ? 'bg-[#fcf9f4]/94 backdrop-blur-2xl border border-[#c5a059]/45 shadow-[0_14px_42px_rgba(8,21,14,0.14)]'

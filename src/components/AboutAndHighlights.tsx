@@ -178,7 +178,7 @@ export function AboutAndHighlights({ onEnquire }: AboutAndHighlightsProps) {
         id="highlights"
         className="relative py-16 sm:py-24 lg:py-32 bg-[#0d2016] text-[#f6f1e8] overflow-hidden"
       >
-        <div className="pointer-events-none absolute -top-20 right-0 w-[460px] h-[460px] rounded-full bg-[#dfbe78]/15 blur-[120px] animate-orb" />
+        <div className="hidden sm:block pointer-events-none absolute -top-20 right-0 w-[460px] h-[460px] rounded-full bg-[#dfbe78]/15 blur-[120px] animate-orb" />
         <RoyalCrest light className="absolute -left-16 bottom-12 hidden md:block" />
 
         <div className="max-w-[1380px] mx-auto px-5 sm:px-8 relative z-10">
@@ -210,10 +210,10 @@ export function AboutAndHighlights({ onEnquire }: AboutAndHighlightsProps) {
               return (
                 <motion.div
                   key={item.label}
-                  initial={{ opacity: 0, y: 26, scale: 0.94, filter: 'blur(4px)' }}
-                  whileInView={{ opacity: 1, y: 0, scale: 1, filter: 'blur(0px)' }}
+                  initial={{ opacity: 0, y: 20, scale: 0.96 }}
+                  whileInView={{ opacity: 1, y: 0, scale: 1 }}
                   viewport={{ once: true, amount: 'some' }}
-                  transition={{ duration: 0.62, delay: idx * 0.045, ease: EASE_LUXURY }}
+                  transition={{ duration: 0.45, delay: Math.min(idx * 0.035, 0.25), ease: EASE_LUXURY }}
                 >
                   <TiltCard
                     dark

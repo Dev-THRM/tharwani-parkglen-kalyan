@@ -66,7 +66,10 @@ export function BlogsSection({ onEnquire }: BlogsSectionProps) {
                   <img
                     src={post.image}
                     alt={post.title}
+                    width={640}
+                    height={400}
                     loading="lazy"
+                    decoding="async"
                     className="w-full h-full object-cover group-hover:scale-108 transition-transform duration-700 ease-out"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-[#08150e]/60 via-transparent to-transparent" />

@@ -249,7 +249,10 @@ export function PhilosophyScrollShowcase() {
                 <img
                   src={PILLAR_MEDIA[idx].src}
                   alt={item.title}
+                  width={640}
+                  height={400}
                   loading="lazy"
+                  decoding="async"
                   className="w-full h-full object-cover"
                 />
                 <span className="absolute top-3 left-3 rounded-full bg-[#0d2016]/90 text-[#dfbe78] text-[10px] font-bold uppercase tracking-[0.18em] px-3 py-1">

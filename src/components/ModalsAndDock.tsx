@@ -136,7 +136,11 @@ export function EnquiryModal({ open, context, onClose }: EnquiryModalProps) {
                   aria-hidden="true"
                 />
                 <input
+                  id="modal-name"
+                  name="name"
                   type="text"
+                  autoComplete="name"
+                  aria-label="Full Name"
                   required
                   value={fullName}
                   onChange={(e) => setFullName(e.target.value)}
@@ -144,7 +148,11 @@ export function EnquiryModal({ open, context, onClose }: EnquiryModalProps) {
                   className="w-full rounded-xl border-2 border-[#dfd3be] bg-white px-4 py-3 text-base sm:text-sm focus:outline-none focus:border-[#0d2016]"
                 />
                 <input
+                  id="modal-phone"
+                  name="phone"
                   type="tel"
+                  autoComplete="tel"
+                  aria-label="Mobile Number"
                   required
                   value={mobile}
                   onChange={(e) => setMobile(e.target.value)}
@@ -152,7 +160,11 @@ export function EnquiryModal({ open, context, onClose }: EnquiryModalProps) {
                   className="w-full rounded-xl border-2 border-[#dfd3be] bg-white px-4 py-3 text-base sm:text-sm focus:outline-none focus:border-[#0d2016]"
                 />
                 <input
+                  id="modal-email"
+                  name="email"
                   type="email"
+                  autoComplete="email"
+                  aria-label="Email Address"
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="Email Address (Optional)"

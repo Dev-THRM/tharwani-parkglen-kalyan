@@ -42,10 +42,9 @@ export function Reveal({
   children,
   className = '',
   delay = 0,
-  y = 28,
+  y = 24,
   x = 0,
-  duration = 0.76,
-  blur = false,
+  duration = 0.62,
 }: RevealProps) {
   return (
     <motion.div
@@ -53,13 +52,11 @@ export function Reveal({
         opacity: 0,
         y,
         x,
-        ...(blur ? { filter: 'blur(6px)' } : {}),
       }}
       whileInView={{
         opacity: 1,
         y: 0,
         x: 0,
-        ...(blur ? { filter: 'blur(0px)' } : {}),
       }}
       viewport={{ once: true, amount: 'some' }}
       transition={{ duration, delay, ease: EASE_LUXURY }}
@@ -105,7 +102,10 @@ export function ParallaxImage({
       <motion.img
         src={src}
         alt={alt}
+        width={1200}
+        height={900}
         loading="lazy"
+        decoding="async"
         style={{ y, scale: 1.12 }}
         className={`w-full h-full object-cover will-change-transform ${imgClassName}`}
       />
@@ -301,7 +301,10 @@ export function CurtainImage({
       <motion.img
         src={src}
         alt={alt}
+        width={1200}
+        height={800}
         loading="lazy"
+        decoding="async"
         initial={{ scale: 1.14 }}
         whileInView={{ scale: 1 }}
         viewport={{ once: true, amount: 'some' }}
@@ -476,7 +479,7 @@ export function AnimatedCounter({
 }
 
 export function AmbientParticles() {
-  const particles = Array.from({ length: 24 }, (_, i) => ({
+  const particles = Array.from({ length: 14 }, (_, i) => ({
     id: i,
     left: `${(i * 19.3 + 5) % 95}%`,
     top: `${(i * 21.7 + 9) % 88}%`,
@@ -486,7 +489,7 @@ export function AmbientParticles() {
   }));
 
   return (
-    <div className="absolute inset-0 overflow-hidden pointer-events-none z-[2]">
+    <div className="hidden sm:block absolute inset-0 overflow-hidden pointer-events-none z-[2]">
       {particles.map((p) => (
         <motion.span
           key={p.id}
@@ -519,7 +522,7 @@ export function Preloader() {
   const [visible, setVisible] = useState(true);
 
   useEffect(() => {
-    const timer = setTimeout(() => setVisible(false), 950);
+    const timer = setTimeout(() => setVisible(false), 260);
     return () => clearTimeout(timer);
   }, []);
 
@@ -529,31 +532,33 @@ export function Preloader() {
         <motion.div
           key="preloader"
           initial={{ opacity: 1 }}
-          exit={{ clipPath: 'inset(0% 0% 100% 0%)' }}
-          transition={{ duration: 0.78, ease: EASE_LUXURY }}
+          exit={{ opacity: 0 }}
+          transition={{ duration: 0.35, ease: EASE_LUXURY }}
           className="fixed inset-0 z-[100] bg-[#0d2016] flex flex-col items-center justify-center px-6"
         >
           <motion.div
-            initial={{ opacity: 0, y: 18, scale: 0.94 }}
+            initial={{ opacity: 0, y: 12, scale: 0.96 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
-            transition={{ duration: 0.55, ease: EASE_LUXURY }}
+            transition={{ duration: 0.25, ease: EASE_LUXURY }}
             className="text-center"
           >
-            <div className="bg-[#f6f1e8] rounded-2xl px-6 py-4 shadow-2xl border border-[#dfbe78]/40 inline-block mb-5">
+            <div className="bg-[#f6f1e8] rounded-2xl px-6 py-4 shadow-2xl border border-[#dfbe78]/40 inline-block mb-4">
               <img
                 src="/images/brand/logo.webp"
                 alt="Tharwani Parkglen"
+                width={160}
+                height={48}
                 className="h-10 sm:h-12 w-auto"
               />
             </div>
             <p className="text-[11px] font-semibold tracking-[0.34em] uppercase text-[#dfbe78]">
               Where Family Moments Begin
             </p>
-            <div className="w-48 h-[2px] mx-auto mt-5 bg-[#f6f1e8]/15 rounded-full overflow-hidden">
+            <div className="w-44 h-[2px] mx-auto mt-4 bg-[#f6f1e8]/15 rounded-full overflow-hidden">
               <motion.div
                 initial={{ x: '-100%' }}
                 animate={{ x: '0%' }}
-                transition={{ duration: 0.85, ease: EASE_LUXURY }}
+                transition={{ duration: 0.28, ease: EASE_LUXURY }}
                 className="h-full w-full bg-gradient-to-r from-[#8b6729] via-[#dfbe78] to-[#f6f1e8]"
               />
             </div>
