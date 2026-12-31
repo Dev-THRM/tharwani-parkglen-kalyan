@@ -10,10 +10,11 @@ import {
   EyeOff,
   FileText,
   ImagePlus,
+  Loader2,
   Lock,
   LogOut,
   Plus,
-  RotateCcw,
+  RefreshCw,
   Save,
   Search,
   Send,
@@ -22,17 +23,17 @@ import {
 } from 'lucide-react';
 import { BRAND } from '../data/siteContent';
 import type { BlogSectionBlock } from '../data/blogsData';
+import { supabase } from '../lib/supabase';
 import {
   BLOG_CATEGORIES,
   COVER_PRESETS,
+  deleteBlogPost,
   estimateReadTime,
-  getAdminPasscode,
-  isAdminAuthenticated,
-  loadAllBlogs,
-  resetDefaultBlogs,
-  saveAllBlogs,
-  setAdminAuthenticated,
+  fetchAllBlogsAdmin,
   slugify,
+  updateBlogStatus,
+  uploadCoverImage,
+  upsertBlogPost,
   type StoredBlogPost,
 } from '../lib/blogStore';
 import { EASE_LUXURY } from './MotionPrimitives';
@@ -63,43 +64,100 @@ function createEmptyPost(): StoredBlogPost {
 }
 
 export function AdminBlogStudio({ onExit }: AdminBlogStudioProps) {
-  const [authed, setAuthed] = useState<boolean>(() => isAdminAuthenticated());
+  const [authChecking, setAuthChecking] = useState(true);
+  const [authedEmail, setAuthedEmail] = useState<string | null>(null);
+  const [emailInput, setEmailInput] = useState('');
   const [passInput, setPassInput] = useState('');
   const [showPass, setShowPass] = useState(false);
+  const [signingIn, setSigningIn] = useState(false);
   const [authError, setAuthError] = useState('');
 
-  const [posts, setPosts] = useState<StoredBlogPost[]>(() => loadAllBlogs());
+  const [posts, setPosts] = useState<StoredBlogPost[]>([]);
+  const [loadingPosts, setLoadingPosts] = useState(false);
+  const [dbError, setDbError] = useState('');
   const [search, setSearch] = useState('');
   const [filter, setFilter] = useState<'all' | 'published' | 'draft'>('all');
 
   const [editing, setEditing] = useState<StoredBlogPost | null>(null);
+  const [saving, setSaving] = useState(false);
+  const [uploadingImage, setUploadingImage] = useState(false);
   const [editorTab, setEditorTab] = useState<'write' | 'preview'>('write');
   const [toast, setToast] = useState<string | null>(null);
   const [confirmDeleteId, setConfirmDeleteId] = useState<string | null>(null);
 
   useEffect(() => {
     if (!toast) return;
-    const t = window.setTimeout(() => setToast(null), 2800);
+    const t = window.setTimeout(() => setToast(null), 3200);
     return () => window.clearTimeout(t);
   }, [toast]);
 
   const showToast = (msg: string) => setToast(msg);
 
-  const handleLogin = (e: React.FormEvent) => {
-    e.preventDefault();
-    if (passInput.trim() === getAdminPasscode()) {
-      setAdminAuthenticated(true);
-      setAuthed(true);
-      setAuthError('');
-      setPassInput('');
+  const loadPosts = async () => {
+    setLoadingPosts(true);
+    setDbError('');
+    const { posts: rows, error } = await fetchAllBlogsAdmin();
+    setLoadingPosts(false);
+    if (error) {
+      setDbError(error);
     } else {
-      setAuthError('Incorrect passcode. Please try again.');
+      setPosts(rows);
     }
   };
 
-  const handleLogout = () => {
-    setAdminAuthenticated(false);
-    setAuthed(false);
+  // Restore active Supabase session on mount
+  useEffect(() => {
+    if (!supabase) {
+      setAuthChecking(false);
+      return;
+    }
+    supabase.auth.getSession().then(({ data }) => {
+      const email = data.session?.user?.email ?? null;
+      setAuthedEmail(email);
+      setAuthChecking(false);
+      if (email) {
+        loadPosts();
+      }
+    });
+
+    const { data: sub } = supabase.auth.onAuthStateChange((_event, session) => {
+      const email = session?.user?.email ?? null;
+      setAuthedEmail(email);
+      if (email) {
+        loadPosts();
+      } else {
+        setPosts([]);
+      }
+    });
+
+    return () => sub.subscription.unsubscribe();
+  }, []);
+
+  const handleLogin = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!supabase) {
+      setAuthError('Supabase is not configured. Check your environment variables.');
+      return;
+    }
+    setAuthError('');
+    setSigningIn(true);
+    const { data, error } = await supabase.auth.signInWithPassword({
+      email: emailInput.trim(),
+      password: passInput,
+    });
+    setSigningIn(false);
+
+    if (error || !data.session) {
+      setAuthError(error?.message || 'Invalid email or password.');
+      return;
+    }
+    setPassInput('');
+    setAuthedEmail(data.user.email ?? emailInput.trim());
+  };
+
+  const handleLogout = async () => {
+    if (supabase) await supabase.auth.signOut();
+    setAuthedEmail(null);
     setEditing(null);
   };
 
@@ -137,7 +195,7 @@ export function AdminBlogStudio({ onExit }: AdminBlogStudioProps) {
     setEditorTab('write');
   };
 
-  const persistPost = (status: 'published' | 'draft') => {
+  const persistPost = async (status: StoredBlogPost['status']) => {
     if (!editing) return;
     if (!editing.title.trim()) {
       showToast('Please enter a blog title first.');
@@ -163,56 +221,62 @@ export function AdminBlogStudio({ onExit }: AdminBlogStudioProps) {
       updatedAt: new Date().toISOString(),
     };
 
-    const exists = posts.some((p) => p.id === finalPost.id);
-    const next = exists
-      ? posts.map((p) => (p.id === finalPost.id ? finalPost : p))
-      : [finalPost, ...posts];
+    setSaving(true);
+    const { error } = await upsertBlogPost(finalPost);
+    setSaving(false);
 
-    setPosts(next);
-    saveAllBlogs(next);
+    if (error) {
+      showToast(`Error saving: ${error}`);
+      return;
+    }
+
+    await loadPosts();
     setEditing(null);
     showToast(status === 'published' ? 'Blog published live!' : 'Saved as draft.');
   };
 
-  const handleToggleStatus = (post: StoredBlogPost) => {
+  const handleToggleStatus = async (post: StoredBlogPost) => {
     const nextStatus: StoredBlogPost['status'] =
       post.status === 'published' ? 'draft' : 'published';
-    const next = posts.map((p) =>
-      p.id === post.id ? { ...p, status: nextStatus, updatedAt: new Date().toISOString() } : p
+    const { error } = await updateBlogStatus(post.id, nextStatus);
+    if (error) {
+      showToast(`Error: ${error}`);
+      return;
+    }
+    setPosts((prev) =>
+      prev.map((p) => (p.id === post.id ? { ...p, status: nextStatus } : p))
     );
-    setPosts(next);
-    saveAllBlogs(next);
     showToast(nextStatus === 'published' ? 'Post published live!' : 'Moved to drafts.');
   };
 
-  const handleDelete = (id: string) => {
-    const next = posts.filter((p) => p.id !== id);
-    setPosts(next);
-    saveAllBlogs(next);
+  const handleDelete = async (id: string) => {
+    const { error } = await deleteBlogPost(id);
+    if (error) {
+      showToast(`Error: ${error}`);
+      return;
+    }
+    setPosts((prev) => prev.filter((p) => p.id !== id));
     setConfirmDeleteId(null);
     showToast('Post deleted.');
   };
 
-  const handleReset = () => {
-    const defaults = resetDefaultBlogs();
-    setPosts(defaults);
-    showToast('Restored default live-site blogs.');
-  };
-
-  const handleImageUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
+  const handleImageUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
     if (!file || !editing) return;
-    if (file.size > 2.5 * 1024 * 1024) {
-      showToast('Please choose an image under 2.5 MB.');
+    if (file.size > 5 * 1024 * 1024) {
+      showToast('Please choose an image under 5 MB.');
       return;
     }
-    const reader = new FileReader();
-    reader.onload = () => {
-      if (typeof reader.result === 'string') {
-        setEditing({ ...editing, image: reader.result });
-      }
-    };
-    reader.readAsDataURL(file);
+    setUploadingImage(true);
+    const { url, error } = await uploadCoverImage(file);
+    setUploadingImage(false);
+
+    if (error || !url) {
+      showToast(`Upload failed: ${error || 'Try again.'}`);
+      return;
+    }
+    setEditing({ ...editing, image: url });
+    showToast('Cover image uploaded!');
   };
 
   const updateSection = (idx: number, patch: Partial<BlogSectionBlock>) => {
@@ -234,8 +298,16 @@ export function AdminBlogStudio({ onExit }: AdminBlogStudioProps) {
     setEditing({ ...editing, sections: editing.sections.filter((_, i) => i !== idx) });
   };
 
-  // Passcode Login Screen
-  if (!authed) {
+  if (authChecking) {
+    return (
+      <div className="min-h-screen bg-[#0d2016] text-[#dfbe78] flex items-center justify-center">
+        <Loader2 className="w-7 h-7 animate-spin" />
+      </div>
+    );
+  }
+
+  // Real Supabase Email + Password Login
+  if (!authedEmail) {
     return (
       <div className="min-h-screen bg-[#0d2016] text-[#f6f1e8] flex flex-col items-center justify-center px-5 py-12 relative overflow-hidden">
         <div className="pointer-events-none absolute -top-32 -right-32 w-[420px] h-[420px] rounded-full bg-[#c59f56]/12 blur-[120px]" />
@@ -257,16 +329,30 @@ export function AdminBlogStudio({ onExit }: AdminBlogStudioProps) {
           <form onSubmit={handleLogin} className="space-y-4">
             <div>
               <label className="block text-[11px] uppercase tracking-[0.16em] font-bold text-[#0d2016] mb-1.5">
-                Admin Passcode
+                Admin Email
+              </label>
+              <input
+                type="email"
+                required
+                autoFocus
+                value={emailInput}
+                onChange={(e) => setEmailInput(e.target.value)}
+                placeholder="admin@parkglenkalyan.com"
+                className="w-full rounded-xl border-2 border-[#dfd3be] bg-white px-4 py-3.5 text-sm focus:outline-none focus:border-[#0d2016]"
+              />
+            </div>
+
+            <div>
+              <label className="block text-[11px] uppercase tracking-[0.16em] font-bold text-[#0d2016] mb-1.5">
+                Password
               </label>
               <div className="relative">
                 <input
                   type={showPass ? 'text' : 'password'}
                   required
-                  autoFocus
                   value={passInput}
                   onChange={(e) => setPassInput(e.target.value)}
-                  placeholder="Enter passcode"
+                  placeholder="Enter password"
                   className="w-full rounded-xl border-2 border-[#dfd3be] bg-white pl-4 pr-12 py-3.5 text-sm focus:outline-none focus:border-[#0d2016]"
                 />
                 <button
@@ -288,9 +374,11 @@ export function AdminBlogStudio({ onExit }: AdminBlogStudioProps) {
 
             <button
               type="submit"
-              className="btn-sheen w-full rounded-full bg-[#c59f56] hover:bg-[#b58f47] text-[#0d2016] border border-[#e2c68b]/35 py-3.5 text-xs font-bold uppercase tracking-[0.15em] transition-colors cursor-pointer"
+              disabled={signingIn}
+              className="btn-sheen w-full inline-flex items-center justify-center gap-2 rounded-full bg-[#c59f56] hover:bg-[#b58f47] text-[#0d2016] border border-[#e2c68b]/35 py-3.5 text-xs font-bold uppercase tracking-[0.15em] transition-colors cursor-pointer disabled:opacity-70"
             >
-              Unlock Blog Studio
+              {signingIn && <Loader2 className="w-4 h-4 animate-spin" />}
+              {signingIn ? 'Signing In...' : 'Sign In'}
             </button>
           </form>
 
@@ -318,7 +406,7 @@ export function AdminBlogStudio({ onExit }: AdminBlogStudioProps) {
             </div>
             <div className="hidden sm:block">
               <div className="text-[10px] font-bold uppercase tracking-[0.22em] text-[#dfbe78]">
-                Content Management
+                Signed in as {authedEmail}
               </div>
               <div className="font-serif text-lg font-bold leading-none">Blog Studio</div>
             </div>
@@ -350,24 +438,24 @@ export function AdminBlogStudio({ onExit }: AdminBlogStudioProps) {
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
           <div>
             <p className="text-[11px] font-bold uppercase tracking-[0.22em] text-[#8b6729]">
-              Editorial Dashboard
+              Live Database · Supabase
             </p>
             <h1 className="font-serif text-3xl sm:text-4xl font-bold text-[#0d2016] mt-1">
               Manage Blog Articles
             </h1>
             <p className="text-[13.5px] text-[#4e5852] mt-1">
-              Write, save drafts, and publish updates instantly to the website’s Blogs section.
+              Changes published here appear immediately for every visitor on the website.
             </p>
           </div>
 
           <div className="flex flex-wrap items-center gap-2.5">
             <button
               type="button"
-              onClick={handleReset}
+              onClick={loadPosts}
               className="inline-flex items-center gap-1.5 rounded-full border border-[#dfd3be] bg-white px-4 py-2.5 text-xs font-semibold text-[#4e5852] hover:border-[#0d2016] hover:text-[#0d2016] transition-colors cursor-pointer"
             >
-              <RotateCcw className="w-3.5 h-3.5" />
-              Reset Defaults
+              <RefreshCw className={`w-3.5 h-3.5 ${loadingPosts ? 'animate-spin' : ''}`} />
+              Refresh
             </button>
             <button
               type="button"
@@ -379,6 +467,13 @@ export function AdminBlogStudio({ onExit }: AdminBlogStudioProps) {
             </button>
           </div>
         </div>
+
+        {dbError && (
+          <div className="mb-6 rounded-2xl bg-red-50 border border-red-200 px-5 py-4 text-sm text-red-800">
+            <strong>Database setup needed:</strong> {dbError}. Run{' '}
+            <code>supabase/schema.sql</code> once in your Supabase SQL Editor, then click Refresh.
+          </div>
+        )}
 
         {/* Stats Strip */}
         <div className="grid grid-cols-3 gap-4 mb-8">
@@ -432,22 +527,18 @@ export function AdminBlogStudio({ onExit }: AdminBlogStudioProps) {
           </div>
         </div>
 
-        {/* Storage honesty notice */}
-        <div className="mb-6 rounded-2xl bg-[#fcf9f4] border border-[#c5a059]/35 px-4 py-3 text-[12px] text-[#4e5852] flex flex-wrap items-center justify-between gap-2">
-          <span>
-            <strong>Local Browser Storage Mode:</strong> Changes sync instantly with your site’s{' '}
-            <code>/blogs</code> section on this browser. Connect <strong>Supabase / Firebase</strong>{' '}
-            for multi-device publishing.
-          </span>
-        </div>
-
         {/* Blog List Cards */}
-        {filteredPosts.length === 0 ? (
+        {loadingPosts ? (
+          <div className="rounded-3xl bg-white border border-[#dfd3be] p-12 text-center text-[#5b635d]">
+            <Loader2 className="w-7 h-7 animate-spin mx-auto mb-2 text-[#0d2016]" />
+            Loading articles...
+          </div>
+        ) : filteredPosts.length === 0 ? (
           <div className="rounded-3xl bg-white border border-[#dfd3be] p-12 text-center">
             <FileText className="w-10 h-10 text-[#c59f56] mx-auto mb-3" />
             <h3 className="font-serif text-xl font-bold text-[#0d2016]">No matching blogs</h3>
             <p className="text-sm text-[#5b635d] mt-1">
-              Try a different search or click “Write New Blog” to publish your first update.
+              Click “Write New Blog” to publish your first article.
             </p>
           </div>
         ) : (
@@ -614,7 +705,6 @@ export function AdminBlogStudio({ onExit }: AdminBlogStudioProps) {
               <div className="flex-1 overflow-y-auto p-6 sm:p-8 space-y-6">
                 {editorTab === 'write' ? (
                   <>
-                    {/* Core Metadata */}
                     <div className="grid sm:grid-cols-2 gap-4">
                       <div className="sm:col-span-2">
                         <label className="block text-[11px] uppercase tracking-[0.16em] font-bold text-[#0d2016] mb-1.5">
@@ -692,18 +782,23 @@ export function AdminBlogStudio({ onExit }: AdminBlogStudioProps) {
                         <div className="sm:col-span-7 space-y-3">
                           <div className="flex flex-wrap gap-2">
                             <label className="inline-flex items-center gap-1.5 rounded-full bg-[#0d2016] text-[#dfbe78] px-4 py-2 text-xs font-bold cursor-pointer hover:bg-[#143021]">
-                              <ImagePlus className="w-3.5 h-3.5" />
-                              Upload Image
+                              {uploadingImage ? (
+                                <Loader2 className="w-3.5 h-3.5 animate-spin" />
+                              ) : (
+                                <ImagePlus className="w-3.5 h-3.5" />
+                              )}
+                              {uploadingImage ? 'Uploading...' : 'Upload Image'}
                               <input
                                 type="file"
                                 accept="image/*"
+                                disabled={uploadingImage}
                                 onChange={handleImageUpload}
                                 className="hidden"
                               />
                             </label>
                             <input
                               type="url"
-                              value={editing.image.startsWith('data:') ? '' : editing.image}
+                              value={editing.image}
                               onChange={(e) => setEditing({ ...editing, image: e.target.value })}
                               placeholder="Or paste image URL..."
                               className="flex-1 min-w-[180px] rounded-full border border-[#dfd3be] bg-[#fcf9f4] px-4 py-1.5 text-xs focus:outline-none focus:border-[#0d2016]"
@@ -739,7 +834,7 @@ export function AdminBlogStudio({ onExit }: AdminBlogStudioProps) {
                       </div>
                     </div>
 
-                    {/* Short Excerpt */}
+                    {/* Excerpt */}
                     <div>
                       <label className="block text-[11px] uppercase tracking-[0.16em] font-bold text-[#0d2016] mb-1.5">
                         Short Excerpt (shown on blog card)
@@ -825,7 +920,6 @@ export function AdminBlogStudio({ onExit }: AdminBlogStudioProps) {
                     </div>
                   </>
                 ) : (
-                  /* Live Preview Tab */
                   <div className="rounded-3xl overflow-hidden bg-white border border-[#dfd3be] shadow-md">
                     <div className="relative aspect-[21/9] min-h-[180px] bg-[#0d2016]">
                       <img
@@ -889,19 +983,25 @@ export function AdminBlogStudio({ onExit }: AdminBlogStudioProps) {
                 <div className="flex items-center gap-2.5">
                   <button
                     type="button"
+                    disabled={saving}
                     onClick={() => persistPost('draft')}
-                    className="inline-flex items-center gap-1.5 rounded-full border border-[#0d2016]/25 bg-[#fcf9f4] px-5 py-2.5 text-xs font-bold uppercase tracking-[0.12em] text-[#0d2016] hover:bg-[#efe8da] transition-colors cursor-pointer"
+                    className="inline-flex items-center gap-1.5 rounded-full border border-[#0d2016]/25 bg-[#fcf9f4] px-5 py-2.5 text-xs font-bold uppercase tracking-[0.12em] text-[#0d2016] hover:bg-[#efe8da] transition-colors cursor-pointer disabled:opacity-60"
                   >
                     <Save className="w-3.5 h-3.5" />
                     Save Draft
                   </button>
                   <button
                     type="button"
+                    disabled={saving}
                     onClick={() => persistPost('published')}
-                    className="btn-sheen inline-flex items-center gap-1.5 rounded-full bg-[#c59f56] hover:bg-[#b58f47] text-[#0d2016] border border-[#e2c68b]/35 px-6 py-2.5 text-xs font-bold uppercase tracking-[0.13em] transition-colors cursor-pointer"
+                    className="btn-sheen inline-flex items-center gap-1.5 rounded-full bg-[#c59f56] hover:bg-[#b58f47] text-[#0d2016] border border-[#e2c68b]/35 px-6 py-2.5 text-xs font-bold uppercase tracking-[0.13em] transition-colors cursor-pointer disabled:opacity-60"
                   >
-                    <Send className="w-3.5 h-3.5" />
-                    Publish Live
+                    {saving ? (
+                      <Loader2 className="w-3.5 h-3.5 animate-spin" />
+                    ) : (
+                      <Send className="w-3.5 h-3.5" />
+                    )}
+                    {saving ? 'Publishing...' : 'Publish Live'}
                   </button>
                 </div>
               </div>

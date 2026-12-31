@@ -1,12 +1,25 @@
-import { BLOG_POSTS, type BlogPost } from '../data/blogsData';
+import { BLOG_POSTS, type BlogPost, type BlogSectionBlock } from '../data/blogsData';
+import { isSupabaseConfigured, supabase } from './supabase';
 
 export interface StoredBlogPost extends BlogPost {
   status: 'published' | 'draft';
   updatedAt: string;
 }
 
-const STORAGE_KEY = 'parkglen_blogs_v1';
-const AUTH_KEY = 'parkglen_admin_session_v1';
+interface BlogRow {
+  id: string;
+  slug: string;
+  category: string;
+  title: string;
+  date: string;
+  read_time: string;
+  image: string;
+  excerpt: string;
+  sections: BlogSectionBlock[];
+  status: 'published' | 'draft';
+  updated_at: string;
+}
+
 export const BLOGS_UPDATED_EVENT = 'parkglen:blogs-updated';
 
 export const COVER_PRESETS = [
@@ -27,39 +40,44 @@ export const BLOG_CATEGORIES = [
   'Lifestyle',
 ];
 
-function getDefaultPosts(): StoredBlogPost[] {
+function rowToPost(row: BlogRow): StoredBlogPost {
+  return {
+    id: row.id,
+    slug: row.slug,
+    category: row.category,
+    title: row.title,
+    date: row.date,
+    readTime: row.read_time,
+    image: row.image,
+    excerpt: row.excerpt,
+    sections: Array.isArray(row.sections) ? row.sections : [],
+    status: row.status,
+    updatedAt: row.updated_at,
+  };
+}
+
+function postToRow(post: StoredBlogPost) {
+  return {
+    id: post.id,
+    slug: post.slug,
+    category: post.category,
+    title: post.title,
+    date: post.date,
+    read_time: post.readTime,
+    image: post.image,
+    excerpt: post.excerpt,
+    sections: post.sections,
+    status: post.status,
+    updated_at: new Date().toISOString(),
+  };
+}
+
+export function getSeededFallbackPosts(): StoredBlogPost[] {
   return BLOG_POSTS.map((post) => ({
     ...post,
     status: 'published',
     updatedAt: new Date().toISOString(),
   }));
-}
-
-export function loadAllBlogs(): StoredBlogPost[] {
-  try {
-    const raw = window.localStorage.getItem(STORAGE_KEY);
-    if (!raw) return getDefaultPosts();
-    const parsed = JSON.parse(raw) as StoredBlogPost[];
-    if (!Array.isArray(parsed) || parsed.length === 0) return getDefaultPosts();
-    return parsed;
-  } catch {
-    return getDefaultPosts();
-  }
-}
-
-export function loadPublishedBlogs(): StoredBlogPost[] {
-  return loadAllBlogs().filter((p) => p.status === 'published');
-}
-
-export function saveAllBlogs(posts: StoredBlogPost[]): void {
-  window.localStorage.setItem(STORAGE_KEY, JSON.stringify(posts));
-  window.dispatchEvent(new CustomEvent(BLOGS_UPDATED_EVENT));
-}
-
-export function resetDefaultBlogs(): StoredBlogPost[] {
-  const defaults = getDefaultPosts();
-  saveAllBlogs(defaults);
-  return defaults;
 }
 
 export function slugify(text: string): string {
@@ -88,24 +106,90 @@ export function estimateReadTime(post: Pick<StoredBlogPost, 'excerpt' | 'section
   return `${mins} min read`;
 }
 
-export function getAdminPasscode(): string {
-  const envPass = import.meta.env.VITE_ADMIN_PASSCODE as string | undefined;
-  return envPass && envPass.trim() ? envPass.trim() : 'parkglen2026';
-}
-
-export function isAdminAuthenticated(): boolean {
+/** Public reader: fetch live published blogs from Supabase (falls back cleanly to seeded posts) */
+export async function fetchPublishedBlogs(): Promise<StoredBlogPost[]> {
+  if (!isSupabaseConfigured || !supabase) {
+    return getSeededFallbackPosts();
+  }
   try {
-    return window.sessionStorage.getItem(AUTH_KEY) === 'true';
+    const { data, error } = await supabase
+      .from('blogs')
+      .select('*')
+      .eq('status', 'published')
+      .order('created_at', { ascending: false });
+
+    if (error || !data) {
+      return getSeededFallbackPosts();
+    }
+    if (data.length === 0) {
+      return [];
+    }
+    return (data as BlogRow[]).map(rowToPost);
   } catch {
-    return false;
+    return getSeededFallbackPosts();
   }
 }
 
-export function setAdminAuthenticated(val: boolean): void {
-  try {
-    if (val) window.sessionStorage.setItem(AUTH_KEY, 'true');
-    else window.sessionStorage.removeItem(AUTH_KEY);
-  } catch {
-    // ignore storage restrictions
-  }
+/** Admin: fetch all blogs (published + drafts) */
+export async function fetchAllBlogsAdmin(): Promise<{
+  posts: StoredBlogPost[];
+  error?: string;
+}> {
+  if (!supabase) return { posts: [], error: 'Supabase is not configured.' };
+  const { data, error } = await supabase
+    .from('blogs')
+    .select('*')
+    .order('created_at', { ascending: false });
+
+  if (error) return { posts: [], error: error.message };
+  return { posts: ((data as BlogRow[]) || []).map(rowToPost) };
+}
+
+/** Admin: create or update a blog post */
+export async function upsertBlogPost(post: StoredBlogPost): Promise<{ error?: string }> {
+  if (!supabase) return { error: 'Supabase is not configured.' };
+  const { error } = await supabase.from('blogs').upsert(postToRow(post), { onConflict: 'id' });
+  if (error) return { error: error.message };
+  window.dispatchEvent(new CustomEvent(BLOGS_UPDATED_EVENT));
+  return {};
+}
+
+/** Admin: toggle published/draft status */
+export async function updateBlogStatus(
+  id: string,
+  status: 'published' | 'draft'
+): Promise<{ error?: string }> {
+  if (!supabase) return { error: 'Supabase is not configured.' };
+  const { error } = await supabase
+    .from('blogs')
+    .update({ status, updated_at: new Date().toISOString() })
+    .eq('id', id);
+  if (error) return { error: error.message };
+  window.dispatchEvent(new CustomEvent(BLOGS_UPDATED_EVENT));
+  return {};
+}
+
+/** Admin: delete a blog post */
+export async function deleteBlogPost(id: string): Promise<{ error?: string }> {
+  if (!supabase) return { error: 'Supabase is not configured.' };
+  const { error } = await supabase.from('blogs').delete().eq('id', id);
+  if (error) return { error: error.message };
+  window.dispatchEvent(new CustomEvent(BLOGS_UPDATED_EVENT));
+  return {};
+}
+
+/** Admin: upload cover image to public Supabase Storage bucket `blog-covers` */
+export async function uploadCoverImage(file: File): Promise<{ url?: string; error?: string }> {
+  if (!supabase) return { error: 'Supabase is not configured.' };
+  const ext = file.name.split('.').pop()?.toLowerCase() || 'jpg';
+  const filePath = `covers/${Date.now()}-${Math.random().toString(36).slice(2, 8)}.${ext}`;
+
+  const { error } = await supabase.storage
+    .from('blog-covers')
+    .upload(filePath, file, { cacheControl: '31536000', upsert: false });
+
+  if (error) return { error: error.message };
+
+  const { data } = supabase.storage.from('blog-covers').getPublicUrl(filePath);
+  return { url: data.publicUrl };
 }

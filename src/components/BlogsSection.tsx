@@ -2,7 +2,11 @@ import { useEffect, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { ArrowRight, Calendar, Clock, X } from 'lucide-react';
 import { BLOG_INTRO, type BlogPost } from '../data/blogsData';
-import { BLOGS_UPDATED_EVENT, loadPublishedBlogs } from '../lib/blogStore';
+import {
+  BLOGS_UPDATED_EVENT,
+  fetchPublishedBlogs,
+  getSeededFallbackPosts,
+} from '../lib/blogStore';
 import { EASE_LUXURY, Reveal, SectionHeading, TiltCard } from './MotionPrimitives';
 
 interface BlogsSectionProps {
@@ -10,16 +14,21 @@ interface BlogsSectionProps {
 }
 
 export function BlogsSection({ onEnquire }: BlogsSectionProps) {
-  const [posts, setPosts] = useState<BlogPost[]>(() => loadPublishedBlogs());
+  const [posts, setPosts] = useState<BlogPost[]>(() => getSeededFallbackPosts());
   const [activePost, setActivePost] = useState<BlogPost | null>(null);
 
   useEffect(() => {
-    const sync = () => setPosts(loadPublishedBlogs());
+    let active = true;
+    const sync = () => {
+      fetchPublishedBlogs().then((data) => {
+        if (active) setPosts(data);
+      });
+    };
+    sync();
     window.addEventListener(BLOGS_UPDATED_EVENT, sync);
-    window.addEventListener('storage', sync);
     return () => {
+      active = false;
       window.removeEventListener(BLOGS_UPDATED_EVENT, sync);
-      window.removeEventListener('storage', sync);
     };
   }, []);
 
