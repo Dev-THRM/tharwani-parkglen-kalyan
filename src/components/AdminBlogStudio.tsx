@@ -338,7 +338,7 @@ export function AdminBlogStudio({ onExit }: AdminBlogStudioProps) {
                 value={emailInput}
                 onChange={(e) => setEmailInput(e.target.value)}
                 placeholder="admin@parkglenkalyan.com"
-                className="w-full rounded-xl border-2 border-[#dfd3be] bg-white px-4 py-3.5 text-sm focus:outline-none focus:border-[#0d2016]"
+                className="w-full rounded-xl border-2 border-[#dfd3be] bg-white px-4 py-3.5 text-base sm:text-sm focus:outline-none focus:border-[#0d2016]"
               />
             </div>
 
@@ -353,7 +353,7 @@ export function AdminBlogStudio({ onExit }: AdminBlogStudioProps) {
                   value={passInput}
                   onChange={(e) => setPassInput(e.target.value)}
                   placeholder="Enter password"
-                  className="w-full rounded-xl border-2 border-[#dfd3be] bg-white pl-4 pr-12 py-3.5 text-sm focus:outline-none focus:border-[#0d2016]"
+                  className="w-full rounded-xl border-2 border-[#dfd3be] bg-white pl-4 pr-12 py-3.5 text-base sm:text-sm focus:outline-none focus:border-[#0d2016]"
                 />
                 <button
                   type="button"
@@ -476,7 +476,7 @@ export function AdminBlogStudio({ onExit }: AdminBlogStudioProps) {
         )}
 
         {/* Stats Strip */}
-        <div className="grid grid-cols-3 gap-4 mb-8">
+        <div className="grid grid-cols-3 gap-2.5 sm:gap-4 mb-8">
           {[
             { label: 'Total Articles', value: stats.total, accent: 'text-[#0d2016]' },
             { label: 'Published Live', value: stats.published, accent: 'text-[#1e5c2b]' },
@@ -484,12 +484,12 @@ export function AdminBlogStudio({ onExit }: AdminBlogStudioProps) {
           ].map((st) => (
             <div
               key={st.label}
-              className="rounded-2xl bg-white border border-[#dfd3be] p-5 shadow-sm"
+              className="rounded-2xl bg-white border border-[#dfd3be] p-3.5 sm:p-5 shadow-sm"
             >
-              <div className={`font-serif text-3xl font-bold tabular-nums ${st.accent}`}>
+              <div className={`font-serif text-2xl sm:text-3xl font-bold tabular-nums ${st.accent}`}>
                 {st.value}
               </div>
-              <div className="text-[11px] uppercase tracking-[0.16em] text-[#5b635d] font-bold mt-1">
+              <div className="text-[9.5px] sm:text-[11px] uppercase tracking-[0.12em] sm:tracking-[0.16em] text-[#5b635d] font-bold mt-1 leading-tight">
                 {st.label}
               </div>
             </div>
@@ -586,7 +586,7 @@ export function AdminBlogStudio({ onExit }: AdminBlogStudioProps) {
                     </span>
                   </div>
 
-                  <h3 className="font-serif text-[19px] font-bold text-[#0d2016] leading-snug truncate">
+                  <h3 className="font-serif text-[18px] sm:text-[19px] font-bold text-[#0d2016] leading-snug break-words sm:truncate">
                     {post.title}
                   </h3>
                   <p className="text-[13px] text-[#4e5852] line-clamp-2 mt-1">{post.excerpt}</p>
@@ -653,31 +653,31 @@ export function AdminBlogStudio({ onExit }: AdminBlogStudioProps) {
               className="relative w-full max-w-4xl bg-[#fcf9f4] h-full flex flex-col shadow-2xl border-l-2 border-[#dfbe78]/40"
             >
               {/* Editor Top Bar */}
-              <div className="px-6 py-4 bg-[#0d2016] text-[#f6f1e8] flex items-center justify-between gap-4 shrink-0">
-                <div className="flex items-center gap-3">
+              <div className="px-3.5 sm:px-6 py-3 sm:py-4 bg-[#0d2016] text-[#f6f1e8] flex items-center justify-between gap-2.5 sm:gap-4 shrink-0">
+                <div className="flex items-center gap-2.5 sm:gap-3 min-w-0 flex-1">
                   <button
                     type="button"
                     onClick={() => setEditing(null)}
-                    className="w-9 h-9 rounded-full border border-[#f6f1e8]/25 flex items-center justify-center hover:border-[#dfbe78] hover:text-[#dfbe78] transition-colors cursor-pointer"
+                    className="w-9 h-9 shrink-0 rounded-full border border-[#f6f1e8]/25 flex items-center justify-center hover:border-[#dfbe78] hover:text-[#dfbe78] transition-colors cursor-pointer"
                   >
                     <X className="w-4 h-4" />
                   </button>
-                  <div>
-                    <div className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#dfbe78]">
+                  <div className="min-w-0">
+                    <div className="text-[9.5px] sm:text-[10px] font-bold uppercase tracking-[0.18em] sm:tracking-[0.2em] text-[#dfbe78]">
                       {posts.some((p) => p.id === editing.id) ? 'Edit Article' : 'New Article'}
                     </div>
-                    <div className="font-serif text-lg font-bold leading-tight truncate max-w-[260px] sm:max-w-md">
+                    <div className="font-serif text-[15px] sm:text-lg font-bold leading-tight truncate">
                       {editing.title || 'Untitled Blog Post'}
                     </div>
                   </div>
                 </div>
 
                 {/* Write / Preview Tabs */}
-                <div className="flex items-center gap-1 rounded-full bg-[#143021] p-1 border border-[#f6f1e8]/15">
+                <div className="flex items-center gap-1 rounded-full bg-[#143021] p-1 border border-[#f6f1e8]/15 shrink-0">
                   <button
                     type="button"
                     onClick={() => setEditorTab('write')}
-                    className={`px-3.5 py-1.5 rounded-full text-xs font-bold transition-colors cursor-pointer flex items-center gap-1.5 ${
+                    className={`px-2.5 sm:px-3.5 py-1.5 rounded-full text-[11px] sm:text-xs font-bold transition-colors cursor-pointer flex items-center gap-1 sm:gap-1.5 ${
                       editorTab === 'write'
                         ? 'bg-[#c59f56] text-[#0d2016]'
                         : 'text-[#f6f1e8]/80 hover:text-[#dfbe78]'
@@ -689,7 +689,7 @@ export function AdminBlogStudio({ onExit }: AdminBlogStudioProps) {
                   <button
                     type="button"
                     onClick={() => setEditorTab('preview')}
-                    className={`px-3.5 py-1.5 rounded-full text-xs font-bold transition-colors cursor-pointer flex items-center gap-1.5 ${
+                    className={`px-2.5 sm:px-3.5 py-1.5 rounded-full text-[11px] sm:text-xs font-bold transition-colors cursor-pointer flex items-center gap-1 sm:gap-1.5 ${
                       editorTab === 'preview'
                         ? 'bg-[#c59f56] text-[#0d2016]'
                         : 'text-[#f6f1e8]/80 hover:text-[#dfbe78]'
@@ -702,7 +702,7 @@ export function AdminBlogStudio({ onExit }: AdminBlogStudioProps) {
               </div>
 
               {/* Editor Body */}
-              <div className="flex-1 overflow-y-auto p-6 sm:p-8 space-y-6">
+              <div className="flex-1 overflow-y-auto p-4 sm:p-8 space-y-5 sm:space-y-6">
                 {editorTab === 'write' ? (
                   <>
                     <div className="grid sm:grid-cols-2 gap-4">
@@ -976,16 +976,16 @@ export function AdminBlogStudio({ onExit }: AdminBlogStudioProps) {
               </div>
 
               {/* Editor Footer Action Bar */}
-              <div className="px-6 py-4 bg-white border-t border-[#dfd3be] flex flex-wrap items-center justify-between gap-3 shrink-0">
-                <span className="text-xs text-[#5b635d] font-medium">
+              <div className="px-4 sm:px-6 pt-3 sm:pt-4 pb-[max(0.9rem,env(safe-area-inset-bottom))] bg-white border-t border-[#dfd3be] flex flex-col-reverse sm:flex-row sm:items-center justify-between gap-2.5 sm:gap-3 shrink-0">
+                <span className="text-[11.5px] sm:text-xs text-[#5b635d] font-medium text-center sm:text-left">
                   Estimated read time: <strong>{estimateReadTime(editing)}</strong>
                 </span>
-                <div className="flex items-center gap-2.5">
+                <div className="grid grid-cols-2 sm:flex sm:items-center gap-2 sm:gap-2.5">
                   <button
                     type="button"
                     disabled={saving}
                     onClick={() => persistPost('draft')}
-                    className="inline-flex items-center gap-1.5 rounded-full border border-[#0d2016]/25 bg-[#fcf9f4] px-5 py-2.5 text-xs font-bold uppercase tracking-[0.12em] text-[#0d2016] hover:bg-[#efe8da] transition-colors cursor-pointer disabled:opacity-60"
+                    className="inline-flex items-center justify-center gap-1.5 rounded-full border border-[#0d2016]/25 bg-[#fcf9f4] px-4 sm:px-5 py-2.5 text-[11px] sm:text-xs font-bold uppercase tracking-[0.11em] sm:tracking-[0.12em] text-[#0d2016] hover:bg-[#efe8da] transition-colors cursor-pointer disabled:opacity-60"
                   >
                     <Save className="w-3.5 h-3.5" />
                     Save Draft
@@ -994,7 +994,7 @@ export function AdminBlogStudio({ onExit }: AdminBlogStudioProps) {
                     type="button"
                     disabled={saving}
                     onClick={() => persistPost('published')}
-                    className="btn-sheen inline-flex items-center gap-1.5 rounded-full bg-[#c59f56] hover:bg-[#b58f47] text-[#0d2016] border border-[#e2c68b]/35 px-6 py-2.5 text-xs font-bold uppercase tracking-[0.13em] transition-colors cursor-pointer disabled:opacity-60"
+                    className="btn-sheen inline-flex items-center justify-center gap-1.5 rounded-full bg-[#c59f56] hover:bg-[#b58f47] text-[#0d2016] border border-[#e2c68b]/35 px-4 sm:px-6 py-2.5 text-[11px] sm:text-xs font-bold uppercase tracking-[0.11em] sm:tracking-[0.13em] transition-colors cursor-pointer disabled:opacity-60"
                   >
                     {saving ? (
                       <Loader2 className="w-3.5 h-3.5 animate-spin" />

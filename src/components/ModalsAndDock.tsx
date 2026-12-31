@@ -79,7 +79,8 @@ export function EnquiryModal({ open, context, onClose }: EnquiryModalProps) {
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.95, y: 12 }}
             transition={{ duration: 0.34, ease: EASE_LUXURY }}
-            className="relative w-full max-w-md rounded-3xl bg-[#f6f1e8] text-[#1b221e] p-7 sm:p-8 shadow-2xl border-2 border-[#dfbe78]/60"
+            data-lenis-prevent
+            className="relative w-full max-w-md max-h-[92svh] overflow-y-auto rounded-2xl sm:rounded-3xl bg-[#f6f1e8] text-[#1b221e] p-5 sm:p-8 shadow-2xl border-2 border-[#dfbe78]/60"
           >
             <button
               onClick={onClose}
@@ -140,7 +141,7 @@ export function EnquiryModal({ open, context, onClose }: EnquiryModalProps) {
                   value={fullName}
                   onChange={(e) => setFullName(e.target.value)}
                   placeholder="Full Name *"
-                  className="w-full rounded-xl border-2 border-[#dfd3be] bg-white px-4 py-3 text-sm focus:outline-none focus:border-[#0d2016]"
+                  className="w-full rounded-xl border-2 border-[#dfd3be] bg-white px-4 py-3 text-base sm:text-sm focus:outline-none focus:border-[#0d2016]"
                 />
                 <input
                   type="tel"
@@ -148,14 +149,14 @@ export function EnquiryModal({ open, context, onClose }: EnquiryModalProps) {
                   value={mobile}
                   onChange={(e) => setMobile(e.target.value)}
                   placeholder="Mobile Number *"
-                  className="w-full rounded-xl border-2 border-[#dfd3be] bg-white px-4 py-3 text-sm focus:outline-none focus:border-[#0d2016]"
+                  className="w-full rounded-xl border-2 border-[#dfd3be] bg-white px-4 py-3 text-base sm:text-sm focus:outline-none focus:border-[#0d2016]"
                 />
                 <input
                   type="email"
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="Email Address (Optional)"
-                  className="w-full rounded-xl border-2 border-[#dfd3be] bg-white px-4 py-3 text-sm focus:outline-none focus:border-[#0d2016]"
+                  className="w-full rounded-xl border-2 border-[#dfd3be] bg-white px-4 py-3 text-base sm:text-sm focus:outline-none focus:border-[#0d2016]"
                 />
                 {error && (
                   <p className="text-[12px] text-red-700 bg-red-50 border border-red-200 rounded-lg px-3 py-2">
@@ -227,9 +228,9 @@ export function LightboxModal({ image, onClose }: LightboxProps) {
             <img
               src={image.src}
               alt={image.title}
-              className="max-h-[78vh] w-auto rounded-2xl border-2 border-[#dfbe78]/45 shadow-2xl object-contain bg-white"
+              className="max-h-[72svh] sm:max-h-[78vh] w-auto rounded-xl sm:rounded-2xl border-2 border-[#dfbe78]/45 shadow-2xl object-contain bg-white"
             />
-            <p className="mt-4 font-serif text-xl font-semibold text-[#dfbe78] text-center">
+            <p className="mt-3 sm:mt-4 font-serif text-base sm:text-xl font-semibold text-[#dfbe78] text-center px-2">
               {image.title}
             </p>
           </motion.div>
@@ -263,7 +264,7 @@ export function LegalModal({ docKey, onClose }: LegalModalProps) {
             exit={{ opacity: 0, y: 12, scale: 0.96 }}
             transition={{ duration: 0.3, ease: EASE_LUXURY }}
             data-lenis-prevent
-            className="relative max-w-2xl w-full max-h-[82vh] overflow-y-auto rounded-3xl bg-[#f6f1e8] text-[#1b221e] p-7 sm:p-9 shadow-2xl border-2 border-[#dfbe78]/50"
+            className="relative max-w-2xl w-full max-h-[88svh] sm:max-h-[82vh] overflow-y-auto rounded-2xl sm:rounded-3xl bg-[#f6f1e8] text-[#1b221e] p-5 sm:p-9 shadow-2xl border-2 border-[#dfbe78]/50"
           >
             <button
               onClick={onClose}
@@ -275,7 +276,7 @@ export function LegalModal({ docKey, onClose }: LegalModalProps) {
             <p className="text-[10.5px] uppercase tracking-[0.22em] text-[#8b6729] font-bold">
               Legal Information
             </p>
-            <h3 className="font-serif text-3xl font-bold text-[#0d2016] mt-1">{doc.title}</h3>
+            <h3 className="font-serif text-2xl sm:text-3xl font-bold text-[#0d2016] mt-1 pr-10">{doc.title}</h3>
             <div className="mt-5 space-y-4 text-[14px] leading-[1.75] text-[#4e5852]">
               {doc.paragraphs.map((p, i) => (
                 <p key={i}>{p}</p>
@@ -334,8 +335,8 @@ export function FloatingDock({ onEnquire, onScrollTop }: FloatingDockProps) {
         </motion.a>
       </div>
 
-      {/* Mobile Sticky Bottom Dock */}
-      <div className="lg:hidden fixed bottom-0 left-0 right-0 z-40 bg-[#0d2016]/97 backdrop-blur-xl border-t border-[#dfbe78]/40 px-3 py-2.5 grid grid-cols-3 gap-2">
+      {/* Mobile Sticky Bottom Dock (Safe-Area Aware for iOS/Android) */}
+      <div className="lg:hidden fixed bottom-0 left-0 right-0 z-40 bg-[#0d2016]/97 backdrop-blur-xl border-t border-[#dfbe78]/40 px-3 pt-2.5 pb-[max(0.625rem,env(safe-area-inset-bottom))] grid grid-cols-3 gap-2 shadow-[0_-10px_30px_rgba(8,21,14,0.35)]">
         <a
           href={BRAND.phoneTel}
           className="flex flex-col items-center justify-center gap-1 rounded-xl py-2 text-[#f6f1e8] text-[11px] font-bold"

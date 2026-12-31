@@ -81,8 +81,8 @@ export function FaqAndContact({ onEnquire, onOpenLegal, onNavigate }: FaqAndCont
   return (
     <>
       {/* FAQ Section (Cream Warm) */}
-      <section id="faqs" className="cream-pattern py-24 sm:py-28 bg-[#fcf9f4]">
-        <div className="max-w-4xl mx-auto px-5 sm:px-8">
+      <section id="faqs" className="cream-pattern py-16 sm:py-24 lg:py-28 bg-[#fcf9f4]">
+        <div className="max-w-4xl mx-auto px-4 sm:px-8">
           <SectionHeading
             eyebrow="Good to Know"
             title="Frequently Asked"
@@ -109,16 +109,16 @@ export function FaqAndContact({ onEnquire, onOpenLegal, onNavigate }: FaqAndCont
                   <button
                     type="button"
                     onClick={() => setOpenFaq(isOpen ? -1 : idx)}
-                    className="w-full px-6 py-5 flex items-center justify-between gap-4 text-left cursor-pointer"
+                    className="w-full px-4 sm:px-6 py-4 sm:py-5 flex items-center justify-between gap-3 sm:gap-4 text-left cursor-pointer"
                   >
-                    <span className="font-serif text-[19.5px] sm:text-[21px] text-[#0d2016] font-semibold leading-snug">
+                    <span className="font-serif text-[16.5px] sm:text-[21px] text-[#0d2016] font-semibold leading-snug">
                       <span className="text-[#8b6729] mr-2 italic">Q.</span>
                       {item.q}
                     </span>
                     <motion.span
                       animate={{ rotate: isOpen ? 180 : 0 }}
                       transition={{ type: 'spring', stiffness: 320, damping: 22 }}
-                      className={`w-9 h-9 rounded-full shrink-0 flex items-center justify-center border transition-colors ${
+                      className={`w-8 h-8 sm:w-9 sm:h-9 rounded-full shrink-0 flex items-center justify-center border transition-colors ${
                         isOpen
                           ? 'bg-[#0d2016] text-[#dfbe78] border-[#0d2016]'
                           : 'border-[#0d2016]/25 text-[#0d2016]'
@@ -137,7 +137,7 @@ export function FaqAndContact({ onEnquire, onOpenLegal, onNavigate }: FaqAndCont
                         transition={{ duration: 0.34, ease: EASE_LUXURY }}
                         className="overflow-hidden"
                       >
-                        <p className="px-6 pb-6 text-[14.8px] leading-[1.72] text-[#4e5852] border-t border-[#dfd3be] pt-4">
+                        <p className="px-4 sm:px-6 pb-5 sm:pb-6 text-[13.8px] sm:text-[14.8px] leading-[1.7] text-[#4e5852] border-t border-[#dfd3be] pt-3.5 sm:pt-4">
                           {item.a}
                         </p>
                       </motion.div>
@@ -166,11 +166,11 @@ export function FaqAndContact({ onEnquire, onOpenLegal, onNavigate }: FaqAndCont
       {/* Contact Us + MahaRERA QR + Form (Royal Green) */}
       <section
         id="contact"
-        className="relative py-24 sm:py-32 bg-[#0d2016] text-[#f6f1e8] overflow-hidden"
+        className="relative py-16 sm:py-24 lg:py-32 bg-[#0d2016] text-[#f6f1e8] overflow-hidden"
       >
         <div className="pointer-events-none absolute -top-20 right-0 w-[440px] h-[440px] rounded-full bg-[#dfbe78]/16 blur-[120px] animate-orb" />
 
-        <div className="max-w-[1380px] mx-auto px-5 sm:px-8 relative z-10">
+        <div className="max-w-[1380px] mx-auto px-4 sm:px-8 relative z-10">
           <div className="grid lg:grid-cols-12 gap-10 lg:gap-14 items-start">
             {/* Left Info & Genuine MahaRERA QR */}
             <div className="lg:col-span-6">
@@ -222,11 +222,11 @@ export function FaqAndContact({ onEnquire, onOpenLegal, onNavigate }: FaqAndCont
                   <div className="w-12 h-12 rounded-xl bg-[#f6f1e8]/12 border border-[#dfbe78]/40 flex items-center justify-center text-[#dfbe78] shrink-0">
                     <Mail className="w-5 h-5" />
                   </div>
-                  <div>
+                  <div className="min-w-0">
                     <div className="text-[10.5px] uppercase tracking-[0.2em] text-[#dfbe78] font-bold">
                       Email
                     </div>
-                    <div className="text-[15.5px] text-[#f6f1e8] font-semibold mt-0.5">
+                    <div className="text-[14px] sm:text-[15.5px] text-[#f6f1e8] font-semibold mt-0.5 break-all">
                       {BRAND.email}
                     </div>
                   </div>
@@ -238,19 +238,19 @@ export function FaqAndContact({ onEnquire, onOpenLegal, onNavigate }: FaqAndCont
                 <motion.div
                   whileHover={{ y: -4, boxShadow: '0 24px 60px rgba(223,190,120,0.22)' }}
                   transition={{ duration: 0.3, ease: EASE_LUXURY }}
-                  className="mt-7 rounded-2xl bg-[#f6f1e8] text-[#1b221e] p-5 flex items-center gap-5 max-w-md shadow-2xl border-2 border-[#dfbe78]/60"
+                  className="mt-7 rounded-2xl bg-[#f6f1e8] text-[#1b221e] p-4 sm:p-5 flex items-center gap-3.5 sm:gap-5 max-w-md shadow-2xl border-2 border-[#dfbe78]/60"
                 >
                   <img
                     src={BRAND.reraQr}
                     alt={`MahaRERA QR Code ${BRAND.reraNumber}`}
-                    className="w-24 h-24 rounded-xl border border-[#dfd3be] p-1 bg-white shrink-0"
+                    className="w-20 h-20 sm:w-24 sm:h-24 rounded-xl border border-[#dfd3be] p-1 bg-white shrink-0"
                   />
-                  <div>
-                    <div className="inline-flex items-center gap-1.5 text-[10.5px] font-bold uppercase tracking-[0.16em] text-[#0d2016]">
-                      <ShieldCheck className="w-3.5 h-3.5" />
+                  <div className="min-w-0">
+                    <div className="inline-flex items-center gap-1.5 text-[10px] sm:text-[10.5px] font-bold uppercase tracking-[0.14em] sm:tracking-[0.16em] text-[#0d2016]">
+                      <ShieldCheck className="w-3.5 h-3.5 shrink-0" />
                       MahaRERA Registered
                     </div>
-                    <div className="font-mono text-[14.5px] font-bold text-[#0d2016] mt-1">
+                    <div className="font-mono text-[12.5px] sm:text-[14.5px] font-bold text-[#0d2016] mt-1 break-all">
                       {BRAND.reraNumber}
                     </div>
                     <a
@@ -269,11 +269,11 @@ export function FaqAndContact({ onEnquire, onOpenLegal, onNavigate }: FaqAndCont
 
             {/* Right Interactive Enquiry Form (Cream White Card) */}
             <Reveal delay={0.15} className="lg:col-span-6">
-              <div className="rounded-3xl bg-[#f6f1e8] text-[#1b221e] p-7 sm:p-10 shadow-[0_30px_80px_rgba(0,0,0,0.32)] border-2 border-[#dfbe78]/50">
+              <div className="rounded-3xl bg-[#f6f1e8] text-[#1b221e] p-5 sm:p-10 shadow-[0_30px_80px_rgba(0,0,0,0.32)] border-2 border-[#dfbe78]/50">
                 <p className="text-[11px] font-bold uppercase tracking-[0.22em] text-[#0d2016]">
                   Enquire Now
                 </p>
-                <h3 className="mt-1 font-serif text-3xl sm:text-[2.25rem] text-[#0d2016] font-bold">
+                <h3 className="mt-1 font-serif text-[1.75rem] sm:text-[2.25rem] text-[#0d2016] font-bold leading-tight">
                   Schedule Your <span className="italic text-[#8b6729]">Private Tour</span>
                 </h3>
                 <p className="mt-2 text-[13px] text-[#4e5852]">
@@ -350,7 +350,7 @@ export function FaqAndContact({ onEnquire, onOpenLegal, onNavigate }: FaqAndCont
                         value={name}
                         onChange={(e) => setName(e.target.value)}
                         placeholder="Enter your full name"
-                        className="w-full rounded-xl border-2 border-[#dfd3be] bg-white px-4 py-3.5 text-[14.5px] text-[#1b221e] focus:outline-none focus:border-[#0d2016] focus:ring-2 focus:ring-[#0d2016]/15 transition-all"
+                        className="w-full rounded-xl border-2 border-[#dfd3be] bg-white px-4 py-3 sm:py-3.5 text-base sm:text-[14.5px] text-[#1b221e] focus:outline-none focus:border-[#0d2016] focus:ring-2 focus:ring-[#0d2016]/15 transition-all"
                       />
                     </div>
 
@@ -365,7 +365,7 @@ export function FaqAndContact({ onEnquire, onOpenLegal, onNavigate }: FaqAndCont
                           value={phone}
                           onChange={(e) => setPhone(e.target.value)}
                           placeholder="+91 XXXXX XXXXX"
-                          className="w-full rounded-xl border-2 border-[#dfd3be] bg-white px-4 py-3.5 text-[14.5px] text-[#1b221e] focus:outline-none focus:border-[#0d2016] focus:ring-2 focus:ring-[#0d2016]/15 transition-all"
+                          className="w-full rounded-xl border-2 border-[#dfd3be] bg-white px-4 py-3 sm:py-3.5 text-base sm:text-[14.5px] text-[#1b221e] focus:outline-none focus:border-[#0d2016] focus:ring-2 focus:ring-[#0d2016]/15 transition-all"
                         />
                       </div>
                       <div>
@@ -377,7 +377,7 @@ export function FaqAndContact({ onEnquire, onOpenLegal, onNavigate }: FaqAndCont
                           value={email}
                           onChange={(e) => setEmail(e.target.value)}
                           placeholder="you@example.com"
-                          className="w-full rounded-xl border-2 border-[#dfd3be] bg-white px-4 py-3.5 text-[14.5px] text-[#1b221e] focus:outline-none focus:border-[#0d2016] focus:ring-2 focus:ring-[#0d2016]/15 transition-all"
+                          className="w-full rounded-xl border-2 border-[#dfd3be] bg-white px-4 py-3 sm:py-3.5 text-base sm:text-[14.5px] text-[#1b221e] focus:outline-none focus:border-[#0d2016] focus:ring-2 focus:ring-[#0d2016]/15 transition-all"
                         />
                       </div>
                     </div>
@@ -386,8 +386,8 @@ export function FaqAndContact({ onEnquire, onOpenLegal, onNavigate }: FaqAndCont
                       <label className="block text-[11px] uppercase tracking-[0.16em] font-bold text-[#0d2016] mb-1.5">
                         Captcha Verification *
                       </label>
-                      <div className="flex items-center gap-3">
-                        <div className="shrink-0 rounded-xl bg-[#0d2016] text-[#dfbe78] px-4 py-3.5 font-mono text-sm font-bold tracking-wider select-none flex items-center gap-2.5">
+                      <div className="flex items-center gap-2.5 sm:gap-3">
+                        <div className="shrink-0 rounded-xl bg-[#0d2016] text-[#dfbe78] px-3 sm:px-4 py-3 sm:py-3.5 font-mono text-[13px] sm:text-sm font-bold tracking-wider select-none flex items-center gap-2">
                           <span>
                             {captcha.a} + {captcha.b} = ?
                           </span>
@@ -405,11 +405,12 @@ export function FaqAndContact({ onEnquire, onOpenLegal, onNavigate }: FaqAndCont
                         </div>
                         <input
                           type="text"
+                          inputMode="numeric"
                           required
                           value={captchaInput}
                           onChange={(e) => setCaptchaInput(e.target.value)}
-                          placeholder="Enter answer"
-                          className="flex-1 rounded-xl border-2 border-[#dfd3be] bg-white px-4 py-3.5 text-[14.5px] text-[#1b221e] focus:outline-none focus:border-[#0d2016] focus:ring-2 focus:ring-[#0d2016]/15 transition-all"
+                          placeholder="Answer"
+                          className="flex-1 min-w-0 rounded-xl border-2 border-[#dfd3be] bg-white px-3.5 sm:px-4 py-3 sm:py-3.5 text-base sm:text-[14.5px] text-[#1b221e] focus:outline-none focus:border-[#0d2016] focus:ring-2 focus:ring-[#0d2016]/15 transition-all"
                         />
                       </div>
                     </div>
@@ -444,7 +445,7 @@ export function FaqAndContact({ onEnquire, onOpenLegal, onNavigate }: FaqAndCont
       </section>
 
       {/* Footer & Legal Disclaimer (Deep Royal Green) */}
-      <footer className="bg-[#08150e] text-[#f6f1e8]/80 border-t border-[#dfbe78]/30 py-12 pb-24 lg:pb-12">
+      <footer className="bg-[#08150e] text-[#f6f1e8]/80 border-t border-[#dfbe78]/30 pt-12 pb-[calc(6.5rem+env(safe-area-inset-bottom))] lg:pb-12">
         <div className="max-w-[1380px] mx-auto px-5 sm:px-8">
           <div className="flex flex-col md:flex-row items-center justify-between gap-6 pb-8 border-b border-[#f6f1e8]/12">
             <div className="bg-[#f6f1e8] rounded-xl px-3.5 py-2 shadow-sm">

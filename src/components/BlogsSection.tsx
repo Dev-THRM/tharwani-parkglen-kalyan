@@ -43,9 +43,9 @@ export function BlogsSection({ onEnquire }: BlogsSectionProps) {
   return (
     <section
       id="blogs"
-      className="cream-pattern relative py-24 sm:py-32 bg-[#f6f1e8] overflow-x-clip"
+      className="cream-pattern relative py-16 sm:py-24 lg:py-32 bg-[#f6f1e8] overflow-x-clip"
     >
-      <div className="max-w-[1380px] mx-auto px-5 sm:px-8 relative z-10">
+      <div className="max-w-[1380px] mx-auto px-4 sm:px-8 relative z-10">
         <SectionHeading
           eyebrow="Insights & Updates"
           title="Tharwani Parkglen"
@@ -117,7 +117,7 @@ export function BlogsSection({ onEnquire }: BlogsSectionProps) {
       {/* Interactive Article Reader Modal */}
       <AnimatePresence>
         {activePost && (
-          <div className="fixed inset-0 z-[94] flex items-center justify-center p-4 sm:p-6">
+          <div className="fixed inset-0 z-[94] flex items-center justify-center p-3 sm:p-6">
             <motion.div
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
@@ -131,36 +131,36 @@ export function BlogsSection({ onEnquire }: BlogsSectionProps) {
               exit={{ opacity: 0, y: 16, scale: 0.96 }}
               transition={{ duration: 0.36, ease: EASE_LUXURY }}
               data-lenis-prevent
-              className="relative max-w-3xl w-full max-h-[86vh] overflow-y-auto rounded-3xl bg-[#fcf9f4] text-[#1b221e] shadow-2xl border-2 border-[#dfbe78]/45"
+              className="relative max-w-3xl w-full max-h-[90svh] sm:max-h-[86vh] overflow-y-auto rounded-2xl sm:rounded-3xl bg-[#fcf9f4] text-[#1b221e] shadow-2xl border-2 border-[#dfbe78]/45"
             >
               {/* Modal Cover Image */}
-              <div className="relative aspect-[21/9] min-h-[180px] overflow-hidden bg-[#0d2016]">
+              <div className="relative aspect-[16/10] sm:aspect-[21/9] min-h-[170px] overflow-hidden bg-[#0d2016]">
                 <img
                   src={activePost.image}
                   alt={activePost.title}
                   className="w-full h-full object-cover"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#08150e]/85 via-[#08150e]/25 to-transparent" />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#08150e]/88 via-[#08150e]/30 to-transparent" />
                 <button
                   type="button"
                   onClick={() => setActivePost(null)}
                   aria-label="Close article"
-                  className="absolute top-4 right-4 w-10 h-10 rounded-full bg-[#fcf9f4] text-[#0d2016] flex items-center justify-center shadow-lg hover:bg-[#c59f56] transition-colors cursor-pointer"
+                  className="absolute top-3 right-3 sm:top-4 sm:right-4 w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-[#fcf9f4] text-[#0d2016] flex items-center justify-center shadow-lg hover:bg-[#c59f56] transition-colors cursor-pointer"
                 >
                   <X className="w-4.5 h-4.5" />
                 </button>
-                <div className="absolute bottom-5 left-6 right-6">
-                  <span className="inline-block rounded-full bg-[#c59f56] text-[#0d2016] px-3 py-0.5 text-[10px] font-bold uppercase tracking-[0.2em] mb-2">
+                <div className="absolute bottom-4 left-4 right-4 sm:bottom-5 sm:left-6 sm:right-6">
+                  <span className="inline-block rounded-full bg-[#c59f56] text-[#0d2016] px-3 py-0.5 text-[9.5px] sm:text-[10px] font-bold uppercase tracking-[0.2em] mb-1.5 sm:mb-2">
                     {activePost.category}
                   </span>
-                  <h3 className="font-serif text-xl sm:text-3xl font-bold text-[#f6f1e8] leading-snug">
+                  <h3 className="font-serif text-lg sm:text-3xl font-bold text-[#f6f1e8] leading-snug">
                     {activePost.title}
                   </h3>
                 </div>
               </div>
 
               {/* Article Body */}
-              <div className="p-6 sm:p-9">
+              <div className="p-5 sm:p-9">
                 <div className="flex flex-wrap items-center gap-5 pb-5 mb-6 border-b border-[#dfd3be] text-[12px] font-semibold text-[#5b635d]">
                   <span className="inline-flex items-center gap-1.5">
                     <Calendar className="w-3.5 h-3.5 text-[#8b6729]" />

@@ -100,6 +100,16 @@ export function Navbar({ onEnquire, onNavigate }: NavbarProps) {
     };
   }, []);
 
+  // Lock background scroll while mobile menu drawer is open
+  useEffect(() => {
+    if (!mobileOpen) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    return () => {
+      document.body.style.overflow = prevOverflow;
+    };
+  }, [mobileOpen]);
+
   const handleLinkClick = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
     e.preventDefault();
     setMobileOpen(false);
@@ -140,11 +150,11 @@ export function Navbar({ onEnquire, onNavigate }: NavbarProps) {
           <a
             href="/"
             onClick={(e) => handleLinkClick(e, '#top')}
-            className="flex items-center gap-2.5 shrink-0 pl-1"
+            className="flex items-center gap-2 shrink-0 pl-0.5 sm:pl-1"
           >
             <motion.div
               whileHover={{ scale: 1.03 }}
-              className={`rounded-full px-3.5 py-1.5 transition-all duration-300 border ${
+              className={`rounded-full px-2.5 sm:px-3.5 py-1.5 transition-all duration-300 border ${
                 scrolled
                   ? 'bg-white border-[#dfd3be]/80 shadow-sm'
                   : 'bg-[#f6f1e8] border-[#dfbe78]/50 shadow-md'
@@ -153,7 +163,7 @@ export function Navbar({ onEnquire, onNavigate }: NavbarProps) {
               <img
                 src={BRAND.logo}
                 alt="Tharwani Parkglen Logo"
-                className="h-6 sm:h-7 w-auto object-contain"
+                className="h-5.5 sm:h-7 w-auto object-contain"
               />
             </motion.div>
           </a>
@@ -262,12 +272,13 @@ export function Navbar({ onEnquire, onNavigate }: NavbarProps) {
               animate={{ x: 0 }}
               exit={{ x: '100%' }}
               transition={{ duration: 0.38, ease: EASE_LUXURY }}
-              className="font-nav fixed top-0 right-0 bottom-0 z-[85] w-[86vw] max-w-sm bg-[#0d2016] text-[#f6f1e8] p-7 flex flex-col justify-between shadow-2xl border-l border-[#dfbe78]/30"
+              data-lenis-prevent
+              className="font-nav fixed top-0 right-0 bottom-0 z-[85] w-[86vw] max-w-sm bg-[#0d2016] text-[#f6f1e8] px-6 pt-6 pb-[max(1.5rem,env(safe-area-inset-bottom))] sm:p-7 flex flex-col justify-between overflow-y-auto shadow-2xl border-l border-[#dfbe78]/30"
             >
               <div>
-                <div className="flex items-center justify-between pb-6 border-b border-[#f6f1e8]/15">
+                <div className="flex items-center justify-between pb-4 sm:pb-6 border-b border-[#f6f1e8]/15">
                   <div className="bg-[#f6f1e8] rounded-full px-3.5 py-1.5 shadow-sm">
-                    <img src={BRAND.logo} alt="Tharwani Parkglen" className="h-6.5 w-auto" />
+                    <img src={BRAND.logo} alt="Tharwani Parkglen" className="h-6 w-auto" />
                   </div>
                   <button
                     onClick={() => setMobileOpen(false)}
@@ -278,7 +289,7 @@ export function Navbar({ onEnquire, onNavigate }: NavbarProps) {
                   </button>
                 </div>
 
-                <nav className="mt-6 flex flex-col">
+                <nav className="mt-4 sm:mt-6 flex flex-col">
                   {NAV_LINKS.map((link, idx) => {
                     const isActive = activeHref === link.href;
                     return (
@@ -289,7 +300,7 @@ export function Navbar({ onEnquire, onNavigate }: NavbarProps) {
                         initial={{ opacity: 0, x: 24 }}
                         animate={{ opacity: 1, x: 0 }}
                         transition={{ delay: 0.03 * idx, duration: 0.35, ease: EASE_LUXURY }}
-                        className={`font-serif text-[21px] font-semibold py-3 border-b border-[#f6f1e8]/10 flex items-center justify-between transition-colors ${
+                        className={`font-serif text-[18px] sm:text-[21px] font-semibold py-2.5 sm:py-3 border-b border-[#f6f1e8]/10 flex items-center justify-between transition-colors ${
                           isActive ? 'text-[#dfbe78]' : 'text-[#f6f1e8]/92 hover:text-[#dfbe78]'
                         }`}
                       >

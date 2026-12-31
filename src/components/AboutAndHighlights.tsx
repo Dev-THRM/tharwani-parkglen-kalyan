@@ -77,14 +77,14 @@ export function AboutAndHighlights({ onEnquire }: AboutAndHighlightsProps) {
   return (
     <>
       {/* Royal Green Marquee Ticker */}
-      <div className="bg-[#0d2016] border-y border-[#dfbe78]/40 py-3.5 overflow-hidden select-none shadow-sm">
-        <div className="animate-marquee flex items-center gap-10">
+      <div className="bg-[#0d2016] border-y border-[#dfbe78]/40 py-2.5 sm:py-3.5 overflow-hidden select-none shadow-sm">
+        <div className="animate-marquee flex items-center gap-6 sm:gap-10">
           {[...MARQUEE_WORDS, ...MARQUEE_WORDS].map((item, idx) => (
-            <div key={idx} className="flex items-center gap-10 shrink-0">
-              <span className="text-[13px] font-semibold uppercase tracking-[0.14em] text-[#f6f1e8]">
+            <div key={idx} className="flex items-center gap-6 sm:gap-10 shrink-0">
+              <span className="text-[11.5px] sm:text-[13px] font-semibold uppercase tracking-[0.13em] sm:tracking-[0.14em] text-[#f6f1e8]">
                 {item}
               </span>
-              <span className="w-2 h-2 rotate-45 bg-[#dfbe78]" />
+              <span className="w-1.5 h-1.5 sm:w-2 sm:h-2 rotate-45 bg-[#dfbe78]" />
             </div>
           ))}
         </div>
@@ -93,7 +93,7 @@ export function AboutAndHighlights({ onEnquire }: AboutAndHighlightsProps) {
       {/* Overview & About Section (Cream White) — overflow-x-clip keeps sticky children working */}
       <section
         id="about"
-        className="cream-pattern relative py-24 sm:py-32 bg-[#f6f1e8] overflow-x-clip"
+        className="cream-pattern relative py-16 sm:py-24 lg:py-32 bg-[#f6f1e8] overflow-x-clip"
       >
         <RoyalCrest className="absolute -right-12 top-16 hidden md:block" />
 
@@ -114,7 +114,7 @@ export function AboutAndHighlights({ onEnquire }: AboutAndHighlightsProps) {
                 whileInView={{ opacity: 1, y: 0, scale: 1 }}
                 viewport={{ once: true, amount: 'some' }}
                 transition={{ duration: 0.75, delay: 0.25, ease: EASE_LUXURY }}
-                className="animate-float mt-5 sm:mt-0 sm:absolute sm:-bottom-8 sm:-right-6 bg-[#0d2016] text-[#f6f1e8] rounded-2xl p-6 shadow-2xl border border-[#dfbe78]/45 max-w-xs"
+                className="animate-float mt-4 sm:mt-0 sm:absolute sm:-bottom-8 sm:-right-6 bg-[#0d2016] text-[#f6f1e8] rounded-2xl p-5 sm:p-6 shadow-2xl border border-[#dfbe78]/45 w-full sm:max-w-xs"
               >
                 <div className="flex items-center gap-2 text-[#dfbe78] text-[10.5px] uppercase tracking-[0.2em] font-bold mb-2">
                   <Compass className="w-3.5 h-3.5" />
@@ -176,7 +176,7 @@ export function AboutAndHighlights({ onEnquire }: AboutAndHighlightsProps) {
       {/* Project Highlights Royal Green Band */}
       <section
         id="highlights"
-        className="relative py-24 sm:py-32 bg-[#0d2016] text-[#f6f1e8] overflow-hidden"
+        className="relative py-16 sm:py-24 lg:py-32 bg-[#0d2016] text-[#f6f1e8] overflow-hidden"
       >
         <div className="pointer-events-none absolute -top-20 right-0 w-[460px] h-[460px] rounded-full bg-[#dfbe78]/15 blur-[120px] animate-orb" />
         <RoyalCrest light className="absolute -left-16 bottom-12 hidden md:block" />
@@ -204,7 +204,7 @@ export function AboutAndHighlights({ onEnquire }: AboutAndHighlightsProps) {
             </Reveal>
           </div>
 
-          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-5">
+          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-5">
             {PROJECT_HIGHLIGHTS.map((item, idx) => {
               const Icon = ICON_MAP[item.icon];
               return (
@@ -217,15 +217,15 @@ export function AboutAndHighlights({ onEnquire }: AboutAndHighlightsProps) {
                 >
                   <TiltCard
                     dark
-                    className="group rounded-2xl border border-[#f6f1e8]/22 bg-[#143021]/75 backdrop-blur-sm p-5 sm:p-6 hover:border-[#dfbe78] transition-all duration-300 shadow-lg"
+                    className="group rounded-2xl border border-[#f6f1e8]/22 bg-[#143021]/75 backdrop-blur-sm p-4 sm:p-6 hover:border-[#dfbe78] transition-all duration-300 shadow-lg"
                   >
-                    <div className="w-11 h-11 rounded-xl bg-[#f6f1e8]/12 border border-[#dfbe78]/40 flex items-center justify-center text-[#dfbe78] group-hover:bg-[#dfbe78] group-hover:text-[#08150e] group-hover:rotate-6 transition-all duration-300 mb-4">
-                      <Icon className="w-5 h-5" strokeWidth={1.7} />
+                    <div className="w-9 h-9 sm:w-11 sm:h-11 rounded-xl bg-[#f6f1e8]/12 border border-[#dfbe78]/40 flex items-center justify-center text-[#dfbe78] group-hover:bg-[#dfbe78] group-hover:text-[#08150e] group-hover:rotate-6 transition-all duration-300 mb-3 sm:mb-4">
+                      <Icon className="w-4.5 h-4.5 sm:w-5 sm:h-5" strokeWidth={1.7} />
                     </div>
-                    <div className="text-[11px] uppercase tracking-[0.18em] text-[#f6f1e8]/72 font-semibold">
+                    <div className="text-[9.5px] sm:text-[11px] uppercase tracking-[0.14em] sm:tracking-[0.18em] text-[#f6f1e8]/72 font-semibold">
                       {item.label}
                     </div>
-                    <div className="mt-1.5 font-serif text-[20px] sm:text-[22px] leading-snug text-[#f6f1e8] font-semibold">
+                    <div className="mt-1 sm:mt-1.5 font-serif text-[16px] min-[400px]:text-[18px] sm:text-[22px] leading-snug text-[#f6f1e8] font-semibold break-words">
                       {item.value}
                     </div>
                   </TiltCard>
@@ -241,7 +241,7 @@ export function AboutAndHighlights({ onEnquire }: AboutAndHighlightsProps) {
       </section>
 
       {/* Why Choose Tharwani Parkglen — Sticky Stacked Brochure Cards */}
-      <section className="cream-pattern py-24 sm:py-28 bg-[#fcf9f4] overflow-x-clip">
+      <section className="cream-pattern py-16 sm:py-24 lg:py-28 bg-[#fcf9f4] overflow-x-clip">
         <div className="max-w-[1380px] mx-auto px-5 sm:px-8">
           <div className="grid lg:grid-cols-12 gap-12 lg:gap-16 items-start">
             <div className="lg:col-span-5 lg:sticky lg:top-28">
@@ -265,16 +265,16 @@ export function AboutAndHighlights({ onEnquire }: AboutAndHighlightsProps) {
               </Reveal>
             </div>
 
-            <div ref={timelineRef} className="lg:col-span-7 relative pl-8 sm:pl-10">
+            <div ref={timelineRef} className="lg:col-span-7 relative pl-7 sm:pl-10">
               {/* Background static track */}
-              <div className="absolute left-3 sm:left-3.5 top-3 bottom-3 w-[2px] bg-[#dfd3be]" />
+              <div className="absolute left-2.5 sm:left-3.5 top-3 bottom-3 w-[2px] bg-[#dfd3be]" />
               {/* Scroll-drawn royal green & gold progress line */}
               <motion.div
                 style={{ scaleY: lineScale, transformOrigin: '50% 0%' }}
-                className="absolute left-3 sm:left-3.5 top-3 bottom-3 w-[2px] bg-gradient-to-b from-[#0d2016] via-[#8b6729] to-[#0d2016]"
+                className="absolute left-2.5 sm:left-3.5 top-3 bottom-3 w-[2px] bg-gradient-to-b from-[#0d2016] via-[#8b6729] to-[#0d2016]"
               />
 
-              <div className="space-y-6">
+              <div className="space-y-4 sm:space-y-6">
                 {WHY_CHOOSE_POINTS.map((pt, idx) => (
                   <motion.div
                     key={pt.num}
@@ -283,24 +283,24 @@ export function AboutAndHighlights({ onEnquire }: AboutAndHighlightsProps) {
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true, amount: 'some' }}
                     transition={{ duration: 0.58, delay: 0.04, ease: EASE_LUXURY }}
-                    className="lg:sticky relative rounded-2xl bg-white border border-[#dfd3be] p-6 sm:p-8 shadow-[0_16px_42px_rgba(13,32,22,0.08)] hover:border-[#c5a059] transition-colors group"
+                    className="lg:sticky relative rounded-2xl bg-white border border-[#dfd3be] p-5 sm:p-8 shadow-[0_16px_42px_rgba(13,32,22,0.08)] hover:border-[#c5a059] transition-colors group"
                   >
                     <motion.span
                       initial={{ scale: 0.6 }}
                       whileInView={{ scale: 1 }}
                       viewport={{ once: true, amount: 'some' }}
                       transition={{ duration: 0.45, delay: idx * 0.08, ease: EASE_LUXURY }}
-                      className="absolute -left-[28px] sm:-left-[34px] top-8 w-4 h-4 rounded-full bg-[#fcf9f4] border-[3px] border-[#0d2016] shadow-[0_0_0_5px_rgba(197,160,89,0.2)] group-hover:bg-[#dfbe78] group-hover:shadow-[0_0_0_7px_rgba(223,190,120,0.45)] transition-all"
+                      className="absolute -left-[25px] sm:-left-[34px] top-7 sm:top-8 w-3.5 h-3.5 sm:w-4 sm:h-4 rounded-full bg-[#fcf9f4] border-[3px] border-[#0d2016] shadow-[0_0_0_4px_rgba(197,160,89,0.2)] sm:shadow-[0_0_0_5px_rgba(197,160,89,0.2)] group-hover:bg-[#dfbe78] group-hover:shadow-[0_0_0_7px_rgba(223,190,120,0.45)] transition-all"
                     />
-                    <div className="flex items-start gap-5">
-                      <span className="font-serif italic text-3xl text-[#8b6729] font-bold leading-none pt-1 shrink-0">
+                    <div className="flex items-start gap-3.5 sm:gap-5">
+                      <span className="font-serif italic text-2xl sm:text-3xl text-[#8b6729] font-bold leading-none pt-0.5 shrink-0">
                         {pt.num}
                       </span>
-                      <div>
-                        <h4 className="font-serif text-[22px] sm:text-[25px] text-[#0d2016] font-semibold leading-snug">
+                      <div className="min-w-0">
+                        <h4 className="font-serif text-[19px] sm:text-[25px] text-[#0d2016] font-semibold leading-snug">
                           {pt.title}
                         </h4>
-                        <p className="mt-2 text-[14.5px] leading-[1.7] text-[#4e5852]">{pt.desc}</p>
+                        <p className="mt-1.5 sm:mt-2 text-[13.5px] sm:text-[14.5px] leading-[1.68] text-[#4e5852]">{pt.desc}</p>
                       </div>
                     </div>
                   </motion.div>

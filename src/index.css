@@ -33,12 +33,16 @@
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     text-rendering: optimizeLegibility;
+    overflow-x: clip;
+    -webkit-text-size-adjust: 100%;
   }
 
   body {
-    overflow-x: hidden;
+    overflow-x: clip;
+    overscroll-behavior-x: none;
     background-color: #f6f1e8;
     color: #1b221e;
+    -webkit-tap-highlight-color: transparent;
   }
 
   h1, h2, h3, h4 {
@@ -286,9 +290,25 @@ html.lenis body {
   animation: scroll-dot 1.9s ease-in-out infinite;
 }
 
+/* Hide scrollbars for sleek horizontal mobile pill rails */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
 /* 3D card perspective */
 .tilt-perspective {
   perspective: 900px;
+}
+
+@media (max-width: 767px) {
+  .animate-float {
+    animation: none;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

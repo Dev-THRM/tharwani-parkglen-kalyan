@@ -142,6 +142,9 @@ export function TiltCard({ children, className = '', onClick, dark = false }: Ti
   }, transparent 70%)`;
 
   const handleMove = (e: React.MouseEvent<HTMLDivElement>) => {
+    if (typeof window !== 'undefined' && !window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+      return;
+    }
     const el = ref.current;
     if (!el) return;
     const rect = el.getBoundingClientRect();
@@ -193,6 +196,9 @@ export function MagneticWrap({ children, className = '' }: MagneticButtonProps) 
   const sy = useSpring(y, { stiffness: 260, damping: 18 });
 
   const handleMove = (e: React.MouseEvent<HTMLDivElement>) => {
+    if (typeof window !== 'undefined' && !window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+      return;
+    }
     const el = ref.current;
     if (!el) return;
     const r = el.getBoundingClientRect();
@@ -362,7 +368,7 @@ export function SectionHeading({
       </motion.div>
 
       <h2
-        className={`font-serif text-[2.2rem] sm:text-[2.75rem] lg:text-[3.15rem] leading-[1.12] font-semibold tracking-[-0.015em] ${
+        className={`font-serif text-[1.85rem] min-[400px]:text-[2.15rem] sm:text-[2.75rem] lg:text-[3.15rem] leading-[1.12] font-semibold tracking-[-0.015em] ${
           light ? 'text-[#f6f1e8]' : 'text-[#0d2016]'
         }`}
       >
@@ -405,7 +411,7 @@ export function SectionHeading({
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 'some' }}
           transition={{ duration: 0.7, delay: 0.18, ease: EASE_LUXURY }}
-          className={`mt-4 text-[15px] sm:text-[15.8px] leading-[1.72] ${
+          className={`mt-3.5 sm:mt-4 text-[14px] sm:text-[15.8px] leading-[1.68] sm:leading-[1.72] ${
             light ? 'text-[#f6f1e8]/85' : 'text-[#4e5852]'
           }`}
         >

@@ -30,9 +30,9 @@ export function ConnectivitySection({ onEnquire }: ConnectivitySectionProps) {
   return (
     <section
       id="location"
-      className="cream-pattern relative py-24 sm:py-32 bg-[#fcf9f4] overflow-hidden"
+      className="cream-pattern relative py-16 sm:py-24 lg:py-32 bg-[#fcf9f4] overflow-hidden"
     >
-      <div className="max-w-[1380px] mx-auto px-5 sm:px-8 relative z-10">
+      <div className="max-w-[1380px] mx-auto px-4 sm:px-8 relative z-10">
         <SectionHeading
           eyebrow="Prime Location"
           title="Flawless"
@@ -54,18 +54,18 @@ export function ConnectivitySection({ onEnquire }: ConnectivitySectionProps) {
                       whileHover={{ y: -2 }}
                       whileTap={{ scale: 0.97 }}
                       onClick={() => setActiveCat(cat.id)}
-                      className={`relative rounded-2xl px-4 py-3.5 text-left border-2 transition-all cursor-pointer flex items-center gap-3 ${
+                      className={`relative rounded-2xl px-3 py-3 sm:px-4 sm:py-3.5 text-left border-2 transition-all cursor-pointer flex items-center gap-2 sm:gap-3 ${
                         active
                           ? 'bg-[#0d2016] text-[#f6f1e8] border-[#0d2016] shadow-lg'
                           : 'bg-white text-[#1b221e] border-[#dfd3be] hover:border-[#0d2016]/45'
                       }`}
                     >
                       <Icon
-                        className={`w-4.5 h-4.5 shrink-0 ${
+                        className={`w-4 h-4 sm:w-4.5 sm:h-4.5 shrink-0 ${
                           active ? 'text-[#dfbe78]' : 'text-[#0d2016]'
                         }`}
                       />
-                      <span className="text-[12.5px] sm:text-[13px] font-bold leading-tight">
+                      <span className="text-[11.5px] sm:text-[13px] font-bold leading-tight">
                         {cat.label}
                       </span>
                     </motion.button>
@@ -73,7 +73,7 @@ export function ConnectivitySection({ onEnquire }: ConnectivitySectionProps) {
                 })}
               </div>
 
-              <div className="rounded-3xl bg-white border-2 border-[#dfd3be] p-6 sm:p-7 shadow-[0_18px_50px_rgba(13,32,22,0.08)] min-h-[290px]">
+              <div className="rounded-3xl bg-white border-2 border-[#dfd3be] p-5 sm:p-7 shadow-[0_18px_50px_rgba(13,32,22,0.08)] min-h-[260px] sm:min-h-[290px]">
                 <AnimatePresence mode="wait">
                   <motion.div
                     key={current.id}
@@ -81,32 +81,32 @@ export function ConnectivitySection({ onEnquire }: ConnectivitySectionProps) {
                     animate={{ opacity: 1, y: 0 }}
                     exit={{ opacity: 0, y: -10 }}
                     transition={{ duration: 0.3, ease: EASE_LUXURY }}
-                    className="space-y-5"
+                    className="space-y-4 sm:space-y-5"
                   >
                     {current.items.map((item, idx) => {
                       const pct = Math.min(Math.max((item.minutes / 45) * 100, 14), 100);
                       return (
                         <div key={item.name}>
-                          <div className="flex items-baseline justify-between gap-4 mb-2">
-                            <div className="flex items-center gap-2">
-                              <MapPin className="w-3.5 h-3.5 text-[#0d2016] shrink-0" />
+                          <div className="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-0.5 sm:gap-4 mb-2">
+                            <div className="flex items-start sm:items-center gap-2 min-w-0">
+                              <MapPin className="w-3.5 h-3.5 text-[#0d2016] shrink-0 mt-0.5 sm:mt-0" />
                               {item.href ? (
                                 <a
                                   href={item.href}
                                   target="_blank"
                                   rel="noreferrer"
-                                  className="font-bold text-[14.5px] text-[#0d2016] hover:text-[#8b6729] inline-flex items-center gap-1 underline decoration-[#0d2016]/40 underline-offset-4"
+                                  className="font-bold text-[13.5px] sm:text-[14.5px] text-[#0d2016] hover:text-[#8b6729] inline-flex items-center gap-1 underline decoration-[#0d2016]/40 underline-offset-4 leading-snug"
                                 >
                                   {item.name}
-                                  <ExternalLink className="w-3 h-3" />
+                                  <ExternalLink className="w-3 h-3 shrink-0" />
                                 </a>
                               ) : (
-                                <span className="font-bold text-[14.5px] text-[#1b221e]">
+                                <span className="font-bold text-[13.5px] sm:text-[14.5px] text-[#1b221e] leading-snug">
                                   {item.name}
                                 </span>
                               )}
                             </div>
-                            <div className="text-[12.5px] text-[#4e5852] whitespace-nowrap font-medium">
+                            <div className="pl-5.5 sm:pl-0 text-[11.5px] sm:text-[12.5px] text-[#4e5852] whitespace-nowrap font-medium shrink-0">
                               {item.distance} <span className="mx-1 text-[#8b6729]">|</span>{' '}
                               <span className="text-[#0d2016] font-bold">{item.time}</span>
                             </div>
@@ -144,10 +144,10 @@ export function ConnectivitySection({ onEnquire }: ConnectivitySectionProps) {
 
             <Reveal delay={0.15}>
               <div className="mt-6 flex flex-wrap gap-3">
-                <MagneticWrap>
+                <MagneticWrap className="w-full sm:w-auto">
                   <button
                     onClick={() => onEnquire('Book Site Visit & Route Guidance')}
-                    className="btn-sheen rounded-full bg-[#0d2016] text-[#f6f1e8] px-7 py-3.5 text-xs font-bold uppercase tracking-[0.14em] hover:bg-[#143021] transition-colors cursor-pointer shadow-lg"
+                    className="btn-sheen w-full sm:w-auto rounded-full bg-[#0d2016] text-[#f6f1e8] px-7 py-3.5 text-xs font-bold uppercase tracking-[0.14em] hover:bg-[#143021] transition-colors cursor-pointer shadow-lg"
                   >
                     Book Site Visit
                   </button>
@@ -158,11 +158,11 @@ export function ConnectivitySection({ onEnquire }: ConnectivitySectionProps) {
 
           {/* Right Live Interactive Google Map */}
           <Reveal delay={0.18} className="lg:col-span-6">
-            <div className="h-full min-h-[380px] rounded-3xl overflow-hidden border-4 border-white bg-[#efe8da] shadow-[0_24px_60px_rgba(13,32,22,0.14)] relative">
+            <div className="h-full min-h-[300px] sm:min-h-[380px] rounded-3xl overflow-hidden border-4 border-white bg-[#efe8da] shadow-[0_24px_60px_rgba(13,32,22,0.14)] relative">
               <iframe
                 title="Tharwani Parkglen Kalyan West Location Map"
                 src={BRAND.mapsEmbedUrl}
-                className="w-full h-full min-h-[380px] border-0"
+                className="w-full h-full min-h-[300px] sm:min-h-[380px] border-0"
                 loading="lazy"
                 referrerPolicy="no-referrer-when-downgrade"
                 allowFullScreen
@@ -171,7 +171,7 @@ export function ConnectivitySection({ onEnquire }: ConnectivitySectionProps) {
                 href={BRAND.mapsUrl}
                 target="_blank"
                 rel="noreferrer"
-                className="absolute bottom-4 left-4 inline-flex items-center gap-2 rounded-full bg-[#0d2016] text-[#f6f1e8] border border-[#dfbe78]/60 px-4 py-2.5 text-[11.5px] font-bold tracking-wide hover:bg-[#143021] transition-colors shadow-xl"
+                className="absolute bottom-3 left-3 right-3 sm:right-auto sm:bottom-4 sm:left-4 inline-flex items-center justify-center sm:justify-start gap-2 rounded-full bg-[#0d2016] text-[#f6f1e8] border border-[#dfbe78]/60 px-4 py-2.5 text-[11px] sm:text-[11.5px] font-bold tracking-wide hover:bg-[#143021] transition-colors shadow-xl"
               >
                 <span className="relative flex h-2.5 w-2.5">
                   <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#dfbe78] opacity-75" />

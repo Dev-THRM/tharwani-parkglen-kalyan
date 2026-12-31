@@ -60,14 +60,14 @@ export function AmenitiesSection({ onOpenLightbox, onEnquire }: AmenitiesSection
   return (
     <section
       id="amenities"
-      className="relative py-20 sm:py-24 bg-[#0d2016] text-[#f6f1e8] overflow-hidden"
+      className="relative py-16 sm:py-24 bg-[#0d2016] text-[#f6f1e8] overflow-hidden"
     >
       <div className="pointer-events-none absolute top-0 left-1/4 w-[480px] h-[480px] rounded-full bg-[#dfbe78]/12 blur-[130px] animate-orb" />
       <RoyalCrest light className="absolute -right-12 top-20 hidden lg:block" />
 
-      <div className="max-w-[1380px] mx-auto px-5 sm:px-8 relative z-10">
-        {/* Animated layoutId Category Tabs — Starts directly at tabs */}
-        <div className="flex flex-wrap justify-center gap-2 sm:gap-2.5">
+      <div className="max-w-[1380px] mx-auto px-4 sm:px-8 relative z-10">
+        {/* Animated layoutId Category Tabs — Single swipeable row on mobile */}
+        <div className="flex flex-nowrap overflow-x-auto no-scrollbar justify-start sm:flex-wrap sm:justify-center gap-2 sm:gap-2.5 -mx-4 px-4 sm:mx-0 sm:px-0 pb-1">
           {TABS.map((tab) => {
             const isActive = activeTab === tab.id;
             return (
@@ -77,7 +77,7 @@ export function AmenitiesSection({ onOpenLightbox, onEnquire }: AmenitiesSection
                   setActiveTab(tab.id);
                   setShowAll(false);
                 }}
-                className={`relative px-5 py-2.5 rounded-full text-[12px] font-bold tracking-wide transition-colors cursor-pointer ${
+                className={`relative shrink-0 whitespace-nowrap px-4 sm:px-5 py-2.5 rounded-full text-[11.5px] sm:text-[12px] font-bold tracking-wide transition-colors cursor-pointer ${
                   isActive
                     ? 'text-[#0d2016]'
                     : 'text-[#f6f1e8]/88 hover:text-[#dfbe78] border border-[#f6f1e8]/25'
@@ -151,7 +151,7 @@ export function AmenitiesSection({ onOpenLightbox, onEnquire }: AmenitiesSection
                       </span>
                     )}
 
-                    <span className="absolute top-3 right-3 w-8 h-8 rounded-full bg-[#0d2016]/75 text-[#fcf9f4] flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity shadow-md backdrop-blur-sm">
+                    <span className="absolute top-3 right-3 w-8 h-8 rounded-full bg-[#0d2016]/75 text-[#fcf9f4] flex items-center justify-center opacity-90 sm:opacity-0 sm:group-hover:opacity-100 transition-opacity shadow-md backdrop-blur-sm">
                       <Expand className="w-3.5 h-3.5" />
                     </span>
                   </div>
