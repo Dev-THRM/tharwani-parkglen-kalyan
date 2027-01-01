@@ -44,6 +44,7 @@
     background-color: #f7faf7;
     color: #1b221e;
     -webkit-tap-highlight-color: transparent;
+    -webkit-touch-callout: none;
     -webkit-user-select: none;
     -moz-user-select: none;
     -ms-user-select: none;
@@ -54,6 +55,7 @@
   textarea,
   select,
   [contenteditable="true"] {
+    -webkit-touch-callout: default;
     -webkit-user-select: text;
     -moz-user-select: text;
     -ms-user-select: text;
@@ -448,6 +450,23 @@ html[data-time-theme="night"] main section#amenities span[class*="bg-[#e6f2ea]"]
 html[data-time-theme="night"] main section#amenities button[class*="text-[#2f6f46]"] span[class*="bg-[#e6f2ea]"] {
   background-color: #d5ebdd !important;
   color: #0f2217 !important;
+}
+
+/* Mobile bottom dock & floating buttons in Night mode */
+html[data-time-theme="night"] .mobile-bottom-dock {
+  background-color: rgba(13, 30, 20, 0.96) !important;
+  border-top-color: rgba(213, 235, 221, 0.22) !important;
+}
+
+html[data-time-theme="night"] .desktop-whatsapp-btn {
+  background-color: #163022 !important;
+  border-color: rgba(213, 235, 221, 0.3) !important;
+}
+
+/* Safari / Mac sticky hardware acceleration */
+.will-change-transform {
+  -webkit-transform: translateZ(0);
+  transform: translateZ(0);
 }
 
 @media (max-width: 767px) {

@@ -185,14 +185,21 @@ export function Hero({
           />
         </AnimatePresence>
 
-        {/* Light feathered left mist so the full building stays vivid while keeping green text crisp */}
+        {/* Light feathered left mist on desktop/Mac + soft full-width mobile wash so text stays sharp at every width */}
         <div
           style={{
             background: isNight
               ? 'linear-gradient(90deg, rgba(13,30,20,0.72) 0%, rgba(13,30,20,0.44) 28%, rgba(13,30,20,0.14) 48%, rgba(13,30,20,0) 64%)'
               : 'linear-gradient(90deg, rgba(248,250,247,0.68) 0%, rgba(248,250,247,0.48) 24%, rgba(248,250,247,0.18) 42%, rgba(248,250,247,0) 58%)',
           }}
-          className="pointer-events-none absolute inset-0 transition-opacity duration-700"
+          className="hidden sm:block pointer-events-none absolute inset-0 transition-opacity duration-700"
+        />
+        <div
+          className={`sm:hidden pointer-events-none absolute inset-0 transition-colors duration-700 ${
+            isNight
+              ? 'bg-gradient-to-b from-[#0d1e14]/45 via-[#0d1e14]/40 to-[#0d1e14]/55'
+              : 'bg-gradient-to-b from-[#f8faf7]/45 via-[#f8faf7]/40 to-[#f8faf7]/25'
+          }`}
         />
       </motion.div>
 
@@ -314,7 +321,7 @@ export function Hero({
           aria-label="Scroll down"
           className={`hidden lg:flex flex-col items-center gap-2 absolute right-8 bottom-12 rounded-full py-2.5 px-1.5 backdrop-blur-md border transition-colors ${
             isNight
-              ? 'text-[#d5ebdd] bg-[#235535]/70 border-[#d5ebdd]/30 hover:border-[#ffffff]'
+              ? 'text-[#d5ebdd] bg-[#0f2419]/82 border-[#d5ebdd]/26 hover:border-[#ffffff]'
               : 'text-[#2f6f46] bg-[#f7faf7]/84 border-[#c6dacb] hover:text-[#327a4d]'
           }`}
         >
@@ -343,7 +350,7 @@ export function Hero({
           <div
             className={`inline-flex items-center gap-1.5 rounded-full px-2 py-1 backdrop-blur-xl border transition-colors duration-500 ${
               isNight
-                ? 'bg-[#235535]/80 border-[#d5ebdd]/25 text-[#d5ebdd]'
+                ? 'bg-[#0f2419]/85 border-[#d5ebdd]/24 text-[#d5ebdd]'
                 : 'bg-[#f7faf7]/90 border-[#c6dacb] text-[#2f6f46]'
             }`}
           >
@@ -400,7 +407,7 @@ export function Hero({
             aria-label="Time of day theme"
             className={`inline-flex items-center gap-0.5 rounded-full p-1 backdrop-blur-xl border transition-colors duration-500 ${
               isNight
-                ? 'bg-[#235535]/80 border-[#d5ebdd]/25 text-[#d5ebdd]'
+                ? 'bg-[#0f2419]/85 border-[#d5ebdd]/24 text-[#d5ebdd]'
                 : 'bg-[#f7faf7]/90 border-[#c6dacb] text-[#2f6f46]'
             }`}
           >

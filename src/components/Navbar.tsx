@@ -189,7 +189,7 @@ export function Navbar({ onEnquire, onNavigate, isNight = false }: NavbarProps) 
                   key={link.href}
                   href={`/${link.href.slice(1)}`}
                   onClick={(e) => handleLinkClick(e, link.href)}
-                  className={`relative px-3.5 py-2 rounded-full text-[12px] font-semibold uppercase tracking-[0.06em] whitespace-nowrap transition-colors duration-150 ${
+                  className={`relative px-2.5 2xl:px-3.5 py-2 rounded-full text-[11px] 2xl:text-[12px] font-semibold uppercase tracking-[0.05em] 2xl:tracking-[0.06em] whitespace-nowrap transition-colors duration-150 ${
                     isActive
                       ? isNight
                         ? 'text-[#2f6f46]'
@@ -280,7 +280,11 @@ export function Navbar({ onEnquire, onNavigate, isNight = false }: NavbarProps) 
               exit={{ x: '100%' }}
               transition={{ duration: 0.38, ease: EASE_LUXURY }}
               data-lenis-prevent
-              className="font-nav fixed top-0 right-0 bottom-0 z-[85] w-[86vw] max-w-sm bg-[#2f6f46] text-[#ffffff] px-6 pt-6 pb-[max(1.5rem,env(safe-area-inset-bottom))] sm:p-7 flex flex-col justify-between overflow-y-auto shadow-2xl border-l border-[#d5ebdd]/30"
+              className={`font-nav fixed top-0 right-0 bottom-0 z-[85] w-[86vw] max-w-sm text-[#ffffff] px-6 pt-6 pb-[max(1.5rem,env(safe-area-inset-bottom))] sm:p-7 flex flex-col justify-between overflow-y-auto shadow-2xl border-l transition-colors ${
+                isNight
+                  ? 'bg-[#0d1e14] border-[#d5ebdd]/20'
+                  : 'bg-[#2f6f46] border-[#d5ebdd]/30'
+              }`}
             >
               <div>
                 <div className="flex items-center justify-between pb-4 sm:pb-6 border-b border-[#ffffff]/15">

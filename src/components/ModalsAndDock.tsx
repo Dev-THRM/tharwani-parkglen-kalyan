@@ -342,7 +342,7 @@ export function FloatingDock({ onEnquire, onScrollTop }: FloatingDockProps) {
           rel="noreferrer"
           aria-label="Chat on WhatsApp"
           whileHover={{ scale: 1.06, y: -2 }}
-          className="flex items-center gap-2.5 rounded-full bg-[#2f6f46] border border-[#d5ebdd]/50 text-[#ffffff] pl-4 pr-5 py-3 shadow-[0_12px_30px_rgba(35,85,53,0.4)]"
+          className="desktop-whatsapp-btn flex items-center gap-2.5 rounded-full bg-[#2f6f46] border border-[#d5ebdd]/50 text-[#ffffff] pl-4 pr-5 py-3 shadow-[0_12px_30px_rgba(35,85,53,0.4)]"
         >
           <MessageCircle className="w-5 h-5 text-[#d5ebdd]" />
           <span className="text-xs font-bold tracking-wide">WhatsApp</span>
@@ -350,7 +350,7 @@ export function FloatingDock({ onEnquire, onScrollTop }: FloatingDockProps) {
       </div>
 
       {/* Mobile Sticky Bottom Dock (Safe-Area Aware for iOS/Android) */}
-      <div className="lg:hidden fixed bottom-0 left-0 right-0 z-40 bg-[#2f6f46]/97 backdrop-blur-xl border-t border-[#d5ebdd]/40 px-3 pt-2.5 pb-[max(0.625rem,env(safe-area-inset-bottom))] grid grid-cols-3 gap-2 shadow-[0_-10px_30px_rgba(35,85,53,0.35)]">
+      <div className="mobile-bottom-dock lg:hidden fixed bottom-0 left-0 right-0 z-40 bg-[#2f6f46]/97 backdrop-blur-xl border-t border-[#d5ebdd]/40 px-3 pt-2.5 pb-[max(0.625rem,env(safe-area-inset-bottom))] grid grid-cols-3 gap-2 shadow-[0_-10px_30px_rgba(35,85,53,0.35)]">
         <a
           href={BRAND.phoneTel}
           className="flex flex-col items-center justify-center gap-1 rounded-xl py-2 text-[#ffffff] text-[11px] font-bold"
