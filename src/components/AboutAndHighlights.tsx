@@ -100,7 +100,7 @@ export function AboutAndHighlights({ onEnquire }: AboutAndHighlightsProps) {
       {/* Overview & About Section (Cream White) — overflow-x-clip keeps sticky children working */}
       <section
         id="about"
-        className="cream-pattern relative py-16 sm:py-24 lg:py-32 bg-[#ffffff] overflow-x-clip"
+        className="cream-pattern relative py-16 sm:py-24 lg:py-32 bg-[#f7faf7] overflow-x-clip"
       >
         <RoyalCrest className="absolute -right-12 top-16 hidden md:block" />
 
@@ -351,7 +351,7 @@ export function AboutAndHighlights({ onEnquire }: AboutAndHighlightsProps) {
       </section>
 
       {/* Why Choose Tharwani Parkglen — Sticky Stacked Brochure Cards (Desktop only; normal vertical timeline on mobile) */}
-      <section className="cream-pattern py-16 sm:py-24 lg:py-28 bg-[#f3f8f4] overflow-x-clip">
+      <section className="cream-pattern py-16 sm:py-24 lg:py-28 bg-[#eef4ef] overflow-x-clip">
         <div className="max-w-[1380px] mx-auto px-4 sm:px-8">
           <div className="grid lg:grid-cols-12 gap-10 lg:gap-16 items-start">
             <div className="lg:col-span-5 lg:sticky lg:top-28">

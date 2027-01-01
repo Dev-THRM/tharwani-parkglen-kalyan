@@ -30,7 +30,7 @@ export function ConnectivitySection({ onEnquire }: ConnectivitySectionProps) {
   return (
     <section
       id="location"
-      className="cream-pattern relative py-16 sm:py-24 lg:py-32 bg-[#f3f8f4] overflow-hidden"
+      className="cream-pattern relative py-16 sm:py-24 lg:py-32 bg-[#eef4ef] overflow-hidden"
     >
       <div className="max-w-[1380px] mx-auto px-4 sm:px-8 relative z-10">
         <SectionHeading

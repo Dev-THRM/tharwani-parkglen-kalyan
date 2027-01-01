@@ -43,7 +43,7 @@ export function BlogsSection({ onEnquire }: BlogsSectionProps) {
   return (
     <section
       id="blogs"
-      className="cream-pattern relative py-16 sm:py-24 lg:py-32 bg-[#ffffff] overflow-x-clip"
+      className="cream-pattern relative py-16 sm:py-24 lg:py-32 bg-[#f7faf7] overflow-x-clip"
     >
       <div className="max-w-[1380px] mx-auto px-4 sm:px-8 relative z-10">
         <SectionHeading

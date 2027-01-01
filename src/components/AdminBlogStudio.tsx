@@ -396,7 +396,7 @@ export function AdminBlogStudio({ onExit }: AdminBlogStudioProps) {
   }
 
   return (
-    <div className="min-h-screen bg-[#ffffff] text-[#1b221e]">
+    <div className="min-h-screen bg-[#f7faf7] text-[#1b221e]">
       {/* Top Studio Header */}
       <header className="sticky top-0 z-40 bg-[#2f6f46] text-[#ffffff] border-b border-[#d5ebdd]/30">
         <div className="max-w-[1400px] mx-auto px-5 sm:px-8 py-3.5 flex items-center justify-between gap-4">

@@ -81,7 +81,7 @@ export function FaqAndContact({ onEnquire, onOpenLegal, onNavigate }: FaqAndCont
   return (
     <>
       {/* FAQ Section (Cream Warm) */}
-      <section id="faqs" className="cream-pattern py-16 sm:py-24 lg:py-28 bg-[#f3f8f4]">
+      <section id="faqs" className="cream-pattern py-16 sm:py-24 lg:py-28 bg-[#eef4ef]">
         <div className="max-w-4xl mx-auto px-4 sm:px-8">
           <SectionHeading
             eyebrow="Good to Know"
@@ -238,7 +238,7 @@ export function FaqAndContact({ onEnquire, onOpenLegal, onNavigate }: FaqAndCont
                 <motion.div
                   whileHover={{ y: -4, boxShadow: '0 24px 60px rgba(255,255,255,0.16)' }}
                   transition={{ duration: 0.3, ease: EASE_LUXURY }}
-                  className="mt-7 rounded-2xl bg-[#ffffff] text-[#1b221e] p-4 sm:p-5 flex items-center gap-3.5 sm:gap-5 max-w-md shadow-2xl border-2 border-[#d5ebdd]/60"
+                  className="mt-7 rounded-2xl bg-[#fbfdfb] text-[#1b221e] p-4 sm:p-5 flex items-center gap-3.5 sm:gap-5 max-w-md shadow-2xl border-2 border-[#d5ebdd]/60"
                 >
                   <img
                     src={BRAND.reraQr}
@@ -269,7 +269,7 @@ export function FaqAndContact({ onEnquire, onOpenLegal, onNavigate }: FaqAndCont
 
             {/* Right Interactive Enquiry Form (Cream White Card) */}
             <Reveal delay={0.15} className="lg:col-span-6">
-              <div className="rounded-3xl bg-[#ffffff] text-[#1b221e] p-5 sm:p-10 shadow-[0_30px_80px_rgba(0,0,0,0.32)] border-2 border-[#d5ebdd]/50">
+              <div className="rounded-3xl bg-[#fbfdfb] text-[#1b221e] p-5 sm:p-10 shadow-[0_30px_80px_rgba(0,0,0,0.32)] border-2 border-[#d5ebdd]/50">
                 <p className="text-[11px] font-bold uppercase tracking-[0.22em] text-[#2f6f46]">
                   Enquire Now
                 </p>

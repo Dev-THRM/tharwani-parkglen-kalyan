@@ -19,7 +19,7 @@ export function MasterLayout({ onOpenLightbox }: MasterLayoutProps) {
   return (
     <section
       id="master-layout"
-      className="cream-pattern relative py-16 sm:py-24 lg:py-32 bg-[#ffffff] overflow-hidden"
+      className="cream-pattern relative py-16 sm:py-24 lg:py-32 bg-[#f7faf7] overflow-hidden"
     >
       <div className="max-w-[1380px] mx-auto px-4 sm:px-8 relative z-10">
         <SectionHeading

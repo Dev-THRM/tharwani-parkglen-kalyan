@@ -263,7 +263,7 @@ export default function App() {
 
   return (
     <MotionConfig reducedMotion="user">
-      <div className="min-h-screen bg-[#ffffff] text-[#1b221e]">
+      <div className="min-h-screen bg-[#f7faf7] text-[#1b221e]">
         <Preloader />
         <ScrollProgressBar />
         <Navbar

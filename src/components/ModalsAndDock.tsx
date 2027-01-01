@@ -80,7 +80,7 @@ export function EnquiryModal({ open, context, onClose }: EnquiryModalProps) {
             exit={{ opacity: 0, scale: 0.95, y: 12 }}
             transition={{ duration: 0.34, ease: EASE_LUXURY }}
             data-lenis-prevent
-            className="relative w-full max-w-md max-h-[92svh] overflow-y-auto rounded-2xl sm:rounded-3xl bg-[#ffffff] text-[#1b221e] p-5 sm:p-8 shadow-2xl border-2 border-[#d5ebdd]/60"
+            className="relative w-full max-w-md max-h-[92svh] overflow-y-auto rounded-2xl sm:rounded-3xl bg-[#f7faf7] text-[#1b221e] p-5 sm:p-8 shadow-2xl border-2 border-[#d5ebdd]/60"
           >
             <button
               onClick={onClose}
@@ -276,7 +276,7 @@ export function LegalModal({ docKey, onClose }: LegalModalProps) {
             exit={{ opacity: 0, y: 12, scale: 0.96 }}
             transition={{ duration: 0.3, ease: EASE_LUXURY }}
             data-lenis-prevent
-            className="relative max-w-2xl w-full max-h-[88svh] sm:max-h-[82vh] overflow-y-auto rounded-2xl sm:rounded-3xl bg-[#ffffff] text-[#1b221e] p-5 sm:p-9 shadow-2xl border-2 border-[#d5ebdd]/50"
+            className="relative max-w-2xl w-full max-h-[88svh] sm:max-h-[82vh] overflow-y-auto rounded-2xl sm:rounded-3xl bg-[#f7faf7] text-[#1b221e] p-5 sm:p-9 shadow-2xl border-2 border-[#d5ebdd]/50"
           >
             <button
               onClick={onClose}
