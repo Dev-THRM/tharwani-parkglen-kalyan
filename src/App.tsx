@@ -78,6 +78,30 @@ export default function App() {
     if (pref === 'auto') setClockTheme(detectTimeOfDay());
   }, []);
 
+  // Protect images across the entire site from right-click / drag-to-save downloads
+  useEffect(() => {
+    const blockImgAction = (e: Event) => {
+      const target = e.target as HTMLElement | null;
+      if (target && target.tagName === 'IMG') {
+        e.preventDefault();
+      }
+    };
+    const blockImgCopy = (e: ClipboardEvent) => {
+      const selection = window.getSelection();
+      if (!selection) return;
+      const anchor = selection.anchorNode?.parentElement;
+      if (anchor?.tagName === 'IMG') e.preventDefault();
+    };
+    document.addEventListener('contextmenu', blockImgAction);
+    document.addEventListener('dragstart', blockImgAction);
+    document.addEventListener('copy', blockImgCopy);
+    return () => {
+      document.removeEventListener('contextmenu', blockImgAction);
+      document.removeEventListener('dragstart', blockImgAction);
+      document.removeEventListener('copy', blockImgCopy);
+    };
+  }, []);
+
   useEffect(() => {
     if (isAdminRoute) {
       const onPopAdmin = () => {

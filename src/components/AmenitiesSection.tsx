@@ -8,7 +8,7 @@ const TABS: { id: AmenityCategory; label: string; count: number }[] = [
   { id: 'all', label: 'All Amenities', count: AMENITIES_LIST.length },
   {
     id: 'legend-23-35',
-    label: 'Legend Signature (23–35)',
+    label: 'Legend Signature (24–35)',
     count: AMENITIES_LIST.filter((a) => a.category === 'legend-23-35').length,
   },
   {
@@ -75,7 +75,7 @@ const REFERENCE_BOARDS = [
   {
     title: 'Ground Floor Amenities',
     src: '/images/boards/ground-floor-amenities.jpg',
-    caption: 'Pet Park, Swing Deck, Mounds, Waterbody & Pickleball Court',
+    caption: 'Pet Park, Swing Deck, Waterbody & Pickleball Court',
   },
 ];
 

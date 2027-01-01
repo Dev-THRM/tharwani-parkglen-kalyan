@@ -53,6 +53,18 @@
     background-color: rgba(20,61,37, 0.2);
     color: #0e2b1a;
   }
+
+  /* Deter casual image saving, dragging & mobile long-press downloads */
+  img {
+    -webkit-user-drag: none;
+    -khtml-user-drag: none;
+    -moz-user-drag: none;
+    -o-user-drag: none;
+    user-drag: none;
+    -webkit-touch-callout: none;
+    -webkit-user-select: none;
+    user-select: none;
+  }
 }
 
 /* Lenis smooth scroll helper */

@@ -156,12 +156,12 @@ export const MASTER_LAYOUT_HOTSPOTS: Hotspot[] = [
   },
   {
     id: 'mounds',
-    label: 'Mounds & Waterbody',
+    label: 'Green Lawns & Waterbody',
     tag: 'Ground Floor',
     x: 59,
     y: 22,
     description:
-      'Rolling manicured green mounds, serene drop-off waterbody, pause decks, and shaded walking trails along the northern drive.',
+      'Manicured green lawns, serene drop-off waterbody, pause decks, and shaded walking trails along the northern drive.',
   },
   {
     id: 'basketball',
@@ -244,14 +244,6 @@ export const AMENITIES_LIST: AmenityItem[] = [
     categoryLabel: 'Ground Floor',
     image: '/images/amenities/gf-dropoff-waterbody.jpg',
     description: 'Welcoming illuminated water curtain creating a calm arrival ritual.',
-  },
-  {
-    id: 'gf-7',
-    name: 'Mounds',
-    category: 'ground-floor',
-    categoryLabel: 'Ground Floor',
-    image: '/images/amenities/gf-mounds.jpg',
-    description: 'Sculpted emerald lawn mounds evoking serene hillside contours.',
   },
   {
     id: 'gf-8',
@@ -401,15 +393,6 @@ export const AMENITIES_LIST: AmenityItem[] = [
   },
 
   // Legend Amenities 23–35 (13)
-  {
-    id: 'l23',
-    number: '23',
-    name: 'Herbal Garden',
-    category: 'legend-23-35',
-    categoryLabel: 'Legend Signature',
-    image: '/images/amenities/l23-herbal-garden.jpg',
-    description: 'Raised aromatic beds curated with medicinal herbs and botanical flora.',
-  },
   {
     id: 'l24',
     number: '24',
