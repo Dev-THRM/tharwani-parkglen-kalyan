@@ -23,7 +23,7 @@ export function ScrollProgressBar() {
   return (
     <motion.div
       style={{ scaleX, transformOrigin: '0% 50%' }}
-      className="fixed top-0 left-0 right-0 h-[3px] z-[70] bg-gradient-to-r from-[#8b6729] via-[#dfbe78] to-[#c5a059] pointer-events-none"
+      className="fixed top-0 left-0 right-0 h-[3px] z-[70] bg-gradient-to-r from-[#1d5e39] via-[#d9ebe0] to-[#9ab8a6] pointer-events-none"
     />
   );
 }
@@ -138,7 +138,7 @@ export function TiltCard({ children, className = '', onClick, dark = false }: Ti
   });
 
   const sheen = useMotionTemplate`radial-gradient(280px circle at ${glowX}% ${glowY}%, ${
-    dark ? 'rgba(223,190,120,0.22)' : 'rgba(13,32,22,0.09)'
+    dark ? 'rgba(255,255,255,0.16)' : 'rgba(13,32,22,0.09)'
   }, transparent 70%)`;
 
   const handleMove = (e: React.MouseEvent<HTMLDivElement>) => {
@@ -228,7 +228,7 @@ export function MagneticWrap({ children, className = '' }: MagneticButtonProps) 
 export function RoyalCrest({ light = false, className = '' }: { light?: boolean; className?: string }) {
   const { scrollYProgress } = useScroll();
   const rotate = useTransform(scrollYProgress, [0, 1], [0, 320]);
-  const color = light ? '#dfbe78' : '#0d2016';
+  const color = light ? '#d9ebe0' : '#0d2016';
 
   return (
     <motion.svg
@@ -268,8 +268,8 @@ export function ScrollHairline({ light = false, className = '' }: { light?: bool
       transition={{ duration: 0.95, ease: EASE_LUXURY }}
       className={`h-px w-full ${
         light
-          ? 'bg-gradient-to-r from-transparent via-[#dfbe78]/60 to-transparent'
-          : 'bg-gradient-to-r from-transparent via-[#c5a059]/60 to-transparent'
+          ? 'bg-gradient-to-r from-transparent via-[#d9ebe0]/60 to-transparent'
+          : 'bg-gradient-to-r from-transparent via-[#9ab8a6]/60 to-transparent'
       } ${className}`}
     />
   );
@@ -349,11 +349,11 @@ export function SectionHeading({
           viewport={{ once: true, amount: 'some' }}
           transition={{ duration: 0.65, ease: EASE_LUXURY }}
           style={{ transformOrigin: '100% 50%' }}
-          className={`h-[1.5px] w-8 ${light ? 'bg-[#dfbe78]' : 'bg-[#0d2016]'}`}
+          className={`h-[1.5px] w-8 ${light ? 'bg-[#d9ebe0]' : 'bg-[#0d2016]'}`}
         />
         <span
           className={`text-[11.5px] font-bold uppercase tracking-[0.22em] ${
-            light ? 'text-[#dfbe78]' : 'text-[#0d2016]'
+            light ? 'text-[#d9ebe0]' : 'text-[#0d2016]'
           }`}
         >
           {eyebrow}
@@ -365,14 +365,14 @@ export function SectionHeading({
             viewport={{ once: true, amount: 'some' }}
             transition={{ duration: 0.65, ease: EASE_LUXURY }}
             style={{ transformOrigin: '0% 50%' }}
-            className={`h-[1.5px] w-8 ${light ? 'bg-[#dfbe78]' : 'bg-[#0d2016]'}`}
+            className={`h-[1.5px] w-8 ${light ? 'bg-[#d9ebe0]' : 'bg-[#0d2016]'}`}
           />
         )}
       </motion.div>
 
       <h2
         className={`font-serif text-[1.85rem] min-[400px]:text-[2.15rem] sm:text-[2.75rem] lg:text-[3.15rem] leading-[1.12] font-semibold tracking-[-0.015em] ${
-          light ? 'text-[#f6f1e8]' : 'text-[#0d2016]'
+          light ? 'text-[#ffffff]' : 'text-[#0d2016]'
         }`}
       >
         {words.map((w, i) => (
@@ -399,7 +399,7 @@ export function SectionHeading({
               viewport={{ once: true, amount: 'some' }}
               transition={{ duration: 0.75, delay: words.length * 0.06 + 0.04, ease: EASE_LUXURY }}
               className={`inline-block italic font-semibold ${
-                light ? 'text-[#dfbe78]' : 'text-[#8b6729]'
+                light ? 'text-[#d9ebe0]' : 'text-[#1d5e39]'
               }`}
             >
               {italicAccent}
@@ -415,7 +415,7 @@ export function SectionHeading({
           viewport={{ once: true, amount: 'some' }}
           transition={{ duration: 0.7, delay: 0.18, ease: EASE_LUXURY }}
           className={`mt-3.5 sm:mt-4 text-[14px] sm:text-[15.8px] leading-[1.68] sm:leading-[1.72] ${
-            light ? 'text-[#f6f1e8]/85' : 'text-[#4e5852]'
+            light ? 'text-[#ffffff]/85' : 'text-[#4e5852]'
           }`}
         >
           {subtitle}
@@ -511,7 +511,7 @@ export function AmbientParticles() {
             width: p.size,
             height: p.size,
           }}
-          className="absolute rounded-full bg-[#dfbe78] shadow-[0_0_12px_rgba(223,190,120,0.9)]"
+          className="absolute rounded-full bg-[#d9ebe0] shadow-[0_0_12px_rgba(217,235,224,0.85)]"
         />
       ))}
     </div>
@@ -542,7 +542,7 @@ export function Preloader() {
             transition={{ duration: 0.25, ease: EASE_LUXURY }}
             className="text-center"
           >
-            <div className="bg-[#f6f1e8] rounded-2xl px-6 py-4 shadow-2xl border border-[#dfbe78]/40 inline-block mb-4">
+            <div className="bg-[#ffffff] rounded-2xl px-6 py-4 shadow-2xl border border-[#d9ebe0]/40 inline-block mb-4">
               <img
                 src="/images/brand/logo.webp"
                 alt="Tharwani Parkglen"
@@ -551,15 +551,15 @@ export function Preloader() {
                 className="h-10 sm:h-12 w-auto"
               />
             </div>
-            <p className="text-[11px] font-semibold tracking-[0.34em] uppercase text-[#dfbe78]">
+            <p className="text-[11px] font-semibold tracking-[0.34em] uppercase text-[#d9ebe0]">
               Where Family Moments Begin
             </p>
-            <div className="w-44 h-[2px] mx-auto mt-4 bg-[#f6f1e8]/15 rounded-full overflow-hidden">
+            <div className="w-44 h-[2px] mx-auto mt-4 bg-[#ffffff]/15 rounded-full overflow-hidden">
               <motion.div
                 initial={{ x: '-100%' }}
                 animate={{ x: '0%' }}
                 transition={{ duration: 0.28, ease: EASE_LUXURY }}
-                className="h-full w-full bg-gradient-to-r from-[#8b6729] via-[#dfbe78] to-[#f6f1e8]"
+                className="h-full w-full bg-gradient-to-r from-[#1d5e39] via-[#d9ebe0] to-[#ffffff]"
               />
             </div>
           </motion.div>

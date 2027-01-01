@@ -21,7 +21,7 @@ export function FloorPlansSection({ onEnquire }: FloorPlansSectionProps) {
   return (
     <section
       id="floor-plans"
-      className="cream-pattern relative py-16 sm:py-24 lg:py-32 bg-[#f6f1e8] overflow-hidden"
+      className="cream-pattern relative py-16 sm:py-24 lg:py-32 bg-[#ffffff] overflow-hidden"
     >
       <div className="max-w-[1380px] mx-auto px-4 sm:px-8 relative z-10">
         <SectionHeading
@@ -41,8 +41,8 @@ export function FloorPlansSection({ onEnquire }: FloorPlansSectionProps) {
                 onClick={() => setSelectedId(plan.id)}
                 className={`relative px-2 py-2.5 sm:px-7 sm:py-3.5 rounded-xl sm:rounded-2xl text-center transition-all duration-300 cursor-pointer border-2 sm:min-w-[170px] ${
                   active
-                    ? 'border-[#0d2016] text-[#f6f1e8] shadow-lg'
-                    : 'border-[#dfd3be] bg-white text-[#1b221e] hover:border-[#0d2016]/50'
+                    ? 'border-[#0d2016] text-[#ffffff] shadow-lg'
+                    : 'border-[#cfe0d5] bg-white text-[#1b221e] hover:border-[#0d2016]/50'
                 }`}
               >
                 {active && (
@@ -55,7 +55,7 @@ export function FloorPlansSection({ onEnquire }: FloorPlansSectionProps) {
                 <span className="relative z-10 block">
                   <span
                     className={`block text-[8.5px] sm:text-[10px] uppercase tracking-[0.12em] sm:tracking-[0.18em] font-bold truncate ${
-                      active ? 'text-[#dfbe78]' : 'text-[#8b6729]'
+                      active ? 'text-[#d9ebe0]' : 'text-[#1d5e39]'
                     }`}
                   >
                     {plan.badge}
@@ -71,7 +71,7 @@ export function FloorPlansSection({ onEnquire }: FloorPlansSectionProps) {
 
         {/* Selected Plan Showcase Card */}
         <Reveal delay={0.1}>
-          <div className="mt-10 rounded-3xl border-2 border-[#dfd3be] bg-white overflow-hidden shadow-[0_24px_64px_rgba(13,32,22,0.1)]">
+          <div className="mt-10 rounded-3xl border-2 border-[#cfe0d5] bg-white overflow-hidden shadow-[0_24px_64px_rgba(13,32,22,0.1)]">
           <AnimatePresence mode="wait">
             <motion.div
               key={selected.id}
@@ -82,7 +82,7 @@ export function FloorPlansSection({ onEnquire }: FloorPlansSectionProps) {
               className="grid lg:grid-cols-12"
             >
               {/* Left Blurred Floorplan Preview */}
-              <div className="lg:col-span-7 relative bg-[#fcf9f4] min-h-[300px] sm:min-h-[420px] flex items-center justify-center p-4 sm:p-10 border-b lg:border-b-0 lg:border-r border-[#dfd3be]">
+              <div className="lg:col-span-7 relative bg-[#f4f8f5] min-h-[300px] sm:min-h-[420px] flex items-center justify-center p-4 sm:p-10 border-b lg:border-b-0 lg:border-r border-[#cfe0d5]">
                 <img
                   src={selected.image}
                   alt={`${selected.config} floor plan preview`}
@@ -94,9 +94,9 @@ export function FloorPlansSection({ onEnquire }: FloorPlansSectionProps) {
                     initial={{ scale: 0.94, opacity: 0 }}
                     animate={{ scale: 1, opacity: 1 }}
                     transition={{ duration: 0.4, ease: EASE_LUXURY }}
-                    className="rounded-2xl bg-[#f6f1e8]/96 backdrop-blur-md border-2 border-[#0d2016]/20 px-5 py-5 sm:px-7 sm:py-6 shadow-2xl w-full max-w-sm"
+                    className="rounded-2xl bg-[#ffffff]/96 backdrop-blur-md border-2 border-[#0d2016]/20 px-5 py-5 sm:px-7 sm:py-6 shadow-2xl w-full max-w-sm"
                   >
-                    <div className="animate-float w-10 h-10 sm:w-12 sm:h-12 mx-auto rounded-full bg-[#0d2016] text-[#dfbe78] flex items-center justify-center mb-2.5 sm:mb-3 shadow-md">
+                    <div className="animate-float w-10 h-10 sm:w-12 sm:h-12 mx-auto rounded-full bg-[#0d2016] text-[#d9ebe0] flex items-center justify-center mb-2.5 sm:mb-3 shadow-md">
                       <Lock className="w-4.5 h-4.5 sm:w-5 sm:h-5" />
                     </div>
                     <h4 className="font-serif text-xl sm:text-2xl text-[#0d2016] font-semibold">
@@ -108,7 +108,7 @@ export function FloorPlansSection({ onEnquire }: FloorPlansSectionProps) {
                     </p>
                     <button
                       onClick={() => onEnquire(`Unlock Floor Plan: ${selected.config}`)}
-                      className="btn-sheen mt-4 w-full rounded-full bg-[#0d2016] text-[#f6f1e8] py-3 sm:py-3.5 text-[11px] sm:text-[11.5px] font-bold uppercase tracking-[0.14em] hover:bg-[#143021] cursor-pointer shadow-md"
+                      className="btn-sheen mt-4 w-full rounded-full bg-[#0d2016] text-[#ffffff] py-3 sm:py-3.5 text-[11px] sm:text-[11.5px] font-bold uppercase tracking-[0.14em] hover:bg-[#143021] cursor-pointer shadow-md"
                     >
                       Request Floor Plan PDF
                     </button>
@@ -119,8 +119,8 @@ export function FloorPlansSection({ onEnquire }: FloorPlansSectionProps) {
               {/* Right Specs & Summary */}
               <div className="lg:col-span-5 p-5 sm:p-10 flex flex-col justify-between bg-white">
                 <div>
-                  <span className="inline-flex items-center gap-1.5 rounded-full bg-[#efe8da] border border-[#0d2016]/20 px-3.5 py-1 text-[10.5px] font-bold uppercase tracking-[0.18em] text-[#0d2016]">
-                    <Sparkles className="w-3 h-3 text-[#8b6729]" />
+                  <span className="inline-flex items-center gap-1.5 rounded-full bg-[#e8f1eb] border border-[#0d2016]/20 px-3.5 py-1 text-[10.5px] font-bold uppercase tracking-[0.18em] text-[#0d2016]">
+                    <Sparkles className="w-3 h-3 text-[#1d5e39]" />
                     {selected.badge}
                   </span>
 
@@ -128,7 +128,7 @@ export function FloorPlansSection({ onEnquire }: FloorPlansSectionProps) {
                     {selected.config}
                   </h3>
 
-                  <div className="mt-5 sm:mt-6 h-px w-full bg-[#dfd3be]" />
+                  <div className="mt-5 sm:mt-6 h-px w-full bg-[#cfe0d5]" />
 
                   <p className="mt-4 sm:mt-5 text-[14px] sm:text-[14.8px] leading-[1.72] text-[#4e5852]">
                     {selected.summary}
@@ -144,14 +144,14 @@ export function FloorPlansSection({ onEnquire }: FloorPlansSectionProps) {
                   <MagneticWrap className="w-full sm:flex-1 sm:min-w-[160px]">
                     <button
                       onClick={() => onEnquire(`Cost Sheet & Area Details: ${selected.config}`)}
-                      className="btn-sheen w-full rounded-full bg-[#0d2016] text-[#f6f1e8] py-3.5 px-6 text-xs font-bold uppercase tracking-[0.14em] hover:bg-[#143021] transition-colors cursor-pointer shadow-md"
+                      className="btn-sheen w-full rounded-full bg-[#0d2016] text-[#ffffff] py-3.5 px-6 text-xs font-bold uppercase tracking-[0.14em] hover:bg-[#143021] transition-colors cursor-pointer shadow-md"
                     >
                       Get Cost Sheet
                     </button>
                   </MagneticWrap>
                   <button
                     onClick={() => onEnquire('Book Home Pick & Drop for Site Visit')}
-                    className="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 rounded-full border-2 border-[#0d2016]/25 text-[#0d2016] py-3.5 px-5 text-xs font-bold uppercase tracking-[0.12em] hover:bg-[#efe8da] transition-colors cursor-pointer"
+                    className="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 rounded-full border-2 border-[#0d2016]/25 text-[#0d2016] py-3.5 px-5 text-xs font-bold uppercase tracking-[0.12em] hover:bg-[#e8f1eb] transition-colors cursor-pointer"
                   >
                     Home Pick &amp; Drop
                     <ArrowUpRight className="w-3.5 h-3.5" />
@@ -174,13 +174,13 @@ export function FloorPlansSection({ onEnquire }: FloorPlansSectionProps) {
                 onClick={() => setSelectedId(plan.id)}
                 className={`text-left rounded-2xl p-5 border-2 transition-all cursor-pointer ${
                   plan.id === selectedId
-                    ? 'bg-[#0d2016] text-[#f6f1e8] border-[#0d2016] shadow-lg'
-                    : 'bg-white text-[#1b221e] border-[#dfd3be] hover:border-[#0d2016]/45'
+                    ? 'bg-[#0d2016] text-[#ffffff] border-[#0d2016] shadow-lg'
+                    : 'bg-white text-[#1b221e] border-[#cfe0d5] hover:border-[#0d2016]/45'
                 }`}
               >
                 <div
                   className={`text-[10.5px] uppercase tracking-[0.18em] font-bold ${
-                    plan.id === selectedId ? 'text-[#dfbe78]' : 'text-[#8b6729]'
+                    plan.id === selectedId ? 'text-[#d9ebe0]' : 'text-[#1d5e39]'
                   }`}
                 >
                   {plan.badge}
@@ -188,7 +188,7 @@ export function FloorPlansSection({ onEnquire }: FloorPlansSectionProps) {
                 <div className="font-serif text-[22px] font-semibold mt-1">{plan.config}</div>
                 <div
                   className={`text-[12px] mt-1 font-medium ${
-                    plan.id === selectedId ? 'text-[#f6f1e8]/85' : 'text-[#4e5852]'
+                    plan.id === selectedId ? 'text-[#ffffff]/85' : 'text-[#4e5852]'
                   }`}
                 >
                   Official Layout on Request
@@ -213,7 +213,7 @@ export function FloorPlansSection({ onEnquire }: FloorPlansSectionProps) {
               Architectural Craft
             </p>
             <h3 className="font-serif text-3xl sm:text-4xl text-[#0d2016] font-semibold">
-              Layout <span className="italic text-[#8b6729]">Highlights</span>
+              Layout <span className="italic text-[#1d5e39]">Highlights</span>
             </h3>
             <div className="mt-6 grid sm:grid-cols-2 gap-4">
               {LAYOUT_HIGHLIGHTS.map((lh, idx) => (
@@ -224,9 +224,9 @@ export function FloorPlansSection({ onEnquire }: FloorPlansSectionProps) {
                   viewport={{ once: true, amount: 'some' }}
                   transition={{ delay: idx * 0.05, duration: 0.5, ease: EASE_LUXURY }}
                   whileHover={{ y: -3 }}
-                  className="rounded-xl border border-[#dfd3be] bg-white p-4 flex items-start gap-3 shadow-sm hover:border-[#0d2016]/40 transition-colors"
+                  className="rounded-xl border border-[#cfe0d5] bg-white p-4 flex items-start gap-3 shadow-sm hover:border-[#0d2016]/40 transition-colors"
                 >
-                  <div className="w-6 h-6 rounded-full bg-[#0d2016] text-[#dfbe78] flex items-center justify-center shrink-0 mt-0.5">
+                  <div className="w-6 h-6 rounded-full bg-[#0d2016] text-[#d9ebe0] flex items-center justify-center shrink-0 mt-0.5">
                     <Check className="w-3.5 h-3.5" />
                   </div>
                   <div>

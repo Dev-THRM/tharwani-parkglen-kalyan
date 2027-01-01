@@ -80,17 +80,17 @@ export function EnquiryModal({ open, context, onClose }: EnquiryModalProps) {
             exit={{ opacity: 0, scale: 0.95, y: 12 }}
             transition={{ duration: 0.34, ease: EASE_LUXURY }}
             data-lenis-prevent
-            className="relative w-full max-w-md max-h-[92svh] overflow-y-auto rounded-2xl sm:rounded-3xl bg-[#f6f1e8] text-[#1b221e] p-5 sm:p-8 shadow-2xl border-2 border-[#dfbe78]/60"
+            className="relative w-full max-w-md max-h-[92svh] overflow-y-auto rounded-2xl sm:rounded-3xl bg-[#ffffff] text-[#1b221e] p-5 sm:p-8 shadow-2xl border-2 border-[#d9ebe0]/60"
           >
             <button
               onClick={onClose}
               aria-label="Close modal"
-              className="absolute top-4 right-4 w-9 h-9 rounded-full border border-[#dfd3be] bg-white flex items-center justify-center text-[#4e5852] hover:bg-[#0d2016] hover:text-[#f6f1e8] transition-colors cursor-pointer"
+              className="absolute top-4 right-4 w-9 h-9 rounded-full border border-[#cfe0d5] bg-white flex items-center justify-center text-[#4e5852] hover:bg-[#0d2016] hover:text-[#ffffff] transition-colors cursor-pointer"
             >
               <X className="w-4 h-4" />
             </button>
 
-            <div className="text-[10.5px] font-bold uppercase tracking-[0.22em] text-[#8b6729] mb-1">
+            <div className="text-[10.5px] font-bold uppercase tracking-[0.22em] text-[#1d5e39] mb-1">
               Tharwani Parkglen Kalyan
             </div>
             <h3 className="font-serif text-[26px] font-bold leading-tight text-[#0d2016] pr-6">
@@ -106,7 +106,7 @@ export function EnquiryModal({ open, context, onClose }: EnquiryModalProps) {
                   shortly.
                 </p>
                 {!emailConfigured && (
-                  <p className="mt-2 text-[11px] text-[#8b6729] bg-[#f6f1e8] border border-[#dfbe78]/40 rounded-lg px-3 py-1.5">
+                  <p className="mt-2 text-[11px] text-[#1d5e39] bg-[#ffffff] border border-[#d9ebe0]/40 rounded-lg px-3 py-1.5">
                     Demo mode: add <code>VITE_WEB3FORMS_ACCESS_KEY</code> in <code>.env</code> for
                     live email delivery.
                   </p>
@@ -117,7 +117,7 @@ export function EnquiryModal({ open, context, onClose }: EnquiryModalProps) {
                   )}`}
                   target="_blank"
                   rel="noreferrer"
-                  className="mt-5 inline-flex items-center justify-center gap-2 rounded-full bg-[#0d2016] text-[#f6f1e8] px-6 py-3 text-xs font-bold uppercase tracking-[0.12em]"
+                  className="mt-5 inline-flex items-center justify-center gap-2 rounded-full bg-[#0d2016] text-[#ffffff] px-6 py-3 text-xs font-bold uppercase tracking-[0.12em]"
                 >
                   <MessageCircle className="w-4 h-4" />
                   Connect on WhatsApp
@@ -145,7 +145,7 @@ export function EnquiryModal({ open, context, onClose }: EnquiryModalProps) {
                   value={fullName}
                   onChange={(e) => setFullName(e.target.value)}
                   placeholder="Full Name *"
-                  className="w-full rounded-xl border-2 border-[#dfd3be] bg-white px-4 py-3 text-base sm:text-sm focus:outline-none focus:border-[#0d2016]"
+                  className="w-full rounded-xl border-2 border-[#cfe0d5] bg-white px-4 py-3 text-base sm:text-sm focus:outline-none focus:border-[#0d2016]"
                 />
                 <input
                   id="modal-phone"
@@ -157,7 +157,7 @@ export function EnquiryModal({ open, context, onClose }: EnquiryModalProps) {
                   value={mobile}
                   onChange={(e) => setMobile(e.target.value)}
                   placeholder="Mobile Number *"
-                  className="w-full rounded-xl border-2 border-[#dfd3be] bg-white px-4 py-3 text-base sm:text-sm focus:outline-none focus:border-[#0d2016]"
+                  className="w-full rounded-xl border-2 border-[#cfe0d5] bg-white px-4 py-3 text-base sm:text-sm focus:outline-none focus:border-[#0d2016]"
                 />
                 <input
                   id="modal-email"
@@ -168,7 +168,7 @@ export function EnquiryModal({ open, context, onClose }: EnquiryModalProps) {
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="Email Address (Optional)"
-                  className="w-full rounded-xl border-2 border-[#dfd3be] bg-white px-4 py-3 text-base sm:text-sm focus:outline-none focus:border-[#0d2016]"
+                  className="w-full rounded-xl border-2 border-[#cfe0d5] bg-white px-4 py-3 text-base sm:text-sm focus:outline-none focus:border-[#0d2016]"
                 />
                 {error && (
                   <p className="text-[12px] text-red-700 bg-red-50 border border-red-200 rounded-lg px-3 py-2">
@@ -178,7 +178,7 @@ export function EnquiryModal({ open, context, onClose }: EnquiryModalProps) {
                 <button
                   type="submit"
                   disabled={submitting}
-                  className="btn-sheen w-full inline-flex items-center justify-center gap-2 rounded-full bg-[#c59f56] hover:bg-[#b58f47] text-[#0d2016] border border-[#e2c68b]/40 py-3.5 text-xs font-bold uppercase tracking-[0.14em] shadow-[0_6px_18px_rgba(0,0,0,0.12)] cursor-pointer mt-2 disabled:opacity-70 disabled:cursor-not-allowed"
+                  className="btn-sheen w-full inline-flex items-center justify-center gap-2 rounded-full bg-[#0d2016] hover:bg-[#1a4d30] text-white border border-[#0d2016] py-3.5 text-xs font-bold uppercase tracking-[0.14em] shadow-[0_6px_18px_rgba(0,0,0,0.12)] cursor-pointer mt-2 disabled:opacity-70 disabled:cursor-not-allowed"
                 >
                   {submitting && <Loader2 className="w-4 h-4 animate-spin" />}
                   {submitting ? 'Sending...' : 'Request Instant Details'}
@@ -233,16 +233,16 @@ export function LightboxModal({ image, onClose }: LightboxProps) {
             <button
               onClick={onClose}
               aria-label="Close lightbox"
-              className="self-end mb-3 w-10 h-10 rounded-full bg-[#f6f1e8] text-[#0d2016] flex items-center justify-center hover:bg-[#dfbe78] transition-colors cursor-pointer shadow-lg"
+              className="self-end mb-3 w-10 h-10 rounded-full bg-[#ffffff] text-[#0d2016] flex items-center justify-center hover:bg-[#d9ebe0] transition-colors cursor-pointer shadow-lg"
             >
               <X className="w-5 h-5" />
             </button>
             <img
               src={image.src}
               alt={image.title}
-              className="max-h-[72svh] sm:max-h-[78vh] w-auto rounded-xl sm:rounded-2xl border-2 border-[#dfbe78]/45 shadow-2xl object-contain bg-white"
+              className="max-h-[72svh] sm:max-h-[78vh] w-auto rounded-xl sm:rounded-2xl border-2 border-[#d9ebe0]/45 shadow-2xl object-contain bg-white"
             />
-            <p className="mt-3 sm:mt-4 font-serif text-base sm:text-xl font-semibold text-[#dfbe78] text-center px-2">
+            <p className="mt-3 sm:mt-4 font-serif text-base sm:text-xl font-semibold text-[#d9ebe0] text-center px-2">
               {image.title}
             </p>
           </motion.div>
@@ -276,16 +276,16 @@ export function LegalModal({ docKey, onClose }: LegalModalProps) {
             exit={{ opacity: 0, y: 12, scale: 0.96 }}
             transition={{ duration: 0.3, ease: EASE_LUXURY }}
             data-lenis-prevent
-            className="relative max-w-2xl w-full max-h-[88svh] sm:max-h-[82vh] overflow-y-auto rounded-2xl sm:rounded-3xl bg-[#f6f1e8] text-[#1b221e] p-5 sm:p-9 shadow-2xl border-2 border-[#dfbe78]/50"
+            className="relative max-w-2xl w-full max-h-[88svh] sm:max-h-[82vh] overflow-y-auto rounded-2xl sm:rounded-3xl bg-[#ffffff] text-[#1b221e] p-5 sm:p-9 shadow-2xl border-2 border-[#d9ebe0]/50"
           >
             <button
               onClick={onClose}
               aria-label="Close legal notice"
-              className="sticky top-0 float-right w-9 h-9 rounded-full border border-[#dfd3be] bg-white flex items-center justify-center hover:bg-[#0d2016] hover:text-[#f6f1e8] transition-colors cursor-pointer"
+              className="sticky top-0 float-right w-9 h-9 rounded-full border border-[#cfe0d5] bg-white flex items-center justify-center hover:bg-[#0d2016] hover:text-[#ffffff] transition-colors cursor-pointer"
             >
               <X className="w-4 h-4" />
             </button>
-            <p className="text-[10.5px] uppercase tracking-[0.22em] text-[#8b6729] font-bold">
+            <p className="text-[10.5px] uppercase tracking-[0.22em] text-[#1d5e39] font-bold">
               Legal Information
             </p>
             <h3 className="font-serif text-2xl sm:text-3xl font-bold text-[#0d2016] mt-1 pr-10">{doc.title}</h3>
@@ -327,7 +327,7 @@ export function FloatingDock({ onEnquire, onScrollTop }: FloatingDockProps) {
               exit={{ opacity: 0, scale: 0.78 }}
               onClick={onScrollTop}
               aria-label="Scroll to top"
-              className="w-11 h-11 rounded-full bg-[#f6f1e8] text-[#0d2016] border-2 border-[#0d2016]/25 shadow-lg flex items-center justify-center hover:bg-[#0d2016] hover:text-[#f6f1e8] transition-colors cursor-pointer"
+              className="w-11 h-11 rounded-full bg-[#ffffff] text-[#0d2016] border-2 border-[#0d2016]/25 shadow-lg flex items-center justify-center hover:bg-[#0d2016] hover:text-[#ffffff] transition-colors cursor-pointer"
             >
               <ArrowUp className="w-4.5 h-4.5" />
             </motion.button>
@@ -340,25 +340,25 @@ export function FloatingDock({ onEnquire, onScrollTop }: FloatingDockProps) {
           rel="noreferrer"
           aria-label="Chat on WhatsApp"
           whileHover={{ scale: 1.06, y: -2 }}
-          className="flex items-center gap-2.5 rounded-full bg-[#0d2016] border border-[#dfbe78]/50 text-[#f6f1e8] pl-4 pr-5 py-3 shadow-[0_12px_30px_rgba(8,21,14,0.4)]"
+          className="flex items-center gap-2.5 rounded-full bg-[#0d2016] border border-[#d9ebe0]/50 text-[#ffffff] pl-4 pr-5 py-3 shadow-[0_12px_30px_rgba(8,21,14,0.4)]"
         >
-          <MessageCircle className="w-5 h-5 text-[#dfbe78]" />
+          <MessageCircle className="w-5 h-5 text-[#d9ebe0]" />
           <span className="text-xs font-bold tracking-wide">WhatsApp</span>
         </motion.a>
       </div>
 
       {/* Mobile Sticky Bottom Dock (Safe-Area Aware for iOS/Android) */}
-      <div className="lg:hidden fixed bottom-0 left-0 right-0 z-40 bg-[#0d2016]/97 backdrop-blur-xl border-t border-[#dfbe78]/40 px-3 pt-2.5 pb-[max(0.625rem,env(safe-area-inset-bottom))] grid grid-cols-3 gap-2 shadow-[0_-10px_30px_rgba(8,21,14,0.35)]">
+      <div className="lg:hidden fixed bottom-0 left-0 right-0 z-40 bg-[#0d2016]/97 backdrop-blur-xl border-t border-[#d9ebe0]/40 px-3 pt-2.5 pb-[max(0.625rem,env(safe-area-inset-bottom))] grid grid-cols-3 gap-2 shadow-[0_-10px_30px_rgba(8,21,14,0.35)]">
         <a
           href={BRAND.phoneTel}
-          className="flex flex-col items-center justify-center gap-1 rounded-xl py-2 text-[#f6f1e8] text-[11px] font-bold"
+          className="flex flex-col items-center justify-center gap-1 rounded-xl py-2 text-[#ffffff] text-[11px] font-bold"
         >
-          <Phone className="w-4 h-4 text-[#dfbe78]" />
+          <Phone className="w-4 h-4 text-[#d9ebe0]" />
           Call
         </a>
         <button
           onClick={() => onEnquire('Mobile Quick Enquiry')}
-          className="flex flex-col items-center justify-center gap-1 rounded-xl py-2 bg-[#c59f56] text-[#0d2016] text-[11px] font-bold cursor-pointer"
+          className="flex flex-col items-center justify-center gap-1 rounded-xl py-2 bg-[#ffffff] text-[#0d2016] text-[11px] font-bold cursor-pointer"
         >
           <Sparkles className="w-4 h-4" />
           Enquire
@@ -367,7 +367,7 @@ export function FloatingDock({ onEnquire, onScrollTop }: FloatingDockProps) {
           href={BRAND.whatsappUrl}
           target="_blank"
           rel="noreferrer"
-          className="flex flex-col items-center justify-center gap-1 rounded-xl py-2 text-[#f6f1e8] text-[11px] font-bold"
+          className="flex flex-col items-center justify-center gap-1 rounded-xl py-2 text-[#ffffff] text-[11px] font-bold"
         >
           <MessageCircle className="w-4 h-4 text-[#7bf2a6]" />
           WhatsApp

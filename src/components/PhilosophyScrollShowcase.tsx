@@ -77,7 +77,7 @@ export function PhilosophyScrollShowcase() {
 
             <h3 className="font-serif text-[2.6rem] leading-[1.12] text-[#0d2016] font-semibold mb-4">
               Core Development{' '}
-              <span className="italic text-[#8b6729]">Philosophy</span>
+              <span className="italic text-[#1d5e39]">Philosophy</span>
             </h3>
 
             <p className="text-[14.5px] leading-[1.7] text-[#4e5852] mb-9 max-w-md">
@@ -95,14 +95,14 @@ export function PhilosophyScrollShowcase() {
                     onClick={() => jumpToChapter(idx)}
                     className={`w-full text-left rounded-2xl p-5 border transition-all duration-300 cursor-pointer relative overflow-hidden ${
                       isActive
-                        ? 'bg-white border-[#c5a059]/65 shadow-[0_14px_34px_rgba(13,32,22,0.08)]'
-                        : 'bg-[#fcf9f4]/60 border-[#dfd3be]/70 hover:bg-white/90'
+                        ? 'bg-white border-[#9ab8a6]/65 shadow-[0_14px_34px_rgba(13,32,22,0.08)]'
+                        : 'bg-[#f4f8f5]/60 border-[#cfe0d5]/70 hover:bg-white/90'
                     }`}
                   >
                     <div className="flex items-start gap-4">
                       <span
                         className={`font-serif text-xl font-bold tabular-nums shrink-0 mt-0.5 transition-colors ${
-                          isActive ? 'text-[#8b6729]' : 'text-[#5b635d]/55'
+                          isActive ? 'text-[#1d5e39]' : 'text-[#5b635d]/55'
                         }`}
                       >
                         0{idx + 1}
@@ -133,7 +133,7 @@ export function PhilosophyScrollShowcase() {
                     </div>
 
                     {/* Live Scrubbed Progress Rail */}
-                    <div className="absolute bottom-0 left-0 right-0 h-[2.5px] bg-[#dfd3be]/50">
+                    <div className="absolute bottom-0 left-0 right-0 h-[2.5px] bg-[#cfe0d5]/50">
                       <motion.div
                         style={{ scaleX: bars[idx], transformOrigin: '0% 50%' }}
                         className="h-full bg-[#0d2016]"
@@ -146,7 +146,7 @@ export function PhilosophyScrollShowcase() {
           </div>
 
           {/* Right Sticky Layered Panel Stack (Card 2 slides over 1, Card 3 over 2) */}
-          <div className="col-span-7 relative h-full min-h-[480px] rounded-3xl overflow-hidden shadow-[0_32px_80px_rgba(13,32,22,0.2)] border-2 border-[#dfd3be] bg-[#0d2016]">
+          <div className="col-span-7 relative h-full min-h-[480px] rounded-3xl overflow-hidden shadow-[0_32px_80px_rgba(13,32,22,0.2)] border-2 border-[#cfe0d5] bg-[#0d2016]">
             {/* Panel 1 */}
             <motion.div
               style={{ scale: panel1Scale }}
@@ -158,14 +158,14 @@ export function PhilosophyScrollShowcase() {
                 className="w-full h-full object-cover"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-[#08150e]/88 via-[#08150e]/20 to-transparent" />
-              <div className="absolute bottom-8 left-8 right-8 text-[#f6f1e8]">
-                <span className="inline-block text-[10.5px] font-bold uppercase tracking-[0.24em] text-[#dfbe78] mb-2">
+              <div className="absolute bottom-8 left-8 right-8 text-[#ffffff]">
+                <span className="inline-block text-[10.5px] font-bold uppercase tracking-[0.24em] text-[#d9ebe0] mb-2">
                   01 · {PILLAR_MEDIA[0].tag}
                 </span>
                 <h4 className="font-serif text-3xl font-semibold">
                   {DEVELOPER_PHILOSOPHY[0].title}
                 </h4>
-                <p className="mt-2 text-sm text-[#f6f1e8]/82 max-w-md">
+                <p className="mt-2 text-sm text-[#ffffff]/82 max-w-md">
                   {PILLAR_MEDIA[0].caption}
                 </p>
               </div>
@@ -182,14 +182,14 @@ export function PhilosophyScrollShowcase() {
                 className="w-full h-full object-cover"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-[#08150e]/88 via-[#08150e]/20 to-transparent" />
-              <div className="absolute bottom-8 left-8 right-8 text-[#f6f1e8]">
-                <span className="inline-block text-[10.5px] font-bold uppercase tracking-[0.24em] text-[#dfbe78] mb-2">
+              <div className="absolute bottom-8 left-8 right-8 text-[#ffffff]">
+                <span className="inline-block text-[10.5px] font-bold uppercase tracking-[0.24em] text-[#d9ebe0] mb-2">
                   02 · {PILLAR_MEDIA[1].tag}
                 </span>
                 <h4 className="font-serif text-3xl font-semibold">
                   {DEVELOPER_PHILOSOPHY[1].title}
                 </h4>
-                <p className="mt-2 text-sm text-[#f6f1e8]/82 max-w-md">
+                <p className="mt-2 text-sm text-[#ffffff]/82 max-w-md">
                   {PILLAR_MEDIA[1].caption}
                 </p>
               </div>
@@ -206,21 +206,21 @@ export function PhilosophyScrollShowcase() {
                 className="w-full h-full object-cover"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-[#08150e]/88 via-[#08150e]/20 to-transparent" />
-              <div className="absolute bottom-8 left-8 right-8 text-[#f6f1e8]">
-                <span className="inline-block text-[10.5px] font-bold uppercase tracking-[0.24em] text-[#dfbe78] mb-2">
+              <div className="absolute bottom-8 left-8 right-8 text-[#ffffff]">
+                <span className="inline-block text-[10.5px] font-bold uppercase tracking-[0.24em] text-[#d9ebe0] mb-2">
                   03 · {PILLAR_MEDIA[2].tag}
                 </span>
                 <h4 className="font-serif text-3xl font-semibold">
                   {DEVELOPER_PHILOSOPHY[2].title}
                 </h4>
-                <p className="mt-2 text-sm text-[#f6f1e8]/82 max-w-md">
+                <p className="mt-2 text-sm text-[#ffffff]/82 max-w-md">
                   {PILLAR_MEDIA[2].caption}
                 </p>
               </div>
             </motion.div>
 
             {/* Live Chapter Indicator Top-Right */}
-            <div className="absolute top-5 right-5 z-20 rounded-full bg-[#0d2016]/85 backdrop-blur-md border border-[#dfbe78]/45 px-4 py-1.5 text-[11px] font-bold tracking-[0.18em] text-[#dfbe78] tabular-nums">
+            <div className="absolute top-5 right-5 z-20 rounded-full bg-[#0d2016]/85 backdrop-blur-md border border-[#d9ebe0]/45 px-4 py-1.5 text-[11px] font-bold tracking-[0.18em] text-[#d9ebe0] tabular-nums">
               0{activeIdx + 1} / 03
             </div>
           </div>
@@ -228,12 +228,12 @@ export function PhilosophyScrollShowcase() {
       </div>
 
       {/* Tablet & Mobile Graceful Stacked Cards */}
-      <div className="lg:hidden pt-12 border-t border-[#dfd3be]">
+      <div className="lg:hidden pt-12 border-t border-[#cfe0d5]">
         <p className="text-[11px] font-bold uppercase tracking-[0.22em] text-[#0d2016] mb-2">
           Tharwani Realty · MMR Legacy
         </p>
         <h3 className="font-serif text-3xl text-[#0d2016] font-semibold mb-7">
-          Core Development <span className="italic text-[#8b6729]">Philosophy</span>
+          Core Development <span className="italic text-[#1d5e39]">Philosophy</span>
         </h3>
         <div className="grid md:grid-cols-3 gap-5">
           {DEVELOPER_PHILOSOPHY.map((item, idx) => (
@@ -243,7 +243,7 @@ export function PhilosophyScrollShowcase() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 'some' }}
               transition={{ delay: idx * 0.08, duration: 0.55, ease: EASE_LUXURY }}
-              className="rounded-2xl overflow-hidden bg-white border border-[#dfd3be] shadow-md"
+              className="rounded-2xl overflow-hidden bg-white border border-[#cfe0d5] shadow-md"
             >
               <div className="aspect-[16/10] relative overflow-hidden">
                 <img
@@ -255,7 +255,7 @@ export function PhilosophyScrollShowcase() {
                   decoding="async"
                   className="w-full h-full object-cover"
                 />
-                <span className="absolute top-3 left-3 rounded-full bg-[#0d2016]/90 text-[#dfbe78] text-[10px] font-bold uppercase tracking-[0.18em] px-3 py-1">
+                <span className="absolute top-3 left-3 rounded-full bg-[#0d2016]/90 text-[#d9ebe0] text-[10px] font-bold uppercase tracking-[0.18em] px-3 py-1">
                   0{idx + 1} · {PILLAR_MEDIA[idx].tag}
                 </span>
               </div>

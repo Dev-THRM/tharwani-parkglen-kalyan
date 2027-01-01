@@ -52,7 +52,7 @@ export function Hero({ onEnquire, onNavigate }: HeroProps) {
 
       {/* Breathing ambient orbs (desktop only for crisp 60fps mobile scrolling) */}
       <div className="hidden sm:block pointer-events-none absolute -top-24 -left-24 w-[420px] h-[420px] rounded-full bg-[#2d5a34]/35 blur-[100px] animate-orb z-[1]" />
-      <div className="hidden sm:block pointer-events-none absolute bottom-20 right-10 w-[340px] h-[340px] rounded-full bg-[#dfbe78]/20 blur-[110px] animate-orb z-[1]" />
+      <div className="hidden sm:block pointer-events-none absolute bottom-20 right-10 w-[340px] h-[340px] rounded-full bg-[#d9ebe0]/20 blur-[110px] animate-orb z-[1]" />
 
       <AmbientParticles />
 
@@ -68,10 +68,10 @@ export function Hero({ onEnquire, onNavigate }: HeroProps) {
               initial={{ y: '100%', opacity: 0 }}
               animate={{ y: '0%', opacity: 1 }}
               transition={{ duration: 0.65, delay: 0.18, ease: EASE_LUXURY }}
-              className="font-serif text-[2.35rem] min-[400px]:text-[2.75rem] sm:text-[4rem] lg:text-[4.85rem] leading-[1.14] font-bold text-[#f6f1e8] tracking-[-0.015em]"
+              className="font-serif text-[2.35rem] min-[400px]:text-[2.75rem] sm:text-[4rem] lg:text-[4.85rem] leading-[1.14] font-bold text-[#ffffff] tracking-[-0.015em]"
             >
               Tharwani{' '}
-              <span className="italic font-semibold text-[#dfbe78]">Parkglen</span>
+              <span className="italic font-semibold text-[#d9ebe0]">Parkglen</span>
             </motion.h1>
           </div>
 
@@ -87,9 +87,9 @@ export function Hero({ onEnquire, onNavigate }: HeroProps) {
               animate={{ scaleX: 1 }}
               transition={{ duration: 0.6, delay: 0.34, ease: EASE_LUXURY }}
               style={{ transformOrigin: '0% 50%' }}
-              className="h-[1.5px] w-8 sm:w-12 bg-[#dfbe78] shrink-0"
+              className="h-[1.5px] w-8 sm:w-12 bg-[#d9ebe0] shrink-0"
             />
-            <p className="font-serif italic text-[1.18rem] min-[400px]:text-[1.35rem] sm:text-[1.95rem] lg:text-[2.25rem] font-medium text-[#dfbe78] leading-snug">
+            <p className="font-serif italic text-[1.18rem] min-[400px]:text-[1.35rem] sm:text-[1.95rem] lg:text-[2.25rem] font-medium text-[#d9ebe0] leading-snug">
               Where Family Moments Begin
             </p>
           </motion.div>
@@ -104,7 +104,7 @@ export function Hero({ onEnquire, onNavigate }: HeroProps) {
             <MagneticWrap className="w-full sm:w-auto">
               <button
                 onClick={() => onEnquire('Download Digital Brochure')}
-                className="btn-sheen w-full sm:w-auto inline-flex items-center justify-center gap-2.5 rounded-full px-6 sm:px-7 py-3.5 sm:py-4 bg-[#c59f56] hover:bg-[#b58f47] text-[#0d2016] border border-[#e2c68b]/35 text-[12px] sm:text-[12.5px] font-bold uppercase tracking-[0.14em] shadow-[0_8px_22px_rgba(0,0,0,0.26)] hover:translate-y-[-2px] transition-all duration-300 cursor-pointer"
+                className="btn-sheen w-full sm:w-auto inline-flex items-center justify-center gap-2.5 rounded-full px-6 sm:px-7 py-3.5 sm:py-4 bg-[#ffffff] hover:bg-[#e4efe8] text-[#0d2016] border border-[#d4e4da]/35 text-[12px] sm:text-[12.5px] font-bold uppercase tracking-[0.14em] shadow-[0_8px_22px_rgba(0,0,0,0.26)] hover:translate-y-[-2px] transition-all duration-300 cursor-pointer"
               >
                 <Download className="w-4 h-4" />
                 Digital Brochure
@@ -114,9 +114,9 @@ export function Hero({ onEnquire, onNavigate }: HeroProps) {
             <MagneticWrap className="w-full sm:w-auto">
               <button
                 onClick={() => onEnquire('Schedule Site Visit Appointment')}
-                className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 rounded-full px-6 sm:px-7 py-3.5 sm:py-4 border-2 border-[#dfbe78]/70 bg-[#0d2016]/65 backdrop-blur-md text-[#f6f1e8] text-[12px] sm:text-[12.5px] font-bold uppercase tracking-[0.12em] hover:bg-[#c59f56] hover:text-[#0d2016] hover:border-[#c59f56] transition-all duration-300 cursor-pointer"
+                className="group w-full sm:w-auto inline-flex items-center justify-center gap-2.5 rounded-full px-6 sm:px-7 py-3.5 sm:py-4 border-2 border-[#d9ebe0]/75 bg-[#0d2016]/65 backdrop-blur-md text-[#ffffff] text-[12px] sm:text-[12.5px] font-bold uppercase tracking-[0.12em] hover:bg-[#ffffff] hover:text-[#0d2016] hover:border-[#ffffff] transition-all duration-300 cursor-pointer"
               >
-                <CalendarCheck className="w-4 h-4 text-[#dfbe78]" />
+                <CalendarCheck className="w-4 h-4 text-[#d9ebe0] group-hover:text-[#0d2016] transition-colors" />
                 Schedule Appointment
               </button>
             </MagneticWrap>
@@ -127,7 +127,7 @@ export function Hero({ onEnquire, onNavigate }: HeroProps) {
                 e.preventDefault();
                 onNavigate('#master-layout');
               }}
-              className="inline-flex items-center justify-center sm:justify-start gap-1.5 text-[12px] sm:text-[12.5px] font-semibold uppercase tracking-[0.13em] text-[#dfbe78] hover:text-[#f6f1e8] transition-colors py-1 sm:ml-1"
+              className="inline-flex items-center justify-center sm:justify-start gap-1.5 text-[12px] sm:text-[12.5px] font-semibold uppercase tracking-[0.13em] text-[#d9ebe0] hover:text-[#ffffff] transition-colors py-1 sm:ml-1"
             >
               Explore Master Plan
               <ArrowDownRight className="w-4 h-4" />
@@ -146,13 +146,13 @@ export function Hero({ onEnquire, onNavigate }: HeroProps) {
           animate={{ opacity: 1 }}
           transition={{ delay: 1.7, duration: 0.7 }}
           aria-label="Scroll down"
-          className="hidden lg:flex flex-col items-center gap-2 absolute right-8 bottom-8 text-[#f6f1e8]/70 hover:text-[#dfbe78] transition-colors"
+          className="hidden lg:flex flex-col items-center gap-2 absolute right-8 bottom-8 text-[#ffffff]/70 hover:text-[#d9ebe0] transition-colors"
         >
           <span className="text-[10px] font-semibold uppercase tracking-[0.26em] [writing-mode:vertical-rl]">
             Scroll
           </span>
-          <div className="w-6 h-10 rounded-full border-2 border-[#dfbe78]/65 flex justify-center pt-2">
-            <span className="w-1.5 h-1.5 rounded-full bg-[#dfbe78] animate-scroll-dot" />
+          <div className="w-6 h-10 rounded-full border-2 border-[#d9ebe0]/65 flex justify-center pt-2">
+            <span className="w-1.5 h-1.5 rounded-full bg-[#d9ebe0] animate-scroll-dot" />
           </div>
         </motion.a>
       </motion.div>
@@ -163,7 +163,7 @@ export function Hero({ onEnquire, onNavigate }: HeroProps) {
           initial={{ opacity: 0, y: 28 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, delay: 0.45, ease: EASE_LUXURY }}
-          className="grid grid-cols-2 lg:grid-cols-4 rounded-2xl bg-[#0b1b12]/74 text-[#f6f1e8] backdrop-blur-xl divide-y lg:divide-y-0 lg:divide-x divide-[#dfbe78]/18 overflow-hidden shadow-[0_24px_60px_rgba(0,0,0,0.38)] border border-[#dfbe78]/28"
+          className="grid grid-cols-2 lg:grid-cols-4 rounded-2xl bg-[#0b1b12]/74 text-[#ffffff] backdrop-blur-xl divide-y lg:divide-y-0 lg:divide-x divide-[#d9ebe0]/18 overflow-hidden shadow-[0_24px_60px_rgba(0,0,0,0.38)] border border-[#d9ebe0]/28"
         >
           {HERO_STATS.map((stat, i) => (
             <motion.div
@@ -173,10 +173,10 @@ export function Hero({ onEnquire, onNavigate }: HeroProps) {
               transition={{ duration: 0.45, delay: 0.5 + i * 0.05, ease: EASE_LUXURY }}
               whileHover={{ backgroundColor: 'rgba(20,48,33,0.78)', y: -2 }}
               className={`px-4 py-4 sm:px-7 sm:py-6 flex flex-col justify-center transition-colors ${
-                i % 2 === 1 ? 'border-l border-[#dfbe78]/18 lg:border-l-0' : ''
+                i % 2 === 1 ? 'border-l border-[#d9ebe0]/18 lg:border-l-0' : ''
               }`}
             >
-              <div className="font-serif text-[1.5rem] min-[400px]:text-[1.8rem] sm:text-[2.3rem] leading-none text-[#dfbe78] font-bold tabular-nums">
+              <div className="font-serif text-[1.5rem] min-[400px]:text-[1.8rem] sm:text-[2.3rem] leading-none text-[#d9ebe0] font-bold tabular-nums">
                 <AnimatedCounter
                   value={stat.value}
                   decimals={stat.decimals}
@@ -184,7 +184,7 @@ export function Hero({ onEnquire, onNavigate }: HeroProps) {
                   noComma={stat.noComma}
                 />
               </div>
-              <div className="mt-1.5 sm:mt-2 text-[10px] sm:text-[11px] uppercase tracking-[0.15em] sm:tracking-[0.18em] text-[#e7dfd1]/78 font-semibold">
+              <div className="mt-1.5 sm:mt-2 text-[10px] sm:text-[11px] uppercase tracking-[0.15em] sm:tracking-[0.18em] text-[#dce8e0]/78 font-semibold">
                 {stat.label}
               </div>
             </motion.div>

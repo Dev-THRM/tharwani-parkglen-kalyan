@@ -186,7 +186,7 @@ export default function App() {
       <MotionConfig reducedMotion="user">
         <Suspense
           fallback={
-            <div className="min-h-screen bg-[#0d2016] text-[#dfbe78] flex items-center justify-center text-sm font-semibold">
+            <div className="min-h-screen bg-[#0d2016] text-[#d9ebe0] flex items-center justify-center text-sm font-semibold">
               Loading Blog Studio...
             </div>
           }
@@ -205,7 +205,7 @@ export default function App() {
 
   return (
     <MotionConfig reducedMotion="user">
-      <div className="min-h-screen bg-[#f6f1e8] text-[#1b221e]">
+      <div className="min-h-screen bg-[#ffffff] text-[#1b221e]">
         <Preloader />
         <ScrollProgressBar />
         <Navbar onEnquire={openEnquire} onNavigate={scrollToSection} />

@@ -43,7 +43,7 @@ export function BlogsSection({ onEnquire }: BlogsSectionProps) {
   return (
     <section
       id="blogs"
-      className="cream-pattern relative py-16 sm:py-24 lg:py-32 bg-[#f6f1e8] overflow-x-clip"
+      className="cream-pattern relative py-16 sm:py-24 lg:py-32 bg-[#ffffff] overflow-x-clip"
     >
       <div className="max-w-[1380px] mx-auto px-4 sm:px-8 relative z-10">
         <SectionHeading
@@ -59,7 +59,7 @@ export function BlogsSection({ onEnquire }: BlogsSectionProps) {
             <Reveal key={post.id} delay={idx * 0.1} blur>
               <TiltCard
                 onClick={() => setActivePost(post)}
-                className="group rounded-3xl overflow-hidden bg-white border border-[#dfd3be] hover:border-[#c5a059] shadow-[0_14px_38px_rgba(13,32,22,0.07)] hover:shadow-[0_24px_56px_rgba(13,32,22,0.14)] transition-all duration-300 cursor-pointer flex flex-col"
+                className="group rounded-3xl overflow-hidden bg-white border border-[#cfe0d5] hover:border-[#9ab8a6] shadow-[0_14px_38px_rgba(13,32,22,0.07)] hover:shadow-[0_24px_56px_rgba(13,32,22,0.14)] transition-all duration-300 cursor-pointer flex flex-col"
               >
                 {/* Cover Image */}
                 <div className="relative aspect-[16/10] overflow-hidden bg-[#0d2016]">
@@ -73,7 +73,7 @@ export function BlogsSection({ onEnquire }: BlogsSectionProps) {
                     className="w-full h-full object-cover group-hover:scale-108 transition-transform duration-700 ease-out"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-[#08150e]/60 via-transparent to-transparent" />
-                  <span className="absolute top-4 left-4 rounded-full bg-[#0d2016]/88 backdrop-blur-md border border-[#dfbe78]/45 px-3.5 py-1 text-[10px] font-bold uppercase tracking-[0.2em] text-[#dfbe78]">
+                  <span className="absolute top-4 left-4 rounded-full bg-[#0d2016]/88 backdrop-blur-md border border-[#d9ebe0]/45 px-3.5 py-1 text-[10px] font-bold uppercase tracking-[0.2em] text-[#d9ebe0]">
                     {post.category}
                   </span>
                 </div>
@@ -83,16 +83,16 @@ export function BlogsSection({ onEnquire }: BlogsSectionProps) {
                   <div>
                     <div className="flex items-center gap-4 text-[11.5px] font-semibold text-[#5b635d] mb-3">
                       <span className="inline-flex items-center gap-1.5">
-                        <Calendar className="w-3.5 h-3.5 text-[#8b6729]" />
+                        <Calendar className="w-3.5 h-3.5 text-[#1d5e39]" />
                         {post.date}
                       </span>
                       <span className="inline-flex items-center gap-1.5">
-                        <Clock className="w-3.5 h-3.5 text-[#8b6729]" />
+                        <Clock className="w-3.5 h-3.5 text-[#1d5e39]" />
                         {post.readTime}
                       </span>
                     </div>
 
-                    <h3 className="font-serif text-[20px] sm:text-[21px] font-bold text-[#0d2016] leading-snug group-hover:text-[#8b6729] transition-colors">
+                    <h3 className="font-serif text-[20px] sm:text-[21px] font-bold text-[#0d2016] leading-snug group-hover:text-[#1d5e39] transition-colors">
                       {post.title}
                     </h3>
 
@@ -101,12 +101,12 @@ export function BlogsSection({ onEnquire }: BlogsSectionProps) {
                     </p>
                   </div>
 
-                  <div className="mt-6 pt-4 border-t border-[#efe8da] flex items-center justify-between">
-                    <span className="inline-flex items-center gap-2 text-[12px] font-bold uppercase tracking-[0.12em] text-[#0d2016] group-hover:text-[#8b6729] transition-colors">
+                  <div className="mt-6 pt-4 border-t border-[#e8f1eb] flex items-center justify-between">
+                    <span className="inline-flex items-center gap-2 text-[12px] font-bold uppercase tracking-[0.12em] text-[#0d2016] group-hover:text-[#1d5e39] transition-colors">
                       Read Article
                       <ArrowRight className="w-4 h-4 group-hover:translate-x-1.5 transition-transform duration-300" />
                     </span>
-                    <span className="font-serif italic text-[13px] text-[#8b6729]/75 font-semibold">
+                    <span className="font-serif italic text-[13px] text-[#1d5e39]/75 font-semibold">
                       0{idx + 1}
                     </span>
                   </div>
@@ -134,7 +134,7 @@ export function BlogsSection({ onEnquire }: BlogsSectionProps) {
               exit={{ opacity: 0, y: 16, scale: 0.96 }}
               transition={{ duration: 0.36, ease: EASE_LUXURY }}
               data-lenis-prevent
-              className="relative max-w-3xl w-full max-h-[90svh] sm:max-h-[86vh] overflow-y-auto rounded-2xl sm:rounded-3xl bg-[#fcf9f4] text-[#1b221e] shadow-2xl border-2 border-[#dfbe78]/45"
+              className="relative max-w-3xl w-full max-h-[90svh] sm:max-h-[86vh] overflow-y-auto rounded-2xl sm:rounded-3xl bg-[#f4f8f5] text-[#1b221e] shadow-2xl border-2 border-[#d9ebe0]/45"
             >
               {/* Modal Cover Image */}
               <div className="relative aspect-[16/10] sm:aspect-[21/9] min-h-[170px] overflow-hidden bg-[#0d2016]">
@@ -148,15 +148,15 @@ export function BlogsSection({ onEnquire }: BlogsSectionProps) {
                   type="button"
                   onClick={() => setActivePost(null)}
                   aria-label="Close article"
-                  className="absolute top-3 right-3 sm:top-4 sm:right-4 w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-[#fcf9f4] text-[#0d2016] flex items-center justify-center shadow-lg hover:bg-[#c59f56] transition-colors cursor-pointer"
+                  className="absolute top-3 right-3 sm:top-4 sm:right-4 w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-[#f4f8f5] text-[#0d2016] flex items-center justify-center shadow-lg hover:bg-[#0d2016] hover:text-white transition-colors cursor-pointer"
                 >
                   <X className="w-4.5 h-4.5" />
                 </button>
                 <div className="absolute bottom-4 left-4 right-4 sm:bottom-5 sm:left-6 sm:right-6">
-                  <span className="inline-block rounded-full bg-[#c59f56] text-[#0d2016] px-3 py-0.5 text-[9.5px] sm:text-[10px] font-bold uppercase tracking-[0.2em] mb-1.5 sm:mb-2">
+                  <span className="inline-block rounded-full bg-[#ffffff] text-[#0d2016] px-3 py-0.5 text-[9.5px] sm:text-[10px] font-bold uppercase tracking-[0.2em] mb-1.5 sm:mb-2">
                     {activePost.category}
                   </span>
-                  <h3 className="font-serif text-lg sm:text-3xl font-bold text-[#f6f1e8] leading-snug">
+                  <h3 className="font-serif text-lg sm:text-3xl font-bold text-[#ffffff] leading-snug">
                     {activePost.title}
                   </h3>
                 </div>
@@ -164,13 +164,13 @@ export function BlogsSection({ onEnquire }: BlogsSectionProps) {
 
               {/* Article Body */}
               <div className="p-5 sm:p-9">
-                <div className="flex flex-wrap items-center gap-5 pb-5 mb-6 border-b border-[#dfd3be] text-[12px] font-semibold text-[#5b635d]">
+                <div className="flex flex-wrap items-center gap-5 pb-5 mb-6 border-b border-[#cfe0d5] text-[12px] font-semibold text-[#5b635d]">
                   <span className="inline-flex items-center gap-1.5">
-                    <Calendar className="w-3.5 h-3.5 text-[#8b6729]" />
+                    <Calendar className="w-3.5 h-3.5 text-[#1d5e39]" />
                     {activePost.date}
                   </span>
                   <span className="inline-flex items-center gap-1.5">
-                    <Clock className="w-3.5 h-3.5 text-[#8b6729]" />
+                    <Clock className="w-3.5 h-3.5 text-[#1d5e39]" />
                     {activePost.readTime}
                   </span>
                 </div>
@@ -190,7 +190,7 @@ export function BlogsSection({ onEnquire }: BlogsSectionProps) {
                         <ul className="space-y-2 pl-1">
                           {sec.bullets.map((b) => (
                             <li key={b} className="flex items-start gap-2.5">
-                              <span className="w-1.5 h-1.5 rounded-full bg-[#c59f56] mt-2.5 shrink-0" />
+                              <span className="w-1.5 h-1.5 rounded-full bg-[#0d2016] mt-2.5 shrink-0" />
                               <span>{b}</span>
                             </li>
                           ))}
@@ -201,7 +201,7 @@ export function BlogsSection({ onEnquire }: BlogsSectionProps) {
                 </div>
 
                 {/* Bottom CTA inside Reader */}
-                <div className="mt-9 pt-6 border-t border-[#dfd3be] flex flex-col sm:flex-row sm:items-center justify-between gap-4 rounded-2xl bg-[#f6f1e8] p-5 border border-[#c5a059]/30">
+                <div className="mt-9 pt-6 border-t border-[#cfe0d5] flex flex-col sm:flex-row sm:items-center justify-between gap-4 rounded-2xl bg-[#ffffff] p-5 border border-[#9ab8a6]/30">
                   <div>
                     <p className="font-serif text-lg font-bold text-[#0d2016]">
                       Interested in Tharwani Parkglen?
@@ -217,7 +217,7 @@ export function BlogsSection({ onEnquire }: BlogsSectionProps) {
                       setActivePost(null);
                       onEnquire(`Blog Enquiry: ${title}`);
                     }}
-                    className="btn-sheen shrink-0 rounded-full bg-[#c59f56] hover:bg-[#b58f47] text-[#0d2016] border border-[#e2c68b]/35 px-6 py-3 text-xs font-bold uppercase tracking-[0.13em] transition-colors cursor-pointer"
+                    className="btn-sheen shrink-0 rounded-full bg-[#0d2016] hover:bg-[#1a4d30] text-white border border-[#0d2016] px-6 py-3 text-xs font-bold uppercase tracking-[0.13em] transition-colors cursor-pointer"
                   >
                     Enquire Now
                   </button>

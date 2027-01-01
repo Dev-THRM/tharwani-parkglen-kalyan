@@ -60,9 +60,9 @@ export function AmenitiesSection({ onOpenLightbox, onEnquire }: AmenitiesSection
   return (
     <section
       id="amenities"
-      className="relative py-16 sm:py-24 bg-[#0d2016] text-[#f6f1e8] overflow-hidden"
+      className="relative py-16 sm:py-24 bg-[#0d2016] text-[#ffffff] overflow-hidden"
     >
-      <div className="hidden sm:block pointer-events-none absolute top-0 left-1/4 w-[480px] h-[480px] rounded-full bg-[#dfbe78]/12 blur-[130px] animate-orb" />
+      <div className="hidden sm:block pointer-events-none absolute top-0 left-1/4 w-[480px] h-[480px] rounded-full bg-[#d9ebe0]/12 blur-[130px] animate-orb" />
       <RoyalCrest light className="absolute -right-12 top-20 hidden lg:block" />
 
       <div className="max-w-[1380px] mx-auto px-4 sm:px-8 relative z-10">
@@ -80,21 +80,21 @@ export function AmenitiesSection({ onOpenLightbox, onEnquire }: AmenitiesSection
                 className={`relative shrink-0 whitespace-nowrap px-4 sm:px-5 py-2.5 rounded-full text-[11.5px] sm:text-[12px] font-bold tracking-wide transition-colors cursor-pointer ${
                   isActive
                     ? 'text-[#0d2016]'
-                    : 'text-[#f6f1e8]/88 hover:text-[#dfbe78] border border-[#f6f1e8]/25'
+                    : 'text-[#ffffff]/88 hover:text-[#d9ebe0] border border-[#ffffff]/25'
                 }`}
               >
                 {isActive && (
                   <motion.span
                     layoutId="amenityTabPill"
                     transition={{ type: 'spring', stiffness: 360, damping: 32 }}
-                    className="absolute inset-0 rounded-full bg-[#c59f56] border border-[#e2c68b]/35"
+                    className="absolute inset-0 rounded-full bg-[#ffffff] border border-[#d4e4da]/35"
                   />
                 )}
                 <span className="relative z-10 flex items-center gap-2">
                   {tab.label}
                   <span
                     className={`text-[10.5px] px-1.5 py-0.5 rounded-full ${
-                      isActive ? 'bg-[#0d2016]/12 text-[#0d2016]' : 'bg-[#f6f1e8]/15 text-[#dfbe78]'
+                      isActive ? 'bg-[#0d2016]/12 text-[#0d2016]' : 'bg-[#ffffff]/15 text-[#d9ebe0]'
                     }`}
                   >
                     {tab.count}
@@ -134,7 +134,7 @@ export function AmenitiesSection({ onOpenLightbox, onEnquire }: AmenitiesSection
                       `${item.number ? `${item.number} · ` : ''}${item.name} (${item.categoryLabel})`
                     )
                   }
-                  className="group rounded-2xl overflow-hidden bg-[#143021]/80 text-[#fcf9f4] border border-[#dfbe78]/20 hover:border-[#dfbe78]/65 transition-all duration-300 cursor-pointer flex flex-col shadow-[0_16px_38px_rgba(0,0,0,0.24)]"
+                  className="group rounded-2xl overflow-hidden bg-[#143021]/80 text-[#f4f8f5] border border-[#d9ebe0]/20 hover:border-[#d9ebe0]/65 transition-all duration-300 cursor-pointer flex flex-col shadow-[0_16px_38px_rgba(0,0,0,0.24)]"
                 >
                   <div className="relative aspect-[16/10] overflow-hidden bg-[#0b1b12]">
                     <img
@@ -149,24 +149,24 @@ export function AmenitiesSection({ onOpenLightbox, onEnquire }: AmenitiesSection
                     <div className="absolute inset-0 bg-gradient-to-t from-[#08150e]/70 via-transparent to-transparent opacity-60 group-hover:opacity-35 transition-opacity" />
 
                     {item.number && (
-                      <span className="absolute top-3 left-3 w-8 h-8 rounded-full bg-[#0d2016]/90 border border-[#dfbe78]/70 text-[#dfbe78] text-[11px] font-bold flex items-center justify-center shadow-md backdrop-blur-sm">
+                      <span className="absolute top-3 left-3 w-8 h-8 rounded-full bg-[#0d2016]/90 border border-[#d9ebe0]/70 text-[#d9ebe0] text-[11px] font-bold flex items-center justify-center shadow-md backdrop-blur-sm">
                         {item.number}
                       </span>
                     )}
 
-                    <span className="absolute top-3 right-3 w-8 h-8 rounded-full bg-[#0d2016]/75 text-[#fcf9f4] flex items-center justify-center opacity-90 sm:opacity-0 sm:group-hover:opacity-100 transition-opacity shadow-md backdrop-blur-sm">
+                    <span className="absolute top-3 right-3 w-8 h-8 rounded-full bg-[#0d2016]/75 text-[#f4f8f5] flex items-center justify-center opacity-90 sm:opacity-0 sm:group-hover:opacity-100 transition-opacity shadow-md backdrop-blur-sm">
                       <Expand className="w-3.5 h-3.5" />
                     </span>
                   </div>
 
                   <div className="p-4 sm:p-5 flex-1 flex flex-col">
-                    <span className="text-[10px] uppercase tracking-[0.18em] text-[#dfbe78]/85 font-bold">
+                    <span className="text-[10px] uppercase tracking-[0.18em] text-[#d9ebe0]/85 font-bold">
                       {item.categoryLabel}
                     </span>
-                    <h3 className="mt-1 font-serif text-[20px] leading-snug text-[#fcf9f4] font-semibold group-hover:text-[#dfbe78] transition-colors">
+                    <h3 className="mt-1 font-serif text-[20px] leading-snug text-[#f4f8f5] font-semibold group-hover:text-[#d9ebe0] transition-colors">
                       {item.name}
                     </h3>
-                    <p className="mt-1.5 text-[12.8px] leading-[1.6] text-[#e7dfd1]/75">
+                    <p className="mt-1.5 text-[12.8px] leading-[1.6] text-[#dce8e0]/75">
                       {item.description}
                     </p>
                   </div>
@@ -183,7 +183,7 @@ export function AmenitiesSection({ onOpenLightbox, onEnquire }: AmenitiesSection
               whileHover={{ scale: 1.04 }}
               whileTap={{ scale: 0.96 }}
               onClick={() => setShowAll(true)}
-              className="btn-sheen inline-flex items-center gap-2 rounded-full bg-[#f6f1e8] text-[#0d2016] px-7 py-3.5 text-xs font-bold uppercase tracking-[0.14em] hover:bg-[#dfbe78] hover:text-[#08150e] transition-colors cursor-pointer shadow-lg"
+              className="btn-sheen inline-flex items-center gap-2 rounded-full bg-[#ffffff] text-[#0d2016] px-7 py-3.5 text-xs font-bold uppercase tracking-[0.14em] hover:bg-[#d9ebe0] hover:text-[#08150e] transition-colors cursor-pointer shadow-lg"
             >
               <Sparkles className="w-3.5 h-3.5" />
               Show All {AMENITIES_LIST.length} Amenities
@@ -193,20 +193,20 @@ export function AmenitiesSection({ onOpenLightbox, onEnquire }: AmenitiesSection
 
         {/* Brochure Reference Boards Strip */}
         <Reveal delay={0.15}>
-          <div className="mt-16 pt-12 border-t border-[#f6f1e8]/18">
+          <div className="mt-16 pt-12 border-t border-[#ffffff]/18">
             <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
               <div>
-                <p className="text-[10.5px] uppercase tracking-[0.22em] text-[#dfbe78] font-bold flex items-center gap-2">
+                <p className="text-[10.5px] uppercase tracking-[0.22em] text-[#d9ebe0] font-bold flex items-center gap-2">
                   <FileImage className="w-3.5 h-3.5" />
                   Official Visual Boards
                 </p>
-                <h3 className="mt-1 font-serif text-2xl sm:text-3xl text-[#f6f1e8] font-semibold">
-                  Inspect Complete <span className="italic text-[#dfbe78]">Amenity Sheets</span>
+                <h3 className="mt-1 font-serif text-2xl sm:text-3xl text-[#ffffff] font-semibold">
+                  Inspect Complete <span className="italic text-[#d9ebe0]">Amenity Sheets</span>
                 </h3>
               </div>
               <button
                 onClick={() => onEnquire('Download Amenities Brochure PDF')}
-                className="text-xs font-bold uppercase tracking-[0.14em] text-[#dfbe78] underline underline-offset-4 hover:text-[#f6f1e8] transition-colors cursor-pointer self-start sm:self-auto"
+                className="text-xs font-bold uppercase tracking-[0.14em] text-[#d9ebe0] underline underline-offset-4 hover:text-[#ffffff] transition-colors cursor-pointer self-start sm:self-auto"
               >
                 Request Brochure PDF
               </button>
@@ -219,7 +219,7 @@ export function AmenitiesSection({ onOpenLightbox, onEnquire }: AmenitiesSection
                   type="button"
                   whileHover={{ y: -5 }}
                   onClick={() => onOpenLightbox(board.src, board.title)}
-                  className="w-full text-left group rounded-2xl overflow-hidden border border-[#dfbe78]/22 bg-[#143021]/65 text-[#fcf9f4] hover:border-[#dfbe78]/65 transition-all cursor-pointer shadow-lg"
+                  className="w-full text-left group rounded-2xl overflow-hidden border border-[#d9ebe0]/22 bg-[#143021]/65 text-[#f4f8f5] hover:border-[#d9ebe0]/65 transition-all cursor-pointer shadow-lg"
                 >
                   <div className="aspect-[2/1] overflow-hidden">
                     <img
@@ -234,12 +234,12 @@ export function AmenitiesSection({ onOpenLightbox, onEnquire }: AmenitiesSection
                   </div>
                   <div className="p-4 flex items-center justify-between gap-3">
                     <div>
-                      <div className="font-serif text-lg font-semibold text-[#fcf9f4] group-hover:text-[#dfbe78] transition-colors">
+                      <div className="font-serif text-lg font-semibold text-[#f4f8f5] group-hover:text-[#d9ebe0] transition-colors">
                         {board.title}
                       </div>
-                      <div className="text-[11.5px] text-[#e7dfd1]/70">{board.caption}</div>
+                      <div className="text-[11.5px] text-[#dce8e0]/70">{board.caption}</div>
                     </div>
-                    <Expand className="w-4 h-4 text-[#dfbe78] shrink-0" />
+                    <Expand className="w-4 h-4 text-[#d9ebe0] shrink-0" />
                   </div>
                 </motion.button>
               ))}
@@ -249,10 +249,10 @@ export function AmenitiesSection({ onOpenLightbox, onEnquire }: AmenitiesSection
 
         {/* 12 Core Lifestyle Features */}
         <Reveal delay={0.18}>
-          <div className="mt-16 pt-12 border-t border-[#f6f1e8]/18">
-            <h3 className="font-serif text-2xl sm:text-3xl text-[#f6f1e8] text-center mb-8 font-semibold">
+          <div className="mt-16 pt-12 border-t border-[#ffffff]/18">
+            <h3 className="font-serif text-2xl sm:text-3xl text-[#ffffff] text-center mb-8 font-semibold">
               Essential Community{' '}
-              <span className="italic text-[#dfbe78]">Features &amp; Infrastructure</span>
+              <span className="italic text-[#d9ebe0]">Features &amp; Infrastructure</span>
             </h3>
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
               {CORE_FEATURES.map((feat, idx) => (
@@ -262,18 +262,18 @@ export function AmenitiesSection({ onOpenLightbox, onEnquire }: AmenitiesSection
                   whileInView={{ opacity: 1, y: 0, scale: 1 }}
                   viewport={{ once: true, amount: 'some' }}
                   transition={{ delay: idx * 0.04, duration: 0.48, ease: EASE_LUXURY }}
-                  whileHover={{ y: -4, borderColor: 'rgba(223,190,120,0.7)' }}
-                  className="rounded-xl bg-[#143021]/70 border border-[#f6f1e8]/18 p-4 flex items-start gap-3 transition-colors group"
+                  whileHover={{ y: -4, borderColor: 'rgba(217,235,224,0.65)' }}
+                  className="rounded-xl bg-[#143021]/70 border border-[#ffffff]/18 p-4 flex items-start gap-3 transition-colors group"
                 >
                   <motion.span
                     whileHover={{ rotate: 12, scale: 1.15 }}
                     className="shrink-0 mt-0.5"
                   >
-                    <CheckCircle2 className="w-4.5 h-4.5 text-[#dfbe78]" />
+                    <CheckCircle2 className="w-4.5 h-4.5 text-[#d9ebe0]" />
                   </motion.span>
                   <div>
-                    <div className="text-[14px] font-bold text-[#f6f1e8]">{feat.title}</div>
-                    <div className="text-[12.2px] leading-relaxed text-[#f6f1e8]/78 mt-0.5">
+                    <div className="text-[14px] font-bold text-[#ffffff]">{feat.title}</div>
+                    <div className="text-[12.2px] leading-relaxed text-[#ffffff]/78 mt-0.5">
                       {feat.desc}
                     </div>
                   </div>
