@@ -1,8 +1,10 @@
-import { useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion, useScroll, useTransform } from 'framer-motion';
 import {
   ArrowRight,
   CalendarCheck,
+  ChevronLeft,
+  ChevronRight,
   Moon,
   Sun,
   Sunrise,
@@ -28,24 +30,53 @@ interface HeroProps {
   onSelectTimePref: (pref: TimeThemePref) => void;
 }
 
-const HERO_IMAGES: Record<TimeOfDay, { src: string; alt: string }> = {
-  morning: {
-    src: '/images/project/real-elevation-3.jpg',
-    alt: 'Tharwani Parkglen Kalyan West sunrise elevation',
-  },
-  day: {
+interface HeroSlide {
+  src: string;
+  alt: string;
+  label: string;
+  timeOfDay?: TimeOfDay;
+  isDark?: boolean;
+}
+
+const HERO_SLIDES: HeroSlide[] = [
+  {
     src: '/images/project/real-elevation-7.jpg',
     alt: 'Tharwani Parkglen Kalyan West daylight nature waterfront view',
+    label: 'Waterfront Elevation',
+    timeOfDay: 'day',
   },
-  evening: {
+  {
+    src: '/images/project/real-elevation-3.jpg',
+    alt: 'Tharwani Parkglen Kalyan West golden sunrise elevation',
+    label: 'Sunrise View',
+    timeOfDay: 'morning',
+  },
+  {
     src: '/images/project/real-elevation-1.jpg',
     alt: 'Tharwani Parkglen Kalyan West evening sunset elevation',
+    label: 'Grand Facade',
+    timeOfDay: 'evening',
   },
-  night: {
+  {
+    src: '/images/project/real-elevation-2.jpg',
+    alt: 'Tharwani Parkglen Kalyan West signature classical towers',
+    label: 'Signature Towers',
+  },
+  {
     src: '/images/project/real-elevation-8.jpg',
     alt: 'Tharwani Parkglen Kalyan West illuminated night aerial view',
+    label: 'Night Aerial',
+    timeOfDay: 'night',
+    isDark: true,
   },
-};
+];
+
+function slideIndexForTime(theme: TimeOfDay): number {
+  const idx = HERO_SLIDES.findIndex((s) => s.timeOfDay === theme);
+  return idx >= 0 ? idx : 0;
+}
+
+const SLIDE_INTERVAL_MS = 5500;
 
 const THEME_BUTTONS: { id: TimeOfDay; label: string; Icon: React.ElementType }[] = [
   { id: 'morning', label: 'Morning', Icon: Sunrise },
@@ -62,6 +93,27 @@ export function Hero({
   onSelectTimePref,
 }: HeroProps) {
   const sectionRef = useRef<HTMLElement>(null);
+  const [slideIdx, setSlideIdx] = useState<number>(() => slideIndexForTime(timeTheme));
+  const [paused, setPaused] = useState(false);
+
+  // Sync slider to matching real elevation whenever user changes time-of-day theme
+  useEffect(() => {
+    setSlideIdx(slideIndexForTime(timeTheme));
+  }, [timeTheme]);
+
+  // Smooth auto-advance through all 5 Drive elevation renders
+  useEffect(() => {
+    if (paused) return;
+    const id = window.setInterval(() => {
+      setSlideIdx((prev) => (prev + 1) % HERO_SLIDES.length);
+    }, SLIDE_INTERVAL_MS);
+    return () => window.clearInterval(id);
+  }, [paused]);
+
+  const goPrev = () =>
+    setSlideIdx((prev) => (prev - 1 + HERO_SLIDES.length) % HERO_SLIDES.length);
+  const goNext = () => setSlideIdx((prev) => (prev + 1) % HERO_SLIDES.length);
+
   const { scrollYProgress } = useScroll({
     target: sectionRef,
     offset: ['start start', 'end start'],
@@ -72,51 +124,53 @@ export function Hero({
   const contentY = useTransform(scrollYProgress, [0, 1], ['0%', '22%']);
   const contentOpacity = useTransform(scrollYProgress, [0, 0.72], [1, 0]);
 
-  const isNight = timeTheme === 'night';
-  const isEvening = timeTheme === 'evening';
-  const isMorning = timeTheme === 'morning';
+  const activeSlide = HERO_SLIDES[slideIdx];
+  const isNight = timeTheme === 'night' || Boolean(activeSlide.isDark);
+  const isEvening = !isNight && timeTheme === 'evening';
+  const isMorning = !isNight && timeTheme === 'morning';
 
-  // Subtle localized left fade so the REAL time-matched elevation photos stay vivid & crystal-clear
+  // Crisp localized left fade so headline pops clearly across EVERY sliding render while keeping right side vivid
   const scrimMain = isNight
-    ? 'from-[#0b2214]/90 via-[#10311d]/56 sm:via-[#10311d]/38 sm:via-[46%] to-transparent'
+    ? 'from-[#0b2214]/92 via-[#10311d]/62 sm:via-[#10311d]/46 sm:via-[48%] to-transparent'
     : isEvening
-      ? 'from-[#fff6ee]/90 via-[#fff1e2]/56 sm:via-[#fff1e2]/30 sm:via-[42%] to-transparent'
+      ? 'from-[#fff6ee]/94 via-[#fff1e2]/68 sm:via-[#fff1e2]/48 sm:via-[46%] to-transparent'
       : isMorning
-        ? 'from-[#fffdf9]/90 via-[#fff6ea]/54 sm:via-[#fff6ea]/28 sm:via-[42%] to-transparent'
-        : 'from-[#ffffff]/92 via-[#ffffff]/58 sm:via-[#ffffff]/28 sm:via-[42%] to-transparent';
+        ? 'from-[#fffdf9]/94 via-[#fff6ea]/66 sm:via-[#fff6ea]/46 sm:via-[46%] to-transparent'
+        : 'from-[#ffffff]/94 via-[#ffffff]/68 sm:via-[#ffffff]/48 sm:via-[46%] to-transparent';
 
   const scrimVertical = isNight
     ? 'from-[#0e2b1a]/82 via-transparent via-[28%] to-[#0b2214]/34'
     : 'from-[#ffffff]/52 via-transparent via-[20%] to-transparent';
 
   const sectionBg = isNight ? 'bg-[#0e2b1a]' : 'bg-[#ffffff]';
-  const heroMedia = HERO_IMAGES[timeTheme];
 
   return (
     <section
       id="top"
       ref={sectionRef}
+      onMouseEnter={() => setPaused(true)}
+      onMouseLeave={() => setPaused(false)}
       className={`relative min-h-[100svh] flex flex-col justify-between overflow-hidden transition-colors duration-700 ${sectionBg}`}
     >
-      {/* Parallax Real Architectural Background Image — switches natively with Morning / Day / Sunset / Night */}
+      {/* Parallax Real Architectural Slider — smoothly cycles all 5 Google Drive elevation renders */}
       <motion.div
         style={{ y: bgY, scale: bgScale }}
         className="absolute inset-0 z-0 will-change-transform"
       >
         <AnimatePresence mode="sync">
           <motion.img
-            key={heroMedia.src}
-            src={heroMedia.src}
-            alt={heroMedia.alt}
+            key={activeSlide.src}
+            src={activeSlide.src}
+            alt={activeSlide.alt}
             width={1440}
             height={810}
-            fetchPriority="high"
+            fetchPriority={slideIdx === 0 ? 'high' : 'auto'}
             decoding="async"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
+            initial={{ opacity: 0, scale: 1.04 }}
+            animate={{ opacity: 1, scale: 1 }}
             exit={{ opacity: 0 }}
-            transition={{ duration: 0.75, ease: EASE_LUXURY }}
-            className="absolute inset-0 w-full h-full object-cover object-center sm:object-[62%_center] animate-kenburns"
+            transition={{ duration: 1.05, ease: EASE_LUXURY }}
+            className="absolute inset-0 w-full h-full object-cover object-center sm:object-[60%_center] animate-kenburns"
           />
         </AnimatePresence>
         {/* Dynamic Time-of-Day Architectural Scrim */}
@@ -273,10 +327,66 @@ export function Hero({
         </motion.a>
       </motion.div>
 
-      {/* Bottom Stats Dock + Subtle Time-of-Day Atmosphere Switcher */}
+      {/* Bottom Stats Dock + Slider Controls & Time-of-Day Switcher */}
       <div className="relative z-10 max-w-[1380px] w-full mx-auto px-4 sm:px-8 pb-[calc(5.25rem+env(safe-area-inset-bottom))] lg:pb-10">
-        {/* Compact Time-of-Day Pill Switcher */}
-        <div className="mb-3 flex items-center justify-center sm:justify-end">
+        {/* Compact Controls Row: Elevation Slide Dots (left) + Time-of-Day Pill (right) */}
+        <div className="mb-3 flex flex-wrap items-center justify-between gap-2.5">
+          {/* Slider Prev / Progress Dots / Next */}
+          <div
+            className={`inline-flex items-center gap-1.5 rounded-full px-2 py-1 backdrop-blur-xl border transition-colors duration-500 shadow-sm ${
+              isNight
+                ? 'bg-[#0e2b1a]/80 border-[#d5ebdd]/25 text-[#d5ebdd]'
+                : 'bg-[#ffffff]/88 border-[#c7dfd0] text-[#143d25]'
+            }`}
+          >
+            <button
+              type="button"
+              onClick={goPrev}
+              aria-label="Previous elevation view"
+              className="w-6 h-6 rounded-full flex items-center justify-center opacity-75 hover:opacity-100 transition-opacity cursor-pointer"
+            >
+              <ChevronLeft className="w-3.5 h-3.5" />
+            </button>
+
+            <div className="flex items-center gap-1.5 px-1">
+              {HERO_SLIDES.map((s, idx) => {
+                const isCurr = idx === slideIdx;
+                return (
+                  <button
+                    key={s.src}
+                    type="button"
+                    onClick={() => setSlideIdx(idx)}
+                    aria-label={`View ${s.label}`}
+                    title={s.label}
+                    className={`h-1.5 rounded-full transition-all duration-400 cursor-pointer ${
+                      isCurr
+                        ? isNight
+                          ? 'w-6 bg-[#ffffff]'
+                          : 'w-6 bg-[#143d25]'
+                        : isNight
+                          ? 'w-1.5 bg-[#d5ebdd]/40 hover:bg-[#d5ebdd]/80'
+                          : 'w-1.5 bg-[#143d25]/30 hover:bg-[#143d25]/70'
+                    }`}
+                  />
+                );
+              })}
+            </div>
+
+            <button
+              type="button"
+              onClick={goNext}
+              aria-label="Next elevation view"
+              className="w-6 h-6 rounded-full flex items-center justify-center opacity-75 hover:opacity-100 transition-opacity cursor-pointer"
+            >
+              <ChevronRight className="w-3.5 h-3.5" />
+            </button>
+
+            <span className="hidden sm:inline-block text-[10px] font-bold uppercase tracking-[0.1em] pr-2 pl-1 border-l border-current/20 opacity-80">
+              {activeSlide.label}
+            </span>
+          </div>
+
+          {/* Compact Time-of-Day Pill Switcher */}
           <div
             role="group"
             aria-label="Time of day theme"
