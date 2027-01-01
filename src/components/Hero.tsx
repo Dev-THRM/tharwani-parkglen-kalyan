@@ -203,11 +203,19 @@ export function Hero({
       >
         <div className="max-w-3xl">
           {/* Main Project Title */}
-          <div className="overflow-hidden pb-3 -mb-3 pr-2">
+          <div className="overflow-hidden py-3 -my-3 px-3 -mx-3">
             <motion.h1
               initial={{ y: '100%', opacity: 0 }}
               animate={{ y: '0%', opacity: 1 }}
               transition={{ duration: 0.65, delay: 0.18, ease: EASE_LUXURY }}
+              style={
+                isNight
+                  ? undefined
+                  : {
+                      textShadow:
+                        '0 0 10px rgba(248,250,247,0.92), 0 0 24px rgba(248,250,247,0.85), 0 1px 3px rgba(248,250,247,0.95)',
+                    }
+              }
               className={`font-serif text-[2.35rem] min-[400px]:text-[2.8rem] sm:text-[4rem] lg:text-[4.85rem] leading-[1.12] font-bold tracking-[-0.02em] transition-colors duration-500 ${
                 isNight ? 'text-[#ffffff]' : 'text-[#143520]'
               }`}
@@ -231,6 +239,14 @@ export function Hero({
             className="mt-2.5 sm:mt-3.5"
           >
             <p
+              style={
+                isNight
+                  ? undefined
+                  : {
+                      textShadow:
+                        '0 0 10px rgba(248,250,247,0.95), 0 0 22px rgba(248,250,247,0.9), 0 1px 2px rgba(248,250,247,0.98)',
+                    }
+              }
               className={`font-serif italic text-[1.2rem] min-[400px]:text-[1.35rem] sm:text-[1.9rem] lg:text-[2.2rem] font-semibold leading-snug transition-colors duration-500 ${
                 isNight ? 'text-[#eef4ef]' : 'text-[#1f5232]'
               }`}
