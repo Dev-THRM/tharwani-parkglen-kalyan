@@ -110,8 +110,8 @@ export function AboutAndHighlights({ onEnquire }: AboutAndHighlightsProps) {
             {/* Left Visual Composition */}
             <div className="lg:col-span-6 relative">
               <ParallaxImage
-                src="/images/project/real-dropoff-fountain.jpg"
-                alt="Grand arrival drop-off and cascading water fountain at Tharwani Parkglen"
+                src="/images/project/real-pool-cabana.jpg"
+                alt="Podium swimming pool deck, cabana and putting green at Tharwani Parkglen"
                 className="aspect-[16/10] rounded-3xl shadow-[0_30px_70px_rgba(30,92,54,0.16)] border-4 border-white"
                 depth={26}
               />
