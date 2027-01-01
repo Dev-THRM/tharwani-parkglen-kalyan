@@ -3,7 +3,6 @@ import { motion, useScroll, useTransform } from 'framer-motion';
 import {
   ArrowDownRight,
   CalendarCheck,
-  Download,
   Moon,
   Sun,
   Sunrise,
@@ -188,17 +187,21 @@ export function Hero({
             className="mt-7 sm:mt-10 flex flex-col sm:flex-row sm:flex-wrap sm:items-center gap-3 sm:gap-4"
           >
             <MagneticWrap className="w-full sm:w-auto">
-              <button
-                onClick={() => onEnquire('Download Digital Brochure')}
+              <a
+                href="/master-layout"
+                onClick={(e) => {
+                  e.preventDefault();
+                  onNavigate('#master-layout');
+                }}
                 className={`btn-sheen w-full sm:w-auto inline-flex items-center justify-center gap-2.5 rounded-full px-6 sm:px-7 py-3.5 sm:py-4 text-[12px] sm:text-[12.5px] font-bold uppercase tracking-[0.14em] hover:translate-y-[-2px] transition-all duration-300 cursor-pointer border ${
                   isNight
                     ? 'bg-[#ffffff] hover:bg-[#e4efe8] text-[#0d2016] border-[#d4e4da]/40 shadow-[0_8px_22px_rgba(0,0,0,0.28)]'
                     : 'bg-[#0d2016] hover:bg-[#1a4d30] text-[#ffffff] border-[#0d2016] shadow-[0_8px_22px_rgba(13,32,22,0.22)]'
                 }`}
               >
-                <Download className="w-4 h-4" />
-                Digital Brochure
-              </button>
+                Explore Master Plan
+                <ArrowDownRight className="w-4 h-4" />
+              </a>
             </MagneticWrap>
 
             <MagneticWrap className="w-full sm:w-auto">
@@ -220,22 +223,6 @@ export function Hero({
                 Schedule Appointment
               </button>
             </MagneticWrap>
-
-            <a
-              href="/master-layout"
-              onClick={(e) => {
-                e.preventDefault();
-                onNavigate('#master-layout');
-              }}
-              className={`inline-flex items-center justify-center sm:justify-start gap-1.5 text-[12px] sm:text-[12.5px] font-bold uppercase tracking-[0.13em] transition-colors py-1.5 px-3 rounded-full sm:ml-1 ${
-                isNight
-                  ? 'text-[#d9ebe0] hover:text-[#ffffff]'
-                  : 'text-[#0d2016] bg-[#ffffff]/60 backdrop-blur-sm sm:bg-transparent hover:text-[#1d5e39]'
-              }`}
-            >
-              Explore Master Plan
-              <ArrowDownRight className="w-4 h-4" />
-            </a>
           </motion.div>
         </div>
 
