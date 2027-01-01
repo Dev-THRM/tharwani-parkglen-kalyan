@@ -60,7 +60,7 @@ export default function App() {
     document.documentElement.dataset.timeTheme = activeTimeTheme;
     const metaTheme = document.querySelector('meta[name="theme-color"]');
     if (metaTheme) {
-      metaTheme.setAttribute('content', activeTimeTheme === 'night' ? '#235535' : '#ffffff');
+      metaTheme.setAttribute('content', activeTimeTheme === 'night' ? '#0d1e14' : '#ffffff');
     }
   }, [activeTimeTheme]);
 
@@ -79,29 +79,49 @@ export default function App() {
     if (pref === 'auto') setClockTheme(detectTimeOfDay());
   }, []);
 
-  // Protect images across the entire site from right-click / drag-to-save downloads
+  // Protect images and site text from copying / dragging (keep form fields & /admin editor editable)
   useEffect(() => {
+    const isEditable = (target: EventTarget | null) => {
+      const el = target as HTMLElement | null;
+      if (!el) return false;
+      const tag = el.tagName;
+      return (
+        tag === 'INPUT' ||
+        tag === 'TEXTAREA' ||
+        tag === 'SELECT' ||
+        el.isContentEditable
+      );
+    };
     const blockImgAction = (e: Event) => {
       const target = e.target as HTMLElement | null;
       if (target && target.tagName === 'IMG') {
         e.preventDefault();
       }
     };
-    const blockImgCopy = (e: ClipboardEvent) => {
-      const selection = window.getSelection();
-      if (!selection) return;
-      const anchor = selection.anchorNode?.parentElement;
-      if (anchor?.tagName === 'IMG') e.preventDefault();
+    const blockTextCopy = (e: Event) => {
+      if (isAdminRoute || isEditable(e.target)) return;
+      e.preventDefault();
     };
-    document.addEventListener('contextmenu', blockImgAction);
+    const blockContextMenu = (e: Event) => {
+      if (isAdminRoute) return;
+      const target = e.target as HTMLElement | null;
+      if (target && (target.tagName === 'IMG' || !isEditable(target))) {
+        e.preventDefault();
+      }
+    };
+    document.addEventListener('contextmenu', blockContextMenu);
     document.addEventListener('dragstart', blockImgAction);
-    document.addEventListener('copy', blockImgCopy);
+    document.addEventListener('copy', blockTextCopy);
+    document.addEventListener('cut', blockTextCopy);
+    document.addEventListener('selectstart', blockTextCopy);
     return () => {
-      document.removeEventListener('contextmenu', blockImgAction);
+      document.removeEventListener('contextmenu', blockContextMenu);
       document.removeEventListener('dragstart', blockImgAction);
-      document.removeEventListener('copy', blockImgCopy);
+      document.removeEventListener('copy', blockTextCopy);
+      document.removeEventListener('cut', blockTextCopy);
+      document.removeEventListener('selectstart', blockTextCopy);
     };
-  }, []);
+  }, [isAdminRoute]);
 
   useEffect(() => {
     if (isAdminRoute) {

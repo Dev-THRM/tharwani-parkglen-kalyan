@@ -37,12 +37,27 @@
     -webkit-text-size-adjust: 100%;
   }
 
+  /* Deter casual copying of site text (keep form fields & editor fully selectable) */
   body {
     overflow-x: clip;
     overscroll-behavior-x: none;
     background-color: #f7faf7;
     color: #1b221e;
     -webkit-tap-highlight-color: transparent;
+    -webkit-user-select: none;
+    -moz-user-select: none;
+    -ms-user-select: none;
+    user-select: none;
+  }
+
+  input,
+  textarea,
+  select,
+  [contenteditable="true"] {
+    -webkit-user-select: text;
+    -moz-user-select: text;
+    -ms-user-select: text;
+    user-select: text;
   }
 
   h1, h2, h3, h4 {
@@ -323,54 +338,116 @@ html.lenis body {
    ===================================================================== */
 html[data-time-theme="night"],
 html[data-time-theme="night"] body {
-  background-color: #235535;
-  color: #edf4ef;
+  background-color: #0d1e14;
+  color: #edf5ef;
 }
 
+/* Alternating deep botanical night section surfaces */
 html[data-time-theme="night"] section.cream-pattern {
-  background-color: #255938 !important;
-  background-image: radial-gradient(rgba(217, 235, 224, 0.05) 0.8px, transparent 0.8px) !important;
+  background-color: #0f2217 !important;
+  background-image: radial-gradient(rgba(213, 235, 221, 0.045) 0.8px, transparent 0.8px) !important;
 }
 
-html[data-time-theme="night"] section.cream-pattern .bg-white,
-html[data-time-theme="night"] section.cream-pattern [class*="bg-[#ffffff]"],
-html[data-time-theme="night"] section.cream-pattern [class*="bg-[#f3f8f4]"] {
-  background-color: #11261a !important;
-  border-color: rgba(217, 235, 224, 0.16) !important;
-  color: #eef5f0 !important;
+html[data-time-theme="night"] section.cream-pattern[class*="bg-[#eef4ef]"] {
+  background-color: #12281c !important;
 }
 
-html[data-time-theme="night"] section.cream-pattern [class*="text-[#2f6f46]"],
-html[data-time-theme="night"] section.cream-pattern [class*="text-[#1b221e]"] {
-  color: #f3f8f5 !important;
+html[data-time-theme="night"] section#amenities,
+html[data-time-theme="night"] section#contact {
+  background-color: #0b1911 !important;
 }
 
-html[data-time-theme="night"] section.cream-pattern [class*="text-[#327a4d]"] {
-  color: #9ed4b3 !important;
+html[data-time-theme="night"] footer {
+  background-color: #09140e !important;
 }
 
-html[data-time-theme="night"] section.cream-pattern [class*="text-[#4e5852]"],
-html[data-time-theme="night"] section.cream-pattern [class*="text-[#5b635d]"] {
-  color: #b7c8be !important;
+/* Elevated dark pine cards across ALL public sections except Hero (keeps MahaRERA QR white & scannable) */
+html[data-time-theme="night"] main section:not(#top) .bg-white,
+html[data-time-theme="night"] main section:not(#top) [class*="bg-white/"],
+html[data-time-theme="night"] main section:not(#top) [class*="bg-[#ffffff]"],
+html[data-time-theme="night"] main section:not(#top) [class*="bg-[#fbfdfb]"],
+html[data-time-theme="night"] main section:not(#top) [class*="bg-[#f7faf7]"],
+html[data-time-theme="night"] main section:not(#top) [class*="bg-[#f3f8f4]"] {
+  background-color: #163022 !important;
+  border-color: rgba(213, 235, 221, 0.16) !important;
+  color: #f0f6f2 !important;
 }
 
-html[data-time-theme="night"] section.cream-pattern [class*="border-[#c7dfd0]"],
-html[data-time-theme="night"] section.cream-pattern [class*="border-[#e6f2ea]"] {
-  border-color: rgba(217, 235, 224, 0.16) !important;
-}
-
-html[data-time-theme="night"] section.cream-pattern [class*="bg-[#e6f2ea]"] {
-  background-color: #173424 !important;
-}
-
-html[data-time-theme="night"] section.cream-pattern .btn-sheen[class*="bg-[#2f6f46]"] {
+html[data-time-theme="night"] main section img[alt*="MahaRERA QR"] {
   background-color: #ffffff !important;
-  color: #2f6f46 !important;
-  border-color: #ffffff !important;
 }
 
-html[data-time-theme="night"] section.cream-pattern [class*="bg-[#2f6f46]"]:not(.btn-sheen):not([class*="rounded-full"]) {
-  background-color: #163624 !important;
+/* Clean pill overrides in Amenities so active white pills stay crisp */
+html[data-time-theme="night"] main section#amenities button > span[class*="bg-[#ffffff]"] {
+  background-color: #ffffff !important;
+}
+
+html[data-time-theme="night"] main section#amenities button[class*="text-[#2f6f46]"] {
+  color: #102419 !important;
+}
+
+html[data-time-theme="night"] main section#amenities .btn-sheen {
+  background-color: #ffffff !important;
+  color: #102419 !important;
+}
+
+/* Crisp light typography inside dark cards */
+html[data-time-theme="night"] main section:not(#top) [class*="text-[#1b221e]"],
+html[data-time-theme="night"] main section:not(#top) [class*="text-[#2f6f46]"],
+html[data-time-theme="night"] main section:not(#top) [class*="text-[#235535]"] {
+  color: #f1f7f3 !important;
+}
+
+html[data-time-theme="night"] main section:not(#top) [class*="text-[#327a4d]"] {
+  color: #9dd4b2 !important;
+}
+
+html[data-time-theme="night"] main section:not(#top) [class*="text-[#4e5852]"],
+html[data-time-theme="night"] main section:not(#top) [class*="text-[#5b635d]"] {
+  color: #bfd0c5 !important;
+}
+
+html[data-time-theme="night"] main section [class*="border-[#c7dfd0]"],
+html[data-time-theme="night"] main section [class*="border-[#c6dacb]"],
+html[data-time-theme="night"] main section [class*="border-[#e6f2ea]"],
+html[data-time-theme="night"] main section [class*="border-white/"] {
+  border-color: rgba(213, 235, 221, 0.16) !important;
+}
+
+html[data-time-theme="night"] main section [class*="bg-[#e6f2ea]"],
+html[data-time-theme="night"] main section [class*="bg-[#eef4ef]"] {
+  background-color: #1e3f2d !important;
+}
+
+/* Keep form inputs clear and readable in Night mode */
+html[data-time-theme="night"] main section input,
+html[data-time-theme="night"] main section textarea,
+html[data-time-theme="night"] main section select {
+  background-color: #0f2217 !important;
+  border-color: rgba(213, 235, 221, 0.24) !important;
+  color: #f2f7f4 !important;
+}
+
+html[data-time-theme="night"] main section input::placeholder,
+html[data-time-theme="night"] main section textarea::placeholder {
+  color: rgba(213, 235, 221, 0.5) !important;
+}
+
+html[data-time-theme="night"] main section .btn-sheen[class*="bg-[#2f6f46]"],
+html[data-time-theme="night"] main section button.btn-sheen {
+  background-color: #d5ebdd !important;
+  color: #0f2217 !important;
+  border-color: #d5ebdd !important;
+}
+
+html[data-time-theme="night"] main section#amenities span[class*="bg-[#e6f2ea]"] {
+  background-color: #214632 !important;
+  color: #d5ebdd !important;
+}
+
+html[data-time-theme="night"] main section#amenities button[class*="text-[#2f6f46]"] span[class*="bg-[#e6f2ea]"] {
+  background-color: #d5ebdd !important;
+  color: #0f2217 !important;
 }
 
 @media (max-width: 767px) {

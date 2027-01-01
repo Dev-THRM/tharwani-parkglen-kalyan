@@ -148,8 +148,8 @@ export function Navbar({ onEnquire, onNavigate, isNight = false }: NavbarProps) 
           className={`pointer-events-auto max-w-[1440px] mx-auto rounded-full px-3 sm:px-4 py-2 sm:py-2.5 flex items-center justify-between gap-3 transition-all duration-500 ${
             isNight
               ? scrolled
-                ? 'bg-[#235535]/92 backdrop-blur-2xl border border-[#d5ebdd]/28 shadow-[0_14px_42px_rgba(0,0,0,0.45)]'
-                : 'bg-[#255938]/70 backdrop-blur-xl border border-[#d5ebdd]/28 shadow-[0_12px_36px_rgba(0,0,0,0.3)]'
+                ? 'bg-[#0f2419]/94 backdrop-blur-2xl border border-[#d5ebdd]/22 shadow-[0_14px_42px_rgba(0,0,0,0.5)]'
+                : 'bg-[#0f2419]/80 backdrop-blur-xl border border-[#d5ebdd]/20 shadow-[0_12px_36px_rgba(0,0,0,0.38)]'
               : scrolled
                 ? 'bg-[#f3f8f4]/96 backdrop-blur-2xl border border-[#8ab398]/65 shadow-[0_14px_42px_rgba(35,85,53,0.14)]'
                 : 'bg-[#ffffff]/90 backdrop-blur-xl border border-[#c7dfd0] shadow-[0_10px_30px_rgba(47,111,70,0.09)]'
@@ -178,7 +178,7 @@ export function Navbar({ onEnquire, onNavigate, isNight = false }: NavbarProps) 
             aria-label="Primary navigation"
             className={`hidden xl:flex items-center gap-0.5 rounded-full p-1 border transition-colors duration-300 ${
               isNight
-                ? 'bg-[#235535]/55 border-[#ffffff]/14'
+                ? 'bg-[#163022]/85 border-[#d5ebdd]/16'
                 : 'bg-[#f3f8f4]/95 border-[#c7dfd0]'
             }`}
           >
@@ -220,7 +220,7 @@ export function Navbar({ onEnquire, onNavigate, isNight = false }: NavbarProps) 
               href={BRAND.phoneTel}
               className={`hidden md:inline-flex items-center gap-2 rounded-full pl-2 pr-4 py-1.5 text-[13.5px] font-semibold tracking-wide transition-all duration-300 border ${
                 isNight
-                  ? 'border-[#d5ebdd]/38 text-[#ffffff] bg-[#3b8254]/70 hover:border-[#ffffff]'
+                  ? 'border-[#d5ebdd]/28 text-[#f2f7f4] bg-[#163022] hover:border-[#d5ebdd]/60'
                   : 'border-[#2f6f46]/20 text-[#2f6f46] bg-white hover:border-[#327a4d] hover:text-[#327a4d]'
               }`}
             >

@@ -153,7 +153,7 @@ export function Hero({
   const activeSlide = HERO_SLIDES[slideIdx];
   const isNight = Boolean(activeSlide.isDark);
 
-  const sectionBg = 'bg-[#f7faf7]';
+  const sectionBg = isNight ? 'bg-[#0d1e14]' : 'bg-[#f7faf7]';
 
   return (
     <section
@@ -189,7 +189,7 @@ export function Hero({
         <div
           style={{
             background: isNight
-              ? 'linear-gradient(90deg, rgba(20,53,32,0.58) 0%, rgba(20,53,32,0.34) 26%, rgba(20,53,32,0.1) 46%, rgba(20,53,32,0) 62%)'
+              ? 'linear-gradient(90deg, rgba(13,30,20,0.72) 0%, rgba(13,30,20,0.44) 28%, rgba(13,30,20,0.14) 48%, rgba(13,30,20,0) 64%)'
               : 'linear-gradient(90deg, rgba(248,250,247,0.68) 0%, rgba(248,250,247,0.48) 24%, rgba(248,250,247,0.18) 42%, rgba(248,250,247,0) 58%)',
           }}
           className="pointer-events-none absolute inset-0 transition-opacity duration-700"
@@ -269,7 +269,11 @@ export function Hero({
                   e.preventDefault();
                   onNavigate('#master-layout');
                 }}
-                className="group btn-sheen w-full sm:w-auto inline-flex items-center justify-center gap-2.5 h-12 sm:h-[52px] rounded-full px-6 sm:px-7 text-[14px] font-semibold tracking-[0.01em] transition-all duration-300 ease-out hover:-translate-y-0.5 cursor-pointer bg-[#2f6f46] hover:bg-[#3e8a59] text-[#ffffff] border border-[#2f6f46]"
+                className={`group btn-sheen w-full sm:w-auto inline-flex items-center justify-center gap-2.5 h-12 sm:h-[52px] rounded-full px-6 sm:px-7 text-[14px] font-semibold tracking-[0.01em] transition-all duration-300 ease-out hover:-translate-y-0.5 cursor-pointer border ${
+                  isNight
+                    ? 'bg-[#ffffff] hover:bg-[#e6f2ea] text-[#0f2217] border-[#ffffff]'
+                    : 'bg-[#2f6f46] hover:bg-[#3e8a59] text-[#ffffff] border-[#2f6f46]'
+                }`}
               >
                 <span>Explore Master Plan</span>
                 <ArrowRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1" strokeWidth={2} />
@@ -279,10 +283,16 @@ export function Hero({
             <MagneticWrap className="w-full sm:w-auto">
               <button
                 onClick={() => onEnquire('Schedule Site Visit Appointment')}
-                className="group w-full sm:w-auto inline-flex items-center justify-center gap-2.5 h-12 sm:h-[52px] rounded-full px-6 sm:px-7 border border-[#c6dacb] bg-[#ffffff] hover:bg-[#eef4ef] text-[#2f6f46] text-[14px] font-semibold tracking-[0.01em] transition-all duration-300 ease-out hover:-translate-y-0.5 cursor-pointer"
+                className={`group w-full sm:w-auto inline-flex items-center justify-center gap-2.5 h-12 sm:h-[52px] rounded-full px-6 sm:px-7 border text-[14px] font-semibold tracking-[0.01em] transition-all duration-300 ease-out hover:-translate-y-0.5 cursor-pointer ${
+                  isNight
+                    ? 'border-[#d5ebdd]/40 bg-[#0f2419]/82 hover:bg-[#163022] text-[#ffffff]'
+                    : 'border-[#c6dacb] bg-[#ffffff] hover:bg-[#eef4ef] text-[#2f6f46]'
+                }`}
               >
                 <CalendarCheck
-                  className="w-4 h-4 text-[#327a4d] transition-transform duration-300 group-hover:scale-110"
+                  className={`w-4 h-4 transition-transform duration-300 group-hover:scale-110 ${
+                    isNight ? 'text-[#d5ebdd]' : 'text-[#327a4d]'
+                  }`}
                   strokeWidth={1.9}
                 />
                 <span>Schedule Appointment</span>
@@ -443,7 +453,7 @@ export function Hero({
           transition={{ duration: 0.6, delay: 0.45, ease: EASE_LUXURY }}
           className={`grid grid-cols-2 lg:grid-cols-4 rounded-2xl backdrop-blur-xl divide-y lg:divide-y-0 lg:divide-x overflow-hidden border transition-colors duration-500 ${
             isNight
-              ? 'bg-[#235535]/82 text-[#ffffff] divide-[#d5ebdd]/18 border-[#d5ebdd]/25'
+              ? 'bg-[#0f2419]/88 text-[#f2f7f4] divide-[#d5ebdd]/16 border-[#d5ebdd]/22'
               : 'bg-[#f7faf7]/92 text-[#2f6f46] divide-[#c6dacb] border-[#c6dacb]'
           }`}
         >
