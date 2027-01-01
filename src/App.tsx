@@ -47,6 +47,7 @@ export default function App() {
     () => window.location.pathname.replace(/\/+$/, '') === '/admin'
   );
   const [enquiryContext, setEnquiryContext] = useState<string | null>(null);
+  const [hasSubmittedEnquiry, setHasSubmittedEnquiry] = useState(false);
   const [lightbox, setLightbox] = useState<{ src: string; title: string } | null>(null);
   const [legalKey, setLegalKey] = useState<'disclaimer' | 'privacy' | 'terms' | null>(null);
   const [timePref, setTimePref] = useState<TimeThemePref>(() => loadTimeThemePref());
@@ -239,6 +240,18 @@ export default function App() {
   const openEnquire = (ctx: string) => setEnquiryContext(ctx);
   const openLightbox = (src: string, title: string) => setLightbox({ src, title });
 
+  // Auto-open enquiry popup every 10 seconds while closed (stops after visitor submits)
+  useEffect(() => {
+    if (isAdminRoute || hasSubmittedEnquiry) return;
+    if (enquiryContext !== null || lightbox !== null || legalKey !== null) return;
+
+    const timerId = window.setTimeout(() => {
+      setEnquiryContext('Enquire Now — Exclusive Launch Details');
+    }, 10_000);
+
+    return () => window.clearTimeout(timerId);
+  }, [isAdminRoute, hasSubmittedEnquiry, enquiryContext, lightbox, legalKey]);
+
   if (isAdminRoute) {
     return (
       <MotionConfig reducedMotion="user">
@@ -299,6 +312,7 @@ export default function App() {
           open={enquiryContext !== null}
           context={enquiryContext ?? ''}
           onClose={() => setEnquiryContext(null)}
+          onSubmitted={() => setHasSubmittedEnquiry(true)}
         />
         <LightboxModal image={lightbox} onClose={() => setLightbox(null)} />
         <LegalModal docKey={legalKey} onClose={() => setLegalKey(null)} />

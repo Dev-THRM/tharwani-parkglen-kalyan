@@ -9,9 +9,10 @@ interface EnquiryModalProps {
   open: boolean;
   context: string;
   onClose: () => void;
+  onSubmitted?: () => void;
 }
 
-export function EnquiryModal({ open, context, onClose }: EnquiryModalProps) {
+export function EnquiryModal({ open, context, onClose, onSubmitted }: EnquiryModalProps) {
   const [fullName, setFullName] = useState('');
   const [mobile, setMobile] = useState('');
   const [email, setEmail] = useState('');
@@ -61,6 +62,7 @@ export function EnquiryModal({ open, context, onClose }: EnquiryModalProps) {
 
     setEmailConfigured(result.configured);
     setDone(true);
+    onSubmitted?.();
   };
 
   return (
