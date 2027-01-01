@@ -58,32 +58,32 @@ export function Hero({
   const isEvening = timeTheme === 'evening';
   const isMorning = timeTheme === 'morning';
 
-  // Atmospheric gradient scrim per time of day (keeps Royal Green & White identity crisp)
+  // Atmospheric gradient scrim per time of day — crisp left fade for headline, clear vivid estate on right
   const scrimMain = isNight
-    ? 'from-[#06110b]/94 via-[#091911]/74 to-[#06110b]/28'
+    ? 'from-[#06110b]/90 via-[#091911]/58 sm:via-[#091911]/46 sm:via-[46%] to-[#06110b]/18 sm:to-transparent'
     : isEvening
-      ? 'from-[#fff6ee]/95 via-[#fde2c2]/68 to-[#cf6332]/30'
+      ? 'from-[#fff4ea]/92 via-[#fde0c2]/65 sm:via-[#fbd9b6]/44 sm:via-[44%] to-[#cf6332]/12 sm:to-transparent'
       : isMorning
-        ? 'from-[#ffffff]/96 via-[#fff7ed]/74 to-[#fde4c4]/24'
-        : 'from-[#ffffff]/96 via-[#ffffff]/78 to-[#eef6ff]/16';
+        ? 'from-[#fffcf7]/92 via-[#fff3e2]/66 sm:via-[#ffeed6]/42 sm:via-[44%] to-[#ffd9a8]/10 sm:to-transparent'
+        : 'from-[#ffffff]/92 via-[#ffffff]/68 sm:via-[#ffffff]/42 sm:via-[42%] to-transparent';
 
   const scrimVertical = isNight
-    ? 'from-[#08150e] via-transparent to-[#06110b]/60'
+    ? 'from-[#08150e]/85 via-transparent via-[28%] to-[#06110b]/38'
     : isEvening
-      ? 'from-[#f9ece1]/95 via-transparent to-[#fff4ea]/55'
+      ? 'from-[#f8e6d6]/62 via-transparent via-[22%] to-transparent'
       : isMorning
-        ? 'from-[#ffffff]/96 via-transparent to-[#fffaf3]/62'
-        : 'from-[#ffffff] via-transparent to-[#ffffff]/65';
+        ? 'from-[#ffffff]/60 via-transparent via-[22%] to-transparent'
+        : 'from-[#ffffff]/62 via-transparent via-[22%] to-transparent';
 
   const sectionBg = isNight ? 'bg-[#08150e]' : 'bg-[#ffffff]';
 
   const imgFilter = isNight
-    ? 'brightness(0.72) contrast(1.08) saturate(0.92)'
+    ? 'brightness(0.76) contrast(1.1) saturate(0.98)'
     : isEvening
-      ? 'brightness(0.96) saturate(1.18) sepia(0.18) hue-rotate(-8deg)'
+      ? 'brightness(0.94) contrast(1.08) saturate(1.24) sepia(0.15) hue-rotate(-6deg)'
       : isMorning
-        ? 'brightness(1.06) saturate(1.06) contrast(0.98)'
-        : 'brightness(1.1) contrast(1.02) saturate(1.04)';
+        ? 'brightness(1.0) contrast(1.06) saturate(1.14)'
+        : 'brightness(1.0) contrast(1.06) saturate(1.14)';
 
   return (
     <section
@@ -115,16 +115,16 @@ export function Hero({
         />
       </motion.div>
 
-      {/* Subtle atmospheric glow tint reflecting time of day (no sun/moon icons) */}
+      {/* Subtle atmospheric light wash reflecting time of day (no milky fog over towers) */}
       <div
         className={`pointer-events-none absolute inset-0 z-[1] transition-opacity duration-700 ${
           isNight
             ? 'opacity-0'
             : isEvening
-              ? 'opacity-100 bg-gradient-to-tr from-transparent via-[#ffbe85]/18 to-[#e06a38]/28'
+              ? 'opacity-100 bg-gradient-to-tr from-transparent via-transparent to-[#e06534]/22'
               : isMorning
-                ? 'opacity-100 bg-gradient-to-tr from-transparent via-[#ffe8c8]/18 to-[#ffd399]/24'
-                : 'opacity-100 bg-gradient-to-tr from-transparent via-[#ffffff]/14 to-[#dff0ff]/24'
+                ? 'opacity-100 bg-gradient-to-tr from-transparent via-transparent to-[#ffd08f]/20'
+                : 'opacity-0'
         }`}
       />
 
@@ -227,10 +227,10 @@ export function Hero({
                 e.preventDefault();
                 onNavigate('#master-layout');
               }}
-              className={`inline-flex items-center justify-center sm:justify-start gap-1.5 text-[12px] sm:text-[12.5px] font-bold uppercase tracking-[0.13em] transition-colors py-1 sm:ml-1 ${
+              className={`inline-flex items-center justify-center sm:justify-start gap-1.5 text-[12px] sm:text-[12.5px] font-bold uppercase tracking-[0.13em] transition-colors py-1.5 px-3 rounded-full sm:ml-1 ${
                 isNight
                   ? 'text-[#d9ebe0] hover:text-[#ffffff]'
-                  : 'text-[#0d2016] hover:text-[#1d5e39]'
+                  : 'text-[#0d2016] bg-[#ffffff]/60 backdrop-blur-sm sm:bg-transparent hover:text-[#1d5e39]'
               }`}
             >
               Explore Master Plan
@@ -250,20 +250,18 @@ export function Hero({
           animate={{ opacity: 1 }}
           transition={{ delay: 1.7, duration: 0.7 }}
           aria-label="Scroll down"
-          className={`hidden lg:flex flex-col items-center gap-2 absolute right-8 bottom-12 transition-colors ${
+          className={`hidden lg:flex flex-col items-center gap-2 absolute right-8 bottom-12 rounded-full py-2.5 px-1.5 backdrop-blur-md border transition-colors shadow-sm ${
             isNight
-              ? 'text-[#ffffff]/70 hover:text-[#d9ebe0]'
-              : 'text-[#0d2016]/75 hover:text-[#1d5e39]'
+              ? 'text-[#d9ebe0] bg-[#08150e]/55 border-[#d9ebe0]/30 hover:border-[#ffffff]'
+              : 'text-[#0d2016] bg-[#ffffff]/80 border-[#cfe0d5] hover:text-[#1d5e39]'
           }`}
         >
           <span className="text-[10px] font-bold uppercase tracking-[0.26em] [writing-mode:vertical-rl]">
             Scroll
           </span>
           <div
-            className={`w-6 h-10 rounded-full border-2 backdrop-blur-sm flex justify-center pt-2 ${
-              isNight
-                ? 'border-[#d9ebe0]/60 bg-[#0d2016]/40'
-                : 'border-[#0d2016]/60 bg-white/70'
+            className={`w-6 h-10 rounded-full border-2 flex justify-center pt-2 ${
+              isNight ? 'border-[#d9ebe0]/65' : 'border-[#0d2016]/65'
             }`}
           >
             <span
