@@ -185,12 +185,12 @@ export function Hero({
           />
         </AnimatePresence>
 
-        {/* Seamless feathered sunlit-white left fade matching the reference look (dark fade on Night view) */}
+        {/* Light feathered left mist so the full building stays vivid while keeping green text crisp */}
         <div
           style={{
             background: isNight
-              ? 'linear-gradient(90deg, rgba(20,53,32,0.86) 0%, rgba(20,53,32,0.62) 32%, rgba(20,53,32,0.28) 54%, rgba(20,53,32,0) 76%)'
-              : 'linear-gradient(90deg, rgba(248,250,247,0.92) 0%, rgba(248,250,247,0.78) 28%, rgba(248,250,247,0.44) 48%, rgba(248,250,247,0) 72%)',
+              ? 'linear-gradient(90deg, rgba(20,53,32,0.58) 0%, rgba(20,53,32,0.34) 26%, rgba(20,53,32,0.1) 46%, rgba(20,53,32,0) 62%)'
+              : 'linear-gradient(90deg, rgba(248,250,247,0.68) 0%, rgba(248,250,247,0.48) 24%, rgba(248,250,247,0.18) 42%, rgba(248,250,247,0) 58%)',
           }}
           className="pointer-events-none absolute inset-0 transition-opacity duration-700"
         />
@@ -209,13 +209,13 @@ export function Hero({
               animate={{ y: '0%', opacity: 1 }}
               transition={{ duration: 0.65, delay: 0.18, ease: EASE_LUXURY }}
               className={`font-serif text-[2.35rem] min-[400px]:text-[2.8rem] sm:text-[4rem] lg:text-[4.85rem] leading-[1.12] font-bold tracking-[-0.02em] transition-colors duration-500 ${
-                isNight ? 'text-[#ffffff]' : 'text-[#1d3d28]'
+                isNight ? 'text-[#ffffff]' : 'text-[#143520]'
               }`}
             >
               Tharwani{' '}
               <span
                 className={`italic font-semibold transition-colors duration-500 ${
-                  isNight ? 'text-[#d5ebdd]' : 'text-[#2f6f46]'
+                  isNight ? 'text-[#d5ebdd]' : 'text-[#1f5232]'
                 }`}
               >
                 Parkglen
@@ -232,7 +232,7 @@ export function Hero({
           >
             <p
               className={`font-serif italic text-[1.2rem] min-[400px]:text-[1.35rem] sm:text-[1.9rem] lg:text-[2.2rem] font-semibold leading-snug transition-colors duration-500 ${
-                isNight ? 'text-[#eef4ef]' : 'text-[#2f6f46]'
+                isNight ? 'text-[#eef4ef]' : 'text-[#1f5232]'
               }`}
             >
               Where Family Luxury Moments Begin
