@@ -31,7 +31,6 @@ export const BRAND = {
 
 export const NAV_LINKS = [
   { label: 'About Us', href: '#about' },
-  { label: 'Highlights', href: '#highlights' },
   { label: 'Master Plan', href: '#master-layout' },
   { label: 'Amenities', href: '#amenities' },
   { label: 'Floor Plans', href: '#floor-plans' },
