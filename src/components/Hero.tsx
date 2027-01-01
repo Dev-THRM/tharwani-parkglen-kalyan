@@ -191,27 +191,21 @@ export function Hero({
         style={{ y: contentY, opacity: contentOpacity }}
         className="relative z-10 flex-1 max-w-[1380px] w-full mx-auto px-4 sm:px-8 pt-24 sm:pt-36 pb-6 sm:pb-10 flex flex-col justify-center"
       >
-        <div
-          className={`w-full sm:w-fit max-w-2xl rounded-3xl px-5 py-6 sm:px-9 sm:py-8 backdrop-blur-md border transition-colors duration-500 ${
-            isNight
-              ? 'bg-[#1d472c]/72 border-[#d5ebdd]/25'
-              : 'bg-[#f7faf7]/76 border-[#ffffff]/80'
-          }`}
-        >
+        <div className="max-w-3xl">
           {/* Main Project Title */}
           <div className="overflow-hidden pb-3 -mb-3 pr-2">
             <motion.h1
               initial={{ y: '100%', opacity: 0 }}
               animate={{ y: '0%', opacity: 1 }}
               transition={{ duration: 0.65, delay: 0.18, ease: EASE_LUXURY }}
-              className={`font-serif text-[2.2rem] min-[400px]:text-[2.65rem] sm:text-[3.75rem] lg:text-[4.5rem] leading-[1.12] font-bold tracking-[-0.015em] transition-colors duration-500 ${
-                isNight ? 'text-[#ffffff]' : 'text-[#1d472c]'
+              className={`font-serif text-[2.35rem] min-[400px]:text-[2.8rem] sm:text-[4rem] lg:text-[4.85rem] leading-[1.12] font-bold tracking-[-0.02em] transition-colors duration-500 ${
+                isNight ? 'text-[#ffffff]' : 'text-[#143520]'
               }`}
             >
               Tharwani{' '}
               <span
                 className={`italic font-semibold transition-colors duration-500 ${
-                  isNight ? 'text-[#d5ebdd]' : 'text-[#2f6f46]'
+                  isNight ? 'text-[#d5ebdd]' : 'text-[#235535]'
                 }`}
               >
                 Parkglen
@@ -227,8 +221,8 @@ export function Hero({
             className="mt-2.5 sm:mt-3.5"
           >
             <p
-              className={`font-serif italic text-[1.12rem] min-[400px]:text-[1.28rem] sm:text-[1.75rem] lg:text-[2rem] font-semibold leading-snug transition-colors duration-500 ${
-                isNight ? 'text-[#eef4ef]' : 'text-[#28613d]'
+              className={`font-serif italic text-[1.2rem] min-[400px]:text-[1.35rem] sm:text-[1.9rem] lg:text-[2.2rem] font-semibold leading-snug transition-colors duration-500 ${
+                isNight ? 'text-[#f7faf7]' : 'text-[#143520]'
               }`}
             >
               Where Family Luxury Moments Begin
@@ -240,7 +234,7 @@ export function Hero({
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.38, ease: EASE_LUXURY }}
-            className="mt-6 sm:mt-8 flex flex-col sm:flex-row sm:flex-wrap sm:items-center gap-3 sm:gap-3.5"
+            className="mt-7 sm:mt-9 flex flex-col sm:flex-row sm:flex-wrap sm:items-center gap-3 sm:gap-3.5"
           >
             <MagneticWrap className="w-full sm:w-auto">
               <a
