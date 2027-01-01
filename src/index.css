@@ -7,13 +7,13 @@
   --color-cream-soft: #f8fbf9;
   --color-cream-border: #c7dfd0;
 
-  --color-royal: #1e5c36;
-  --color-royal-deep: #267244;
-  --color-royal-dark: #154227;
-  --color-royal-light: #358955;
+  --color-royal: #2f6f46;
+  --color-royal-deep: #3b8254;
+  --color-royal-dark: #235535;
+  --color-royal-light: #4a9464;
   --color-royal-tint: #e6f2ea;
 
-  --color-gold: #2c824e;
+  --color-gold: #327a4d;
   --color-gold-light: #d5ebdd;
   --color-slate-ink: #1b221e;
   --color-slate-body: #4e5852;
@@ -50,8 +50,8 @@
   }
 
   ::selection {
-    background-color: rgba(30,92,54, 0.2);
-    color: #154227;
+    background-color: rgba(47,111,70, 0.2);
+    color: #235535;
   }
 
   /* Deter casual image saving, dragging & mobile long-press downloads */
@@ -85,7 +85,7 @@ html.lenis body {
 .cream-pattern {
   position: relative;
   background-image:
-    radial-gradient(rgba(30,92,54, 0.04) 0.8px, transparent 0.8px);
+    radial-gradient(rgba(47,111,70, 0.04) 0.8px, transparent 0.8px);
   background-size: 24px 24px;
 }
 
@@ -127,12 +127,12 @@ html.lenis body {
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #1e5c36;
+  background: #2f6f46;
   border-radius: 999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #267244;
+  background: #3b8254;
 }
 
 /* Ken Burns gentle zoom */
@@ -323,12 +323,12 @@ html.lenis body {
    ===================================================================== */
 html[data-time-theme="night"],
 html[data-time-theme="night"] body {
-  background-color: #154227;
+  background-color: #235535;
   color: #edf4ef;
 }
 
 html[data-time-theme="night"] section.cream-pattern {
-  background-color: #1a5030 !important;
+  background-color: #255938 !important;
   background-image: radial-gradient(rgba(217, 235, 224, 0.05) 0.8px, transparent 0.8px) !important;
 }
 
@@ -340,12 +340,12 @@ html[data-time-theme="night"] section.cream-pattern [class*="bg-[#f3f8f4]"] {
   color: #eef5f0 !important;
 }
 
-html[data-time-theme="night"] section.cream-pattern [class*="text-[#1e5c36]"],
+html[data-time-theme="night"] section.cream-pattern [class*="text-[#2f6f46]"],
 html[data-time-theme="night"] section.cream-pattern [class*="text-[#1b221e]"] {
   color: #f3f8f5 !important;
 }
 
-html[data-time-theme="night"] section.cream-pattern [class*="text-[#2c824e]"] {
+html[data-time-theme="night"] section.cream-pattern [class*="text-[#327a4d]"] {
   color: #9ed4b3 !important;
 }
 
@@ -363,13 +363,13 @@ html[data-time-theme="night"] section.cream-pattern [class*="bg-[#e6f2ea]"] {
   background-color: #173424 !important;
 }
 
-html[data-time-theme="night"] section.cream-pattern .btn-sheen[class*="bg-[#1e5c36]"] {
+html[data-time-theme="night"] section.cream-pattern .btn-sheen[class*="bg-[#2f6f46]"] {
   background-color: #ffffff !important;
-  color: #1e5c36 !important;
+  color: #2f6f46 !important;
   border-color: #ffffff !important;
 }
 
-html[data-time-theme="night"] section.cream-pattern [class*="bg-[#1e5c36]"]:not(.btn-sheen):not([class*="rounded-full"]) {
+html[data-time-theme="night"] section.cream-pattern [class*="bg-[#2f6f46]"]:not(.btn-sheen):not([class*="rounded-full"]) {
   background-color: #163624 !important;
 }
 

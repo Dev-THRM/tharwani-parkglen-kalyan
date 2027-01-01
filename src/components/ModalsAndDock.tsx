@@ -72,7 +72,7 @@ export function EnquiryModal({ open, context, onClose }: EnquiryModalProps) {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             onClick={onClose}
-            className="absolute inset-0 bg-[#154227]/78 backdrop-blur-sm"
+            className="absolute inset-0 bg-[#235535]/78 backdrop-blur-sm"
           />
           <motion.div
             initial={{ opacity: 0, scale: 0.93, y: 20 }}
@@ -85,28 +85,28 @@ export function EnquiryModal({ open, context, onClose }: EnquiryModalProps) {
             <button
               onClick={onClose}
               aria-label="Close modal"
-              className="absolute top-4 right-4 w-9 h-9 rounded-full border border-[#c7dfd0] bg-white flex items-center justify-center text-[#4e5852] hover:bg-[#1e5c36] hover:text-[#ffffff] transition-colors cursor-pointer"
+              className="absolute top-4 right-4 w-9 h-9 rounded-full border border-[#c7dfd0] bg-white flex items-center justify-center text-[#4e5852] hover:bg-[#2f6f46] hover:text-[#ffffff] transition-colors cursor-pointer"
             >
               <X className="w-4 h-4" />
             </button>
 
-            <div className="text-[10.5px] font-bold uppercase tracking-[0.22em] text-[#2c824e] mb-1">
+            <div className="text-[10.5px] font-bold uppercase tracking-[0.22em] text-[#327a4d] mb-1">
               Tharwani Parkglen Kalyan
             </div>
-            <h3 className="font-serif text-[26px] font-bold leading-tight text-[#1e5c36] pr-6">
+            <h3 className="font-serif text-[26px] font-bold leading-tight text-[#2f6f46] pr-6">
               {context || 'Enquire Now'}
             </h3>
 
             {done ? (
-              <div className="mt-6 rounded-2xl bg-white border border-[#1e5c36]/20 p-6 text-center">
-                <CheckCircle2 className="w-11 h-11 text-[#1e5c36] mx-auto mb-3" />
-                <p className="font-serif text-2xl font-bold text-[#1e5c36]">Request Received</p>
+              <div className="mt-6 rounded-2xl bg-white border border-[#2f6f46]/20 p-6 text-center">
+                <CheckCircle2 className="w-11 h-11 text-[#2f6f46] mx-auto mb-3" />
+                <p className="font-serif text-2xl font-bold text-[#2f6f46]">Request Received</p>
                 <p className="mt-1.5 text-[13px] text-[#4e5852] leading-relaxed">
                   Our sales desk will share the requested details on <strong>{mobile}</strong>{' '}
                   shortly.
                 </p>
                 {!emailConfigured && (
-                  <p className="mt-2 text-[11px] text-[#2c824e] bg-[#ffffff] border border-[#d5ebdd]/40 rounded-lg px-3 py-1.5">
+                  <p className="mt-2 text-[11px] text-[#327a4d] bg-[#ffffff] border border-[#d5ebdd]/40 rounded-lg px-3 py-1.5">
                     Demo mode: add <code>VITE_WEB3FORMS_ACCESS_KEY</code> in <code>.env</code> for
                     live email delivery.
                   </p>
@@ -117,7 +117,7 @@ export function EnquiryModal({ open, context, onClose }: EnquiryModalProps) {
                   )}`}
                   target="_blank"
                   rel="noreferrer"
-                  className="mt-5 inline-flex items-center justify-center gap-2 rounded-full bg-[#1e5c36] text-[#ffffff] px-6 py-3 text-xs font-bold uppercase tracking-[0.12em]"
+                  className="mt-5 inline-flex items-center justify-center gap-2 rounded-full bg-[#2f6f46] text-[#ffffff] px-6 py-3 text-xs font-bold uppercase tracking-[0.12em]"
                 >
                   <MessageCircle className="w-4 h-4" />
                   Connect on WhatsApp
@@ -145,7 +145,7 @@ export function EnquiryModal({ open, context, onClose }: EnquiryModalProps) {
                   value={fullName}
                   onChange={(e) => setFullName(e.target.value)}
                   placeholder="Full Name *"
-                  className="w-full rounded-xl border-2 border-[#c7dfd0] bg-white px-4 py-3 text-base sm:text-sm focus:outline-none focus:border-[#1e5c36]"
+                  className="w-full rounded-xl border-2 border-[#c7dfd0] bg-white px-4 py-3 text-base sm:text-sm focus:outline-none focus:border-[#2f6f46]"
                 />
                 <input
                   id="modal-phone"
@@ -157,7 +157,7 @@ export function EnquiryModal({ open, context, onClose }: EnquiryModalProps) {
                   value={mobile}
                   onChange={(e) => setMobile(e.target.value)}
                   placeholder="Mobile Number *"
-                  className="w-full rounded-xl border-2 border-[#c7dfd0] bg-white px-4 py-3 text-base sm:text-sm focus:outline-none focus:border-[#1e5c36]"
+                  className="w-full rounded-xl border-2 border-[#c7dfd0] bg-white px-4 py-3 text-base sm:text-sm focus:outline-none focus:border-[#2f6f46]"
                 />
                 <input
                   id="modal-email"
@@ -168,7 +168,7 @@ export function EnquiryModal({ open, context, onClose }: EnquiryModalProps) {
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="Email Address (Optional)"
-                  className="w-full rounded-xl border-2 border-[#c7dfd0] bg-white px-4 py-3 text-base sm:text-sm focus:outline-none focus:border-[#1e5c36]"
+                  className="w-full rounded-xl border-2 border-[#c7dfd0] bg-white px-4 py-3 text-base sm:text-sm focus:outline-none focus:border-[#2f6f46]"
                 />
                 {error && (
                   <p className="text-[12px] text-red-700 bg-red-50 border border-red-200 rounded-lg px-3 py-2">
@@ -178,14 +178,14 @@ export function EnquiryModal({ open, context, onClose }: EnquiryModalProps) {
                 <button
                   type="submit"
                   disabled={submitting}
-                  className="btn-sheen w-full inline-flex items-center justify-center gap-2 rounded-full bg-[#1e5c36] hover:bg-[#297a49] text-white border border-[#1e5c36] py-3.5 text-xs font-bold uppercase tracking-[0.14em] shadow-[0_6px_18px_rgba(0,0,0,0.12)] cursor-pointer mt-2 disabled:opacity-70 disabled:cursor-not-allowed"
+                  className="btn-sheen w-full inline-flex items-center justify-center gap-2 rounded-full bg-[#2f6f46] hover:bg-[#3e8a59] text-white border border-[#2f6f46] py-3.5 text-xs font-bold uppercase tracking-[0.14em] shadow-[0_6px_18px_rgba(0,0,0,0.12)] cursor-pointer mt-2 disabled:opacity-70 disabled:cursor-not-allowed"
                 >
                   {submitting && <Loader2 className="w-4 h-4 animate-spin" />}
                   {submitting ? 'Sending...' : 'Request Instant Details'}
                 </button>
                 <p className="text-center text-[11px] text-[#4e5852]">
                   For Site Visit, Appointment Compulsory ·{' '}
-                  <a href={BRAND.phoneTel} className="font-bold text-[#1e5c36]">
+                  <a href={BRAND.phoneTel} className="font-bold text-[#2f6f46]">
                     {BRAND.phoneDisplay}
                   </a>
                 </p>
@@ -221,7 +221,7 @@ export function LightboxModal({ image, onClose }: LightboxProps) {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             onClick={onClose}
-            className="absolute inset-0 bg-[#154227]/92 backdrop-blur-md"
+            className="absolute inset-0 bg-[#235535]/92 backdrop-blur-md"
           />
           <motion.div
             initial={{ opacity: 0, scale: 0.93 }}
@@ -233,7 +233,7 @@ export function LightboxModal({ image, onClose }: LightboxProps) {
             <button
               onClick={onClose}
               aria-label="Close lightbox"
-              className="self-end mb-3 w-10 h-10 rounded-full bg-[#ffffff] text-[#1e5c36] flex items-center justify-center hover:bg-[#d5ebdd] transition-colors cursor-pointer shadow-lg"
+              className="self-end mb-3 w-10 h-10 rounded-full bg-[#ffffff] text-[#2f6f46] flex items-center justify-center hover:bg-[#d5ebdd] transition-colors cursor-pointer shadow-lg"
             >
               <X className="w-5 h-5" />
             </button>
@@ -268,7 +268,7 @@ export function LegalModal({ docKey, onClose }: LegalModalProps) {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             onClick={onClose}
-            className="absolute inset-0 bg-[#154227]/82 backdrop-blur-sm"
+            className="absolute inset-0 bg-[#235535]/82 backdrop-blur-sm"
           />
           <motion.div
             initial={{ opacity: 0, y: 20, scale: 0.96 }}
@@ -281,14 +281,14 @@ export function LegalModal({ docKey, onClose }: LegalModalProps) {
             <button
               onClick={onClose}
               aria-label="Close legal notice"
-              className="sticky top-0 float-right w-9 h-9 rounded-full border border-[#c7dfd0] bg-white flex items-center justify-center hover:bg-[#1e5c36] hover:text-[#ffffff] transition-colors cursor-pointer"
+              className="sticky top-0 float-right w-9 h-9 rounded-full border border-[#c7dfd0] bg-white flex items-center justify-center hover:bg-[#2f6f46] hover:text-[#ffffff] transition-colors cursor-pointer"
             >
               <X className="w-4 h-4" />
             </button>
-            <p className="text-[10.5px] uppercase tracking-[0.22em] text-[#2c824e] font-bold">
+            <p className="text-[10.5px] uppercase tracking-[0.22em] text-[#327a4d] font-bold">
               Legal Information
             </p>
-            <h3 className="font-serif text-2xl sm:text-3xl font-bold text-[#1e5c36] mt-1 pr-10">{doc.title}</h3>
+            <h3 className="font-serif text-2xl sm:text-3xl font-bold text-[#2f6f46] mt-1 pr-10">{doc.title}</h3>
             <div className="mt-5 space-y-4 text-[14px] leading-[1.75] text-[#4e5852]">
               {doc.paragraphs.map((p, i) => (
                 <p key={i}>{p}</p>
@@ -327,7 +327,7 @@ export function FloatingDock({ onEnquire, onScrollTop }: FloatingDockProps) {
               exit={{ opacity: 0, scale: 0.78 }}
               onClick={onScrollTop}
               aria-label="Scroll to top"
-              className="w-11 h-11 rounded-full bg-[#ffffff] text-[#1e5c36] border-2 border-[#1e5c36]/25 shadow-lg flex items-center justify-center hover:bg-[#1e5c36] hover:text-[#ffffff] transition-colors cursor-pointer"
+              className="w-11 h-11 rounded-full bg-[#ffffff] text-[#2f6f46] border-2 border-[#2f6f46]/25 shadow-lg flex items-center justify-center hover:bg-[#2f6f46] hover:text-[#ffffff] transition-colors cursor-pointer"
             >
               <ArrowUp className="w-4.5 h-4.5" />
             </motion.button>
@@ -340,7 +340,7 @@ export function FloatingDock({ onEnquire, onScrollTop }: FloatingDockProps) {
           rel="noreferrer"
           aria-label="Chat on WhatsApp"
           whileHover={{ scale: 1.06, y: -2 }}
-          className="flex items-center gap-2.5 rounded-full bg-[#1e5c36] border border-[#d5ebdd]/50 text-[#ffffff] pl-4 pr-5 py-3 shadow-[0_12px_30px_rgba(21,66,39,0.4)]"
+          className="flex items-center gap-2.5 rounded-full bg-[#2f6f46] border border-[#d5ebdd]/50 text-[#ffffff] pl-4 pr-5 py-3 shadow-[0_12px_30px_rgba(35,85,53,0.4)]"
         >
           <MessageCircle className="w-5 h-5 text-[#d5ebdd]" />
           <span className="text-xs font-bold tracking-wide">WhatsApp</span>
@@ -348,7 +348,7 @@ export function FloatingDock({ onEnquire, onScrollTop }: FloatingDockProps) {
       </div>
 
       {/* Mobile Sticky Bottom Dock (Safe-Area Aware for iOS/Android) */}
-      <div className="lg:hidden fixed bottom-0 left-0 right-0 z-40 bg-[#1e5c36]/97 backdrop-blur-xl border-t border-[#d5ebdd]/40 px-3 pt-2.5 pb-[max(0.625rem,env(safe-area-inset-bottom))] grid grid-cols-3 gap-2 shadow-[0_-10px_30px_rgba(21,66,39,0.35)]">
+      <div className="lg:hidden fixed bottom-0 left-0 right-0 z-40 bg-[#2f6f46]/97 backdrop-blur-xl border-t border-[#d5ebdd]/40 px-3 pt-2.5 pb-[max(0.625rem,env(safe-area-inset-bottom))] grid grid-cols-3 gap-2 shadow-[0_-10px_30px_rgba(35,85,53,0.35)]">
         <a
           href={BRAND.phoneTel}
           className="flex flex-col items-center justify-center gap-1 rounded-xl py-2 text-[#ffffff] text-[11px] font-bold"
@@ -358,7 +358,7 @@ export function FloatingDock({ onEnquire, onScrollTop }: FloatingDockProps) {
         </a>
         <button
           onClick={() => onEnquire('Mobile Quick Enquiry')}
-          className="flex flex-col items-center justify-center gap-1 rounded-xl py-2 bg-[#ffffff] text-[#1e5c36] text-[11px] font-bold cursor-pointer"
+          className="flex flex-col items-center justify-center gap-1 rounded-xl py-2 bg-[#ffffff] text-[#2f6f46] text-[11px] font-bold cursor-pointer"
         >
           <Sparkles className="w-4 h-4" />
           Enquire

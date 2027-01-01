@@ -59,7 +59,7 @@ export default function App() {
     document.documentElement.dataset.timeTheme = activeTimeTheme;
     const metaTheme = document.querySelector('meta[name="theme-color"]');
     if (metaTheme) {
-      metaTheme.setAttribute('content', activeTimeTheme === 'night' ? '#154227' : '#ffffff');
+      metaTheme.setAttribute('content', activeTimeTheme === 'night' ? '#235535' : '#ffffff');
     }
   }, [activeTimeTheme]);
 
@@ -244,7 +244,7 @@ export default function App() {
       <MotionConfig reducedMotion="user">
         <Suspense
           fallback={
-            <div className="min-h-screen bg-[#1e5c36] text-[#d5ebdd] flex items-center justify-center text-sm font-semibold">
+            <div className="min-h-screen bg-[#2f6f46] text-[#d5ebdd] flex items-center justify-center text-sm font-semibold">
               Loading Blog Studio...
             </div>
           }

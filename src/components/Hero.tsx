@@ -131,14 +131,14 @@ export function Hero({
 
   // Even, crisp Nature Green cinematic glaze — 100% of every building render stays vivid edge-to-edge (ZERO uneven white wash on left!)
   const scrimMain = isNight
-    ? 'from-[#123821]/68 via-[#154227]/32 to-[#123821]/26'
-    : 'from-[#154227]/56 via-[#194c2d]/22 to-[#154227]/12';
+    ? 'from-[#1d472c]/68 via-[#235535]/32 to-[#1d472c]/26'
+    : 'from-[#235535]/56 via-[#28613d]/22 to-[#235535]/12';
 
   const scrimVertical = isNight
-    ? 'from-[#154227]/82 via-[#154227]/20 to-[#123821]/42'
-    : 'from-[#154227]/68 via-[#154227]/10 to-[#154227]/24';
+    ? 'from-[#235535]/82 via-[#235535]/20 to-[#1d472c]/42'
+    : 'from-[#235535]/68 via-[#235535]/10 to-[#235535]/24';
 
-  const sectionBg = 'bg-[#154227]';
+  const sectionBg = 'bg-[#235535]';
 
   return (
     <section
@@ -203,7 +203,7 @@ export function Hero({
               initial={{ y: '100%', opacity: 0 }}
               animate={{ y: '0%', opacity: 1 }}
               transition={{ duration: 0.65, delay: 0.18, ease: EASE_LUXURY }}
-              className="font-serif text-[2.35rem] min-[400px]:text-[2.75rem] sm:text-[4rem] lg:text-[4.85rem] leading-[1.14] font-bold tracking-[-0.015em] text-[#ffffff] drop-shadow-[0_4px_24px_rgba(12,40,24,0.65)]"
+              className="font-serif text-[2.35rem] min-[400px]:text-[2.75rem] sm:text-[4rem] lg:text-[4.85rem] leading-[1.14] font-bold tracking-[-0.015em] text-[#ffffff] drop-shadow-[0_4px_24px_rgba(29,71,44,0.65)]"
             >
               Tharwani{' '}
               <span className="italic font-semibold text-[#d5ebdd]">
@@ -226,7 +226,7 @@ export function Hero({
               style={{ transformOrigin: '0% 50%' }}
               className="h-[2px] w-8 sm:w-12 shrink-0 bg-[#d5ebdd] shadow-sm"
             />
-            <p className="font-serif italic text-[1.18rem] min-[400px]:text-[1.35rem] sm:text-[1.95rem] lg:text-[2.25rem] font-semibold leading-snug text-[#ffffff] drop-shadow-[0_2px_16px_rgba(12,40,24,0.7)]">
+            <p className="font-serif italic text-[1.18rem] min-[400px]:text-[1.35rem] sm:text-[1.95rem] lg:text-[2.25rem] font-semibold leading-snug text-[#ffffff] drop-shadow-[0_2px_16px_rgba(29,71,44,0.7)]">
               Where Family Moments Begin
             </p>
           </motion.div>
@@ -245,7 +245,7 @@ export function Hero({
                   e.preventDefault();
                   onNavigate('#master-layout');
                 }}
-                className="group btn-sheen w-full sm:w-auto inline-flex items-center justify-center gap-2.5 h-12 sm:h-[52px] rounded-full px-6 sm:px-7 text-[14px] font-semibold tracking-[0.01em] transition-all duration-300 ease-out hover:-translate-y-0.5 cursor-pointer bg-[#1e5c36] hover:bg-[#297a49] text-[#ffffff] border border-[#d5ebdd]/25 shadow-[0_12px_28px_rgba(12,40,24,0.38)]"
+                className="group btn-sheen w-full sm:w-auto inline-flex items-center justify-center gap-2.5 h-12 sm:h-[52px] rounded-full px-6 sm:px-7 text-[14px] font-semibold tracking-[0.01em] transition-all duration-300 ease-out hover:-translate-y-0.5 cursor-pointer bg-[#2f6f46] hover:bg-[#3e8a59] text-[#ffffff] border border-[#d5ebdd]/25 shadow-[0_12px_28px_rgba(29,71,44,0.38)]"
               >
                 <span>Explore Master Plan</span>
                 <ArrowRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1" strokeWidth={2} />
@@ -255,10 +255,10 @@ export function Hero({
             <MagneticWrap className="w-full sm:w-auto">
               <button
                 onClick={() => onEnquire('Schedule Site Visit Appointment')}
-                className="group w-full sm:w-auto inline-flex items-center justify-center gap-2.5 h-12 sm:h-[52px] rounded-full px-6 sm:px-7 border border-[#ffffff]/70 bg-[#ffffff]/94 hover:bg-[#f3f8f4] text-[#1e5c36] backdrop-blur-md text-[14px] font-semibold tracking-[0.01em] transition-all duration-300 ease-out hover:-translate-y-0.5 cursor-pointer shadow-[0_10px_26px_rgba(12,40,24,0.22)]"
+                className="group w-full sm:w-auto inline-flex items-center justify-center gap-2.5 h-12 sm:h-[52px] rounded-full px-6 sm:px-7 border border-[#ffffff]/70 bg-[#ffffff]/94 hover:bg-[#f3f8f4] text-[#2f6f46] backdrop-blur-md text-[14px] font-semibold tracking-[0.01em] transition-all duration-300 ease-out hover:-translate-y-0.5 cursor-pointer shadow-[0_10px_26px_rgba(29,71,44,0.22)]"
               >
                 <CalendarCheck
-                  className="w-4 h-4 text-[#2c824e] transition-transform duration-300 group-hover:scale-110"
+                  className="w-4 h-4 text-[#327a4d] transition-transform duration-300 group-hover:scale-110"
                   strokeWidth={1.9}
                 />
                 <span>Schedule Appointment</span>
@@ -280,8 +280,8 @@ export function Hero({
           aria-label="Scroll down"
           className={`hidden lg:flex flex-col items-center gap-2 absolute right-8 bottom-12 rounded-full py-2.5 px-1.5 backdrop-blur-md border transition-colors shadow-sm ${
             isNight
-              ? 'text-[#d5ebdd] bg-[#154227]/55 border-[#d5ebdd]/30 hover:border-[#ffffff]'
-              : 'text-[#1e5c36] bg-[#ffffff]/80 border-[#c7dfd0] hover:text-[#2c824e]'
+              ? 'text-[#d5ebdd] bg-[#235535]/55 border-[#d5ebdd]/30 hover:border-[#ffffff]'
+              : 'text-[#2f6f46] bg-[#ffffff]/80 border-[#c7dfd0] hover:text-[#327a4d]'
           }`}
         >
           <span className="text-[10px] font-bold uppercase tracking-[0.26em] [writing-mode:vertical-rl]">
@@ -289,12 +289,12 @@ export function Hero({
           </span>
           <div
             className={`w-6 h-10 rounded-full border-2 flex justify-center pt-2 ${
-              isNight ? 'border-[#d5ebdd]/65' : 'border-[#1e5c36]/65'
+              isNight ? 'border-[#d5ebdd]/65' : 'border-[#2f6f46]/65'
             }`}
           >
             <span
               className={`w-1.5 h-1.5 rounded-full animate-scroll-dot ${
-                isNight ? 'bg-[#d5ebdd]' : 'bg-[#1e5c36]'
+                isNight ? 'bg-[#d5ebdd]' : 'bg-[#2f6f46]'
               }`}
             />
           </div>
@@ -309,8 +309,8 @@ export function Hero({
           <div
             className={`inline-flex items-center gap-1.5 rounded-full px-2 py-1 backdrop-blur-xl border transition-colors duration-500 shadow-sm ${
               isNight
-                ? 'bg-[#154227]/80 border-[#d5ebdd]/25 text-[#d5ebdd]'
-                : 'bg-[#ffffff]/88 border-[#c7dfd0] text-[#1e5c36]'
+                ? 'bg-[#235535]/80 border-[#d5ebdd]/25 text-[#d5ebdd]'
+                : 'bg-[#ffffff]/88 border-[#c7dfd0] text-[#2f6f46]'
             }`}
           >
             <button
@@ -336,10 +336,10 @@ export function Hero({
                       isCurr
                         ? isNight
                           ? 'w-6 bg-[#ffffff]'
-                          : 'w-6 bg-[#1e5c36]'
+                          : 'w-6 bg-[#2f6f46]'
                         : isNight
                           ? 'w-1.5 bg-[#d5ebdd]/40 hover:bg-[#d5ebdd]/80'
-                          : 'w-1.5 bg-[#1e5c36]/30 hover:bg-[#1e5c36]/70'
+                          : 'w-1.5 bg-[#2f6f46]/30 hover:bg-[#2f6f46]/70'
                     }`}
                   />
                 );
@@ -366,8 +366,8 @@ export function Hero({
             aria-label="Time of day theme"
             className={`inline-flex items-center gap-0.5 rounded-full p-1 backdrop-blur-xl border transition-colors duration-500 shadow-sm ${
               isNight
-                ? 'bg-[#154227]/80 border-[#d5ebdd]/25 text-[#d5ebdd]'
-                : 'bg-[#ffffff]/88 border-[#c7dfd0] text-[#1e5c36]'
+                ? 'bg-[#235535]/80 border-[#d5ebdd]/25 text-[#d5ebdd]'
+                : 'bg-[#ffffff]/88 border-[#c7dfd0] text-[#2f6f46]'
             }`}
           >
             <button
@@ -377,8 +377,8 @@ export function Hero({
               className={`px-2.5 py-1 rounded-full text-[10px] font-bold uppercase tracking-[0.1em] transition-colors cursor-pointer ${
                 timePref === 'auto'
                   ? isNight
-                    ? 'bg-[#ffffff] text-[#1e5c36]'
-                    : 'bg-[#1e5c36] text-[#ffffff]'
+                    ? 'bg-[#ffffff] text-[#2f6f46]'
+                    : 'bg-[#2f6f46] text-[#ffffff]'
                   : 'opacity-70 hover:opacity-100'
               }`}
             >
@@ -397,12 +397,12 @@ export function Hero({
                   className={`w-7 h-7 rounded-full flex items-center justify-center transition-colors cursor-pointer ${
                     active
                       ? isNight
-                        ? 'bg-[#ffffff] text-[#1e5c36]'
-                        : 'bg-[#1e5c36] text-[#ffffff]'
+                        ? 'bg-[#ffffff] text-[#2f6f46]'
+                        : 'bg-[#2f6f46] text-[#ffffff]'
                       : isCurrentAuto
                         ? isNight
                           ? 'bg-[#1a3d29] text-[#ffffff]'
-                          : 'bg-[#e6f2ea] text-[#1e5c36]'
+                          : 'bg-[#e6f2ea] text-[#2f6f46]'
                         : 'opacity-65 hover:opacity-100'
                   }`}
                 >
@@ -419,10 +419,10 @@ export function Hero({
           transition={{ duration: 0.6, delay: 0.45, ease: EASE_LUXURY }}
           className={`grid grid-cols-2 lg:grid-cols-4 rounded-2xl backdrop-blur-xl divide-y lg:divide-y-0 lg:divide-x overflow-hidden border transition-colors duration-500 ${
             isNight
-              ? 'bg-[#154227]/82 text-[#ffffff] divide-[#d5ebdd]/18 border-[#d5ebdd]/25 shadow-[0_24px_60px_rgba(0,0,0,0.42)]'
+              ? 'bg-[#235535]/82 text-[#ffffff] divide-[#d5ebdd]/18 border-[#d5ebdd]/25 shadow-[0_24px_60px_rgba(0,0,0,0.42)]'
               : isEvening
-                ? 'bg-[#fffaf4]/90 text-[#1e5c36] divide-[#e4cfc0] border-[#e4cfc0] shadow-[0_20px_50px_rgba(92,46,24,0.12)]'
-                : 'bg-[#ffffff]/92 text-[#1e5c36] divide-[#c7dfd0] border-[#c7dfd0] shadow-[0_20px_50px_rgba(30,92,54,0.12)]'
+                ? 'bg-[#fffaf4]/90 text-[#2f6f46] divide-[#e4cfc0] border-[#e4cfc0] shadow-[0_20px_50px_rgba(92,46,24,0.12)]'
+                : 'bg-[#ffffff]/92 text-[#2f6f46] divide-[#c7dfd0] border-[#c7dfd0] shadow-[0_20px_50px_rgba(47,111,70,0.12)]'
           }`}
         >
           {HERO_STATS.map((stat, i) => (
@@ -433,7 +433,7 @@ export function Hero({
               transition={{ duration: 0.45, delay: 0.5 + i * 0.05, ease: EASE_LUXURY }}
               whileHover={{
                 backgroundColor: isNight
-                  ? 'rgba(38,114,68,0.78)'
+                  ? 'rgba(59,130,84,0.78)'
                   : 'rgba(232,241,235,0.72)',
                 y: -2,
               }}
@@ -449,7 +449,7 @@ export function Hero({
             >
               <div
                 className={`font-serif text-[1.5rem] min-[400px]:text-[1.8rem] sm:text-[2.3rem] leading-none font-bold tabular-nums transition-colors duration-500 ${
-                  isNight ? 'text-[#d5ebdd]' : 'text-[#1e5c36]'
+                  isNight ? 'text-[#d5ebdd]' : 'text-[#2f6f46]'
                 }`}
               >
                 <AnimatedCounter

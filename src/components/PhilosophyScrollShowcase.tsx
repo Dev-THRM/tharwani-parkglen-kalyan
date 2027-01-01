@@ -69,15 +69,15 @@ export function PhilosophyScrollShowcase() {
           {/* Left Sticky Tabbed Narrative */}
           <div className="col-span-5 flex flex-col justify-center">
             <div className="inline-flex items-center gap-3 mb-4">
-              <span className="h-[1.5px] w-8 bg-[#1e5c36]" />
-              <span className="text-[11px] font-bold uppercase tracking-[0.22em] text-[#1e5c36]">
+              <span className="h-[1.5px] w-8 bg-[#2f6f46]" />
+              <span className="text-[11px] font-bold uppercase tracking-[0.22em] text-[#2f6f46]">
                 Tharwani Realty · MMR Legacy
               </span>
             </div>
 
-            <h3 className="font-serif text-[2.6rem] leading-[1.12] text-[#1e5c36] font-semibold mb-4">
+            <h3 className="font-serif text-[2.6rem] leading-[1.12] text-[#2f6f46] font-semibold mb-4">
               Core Development{' '}
-              <span className="italic text-[#2c824e]">Philosophy</span>
+              <span className="italic text-[#327a4d]">Philosophy</span>
             </h3>
 
             <p className="text-[14.5px] leading-[1.7] text-[#4e5852] mb-9 max-w-md">
@@ -95,14 +95,14 @@ export function PhilosophyScrollShowcase() {
                     onClick={() => jumpToChapter(idx)}
                     className={`w-full text-left rounded-2xl p-5 border transition-all duration-300 cursor-pointer relative overflow-hidden ${
                       isActive
-                        ? 'bg-white border-[#8ab398]/65 shadow-[0_14px_34px_rgba(30,92,54,0.08)]'
+                        ? 'bg-white border-[#8ab398]/65 shadow-[0_14px_34px_rgba(47,111,70,0.08)]'
                         : 'bg-[#f3f8f4]/60 border-[#c7dfd0]/70 hover:bg-white/90'
                     }`}
                   >
                     <div className="flex items-start gap-4">
                       <span
                         className={`font-serif text-xl font-bold tabular-nums shrink-0 mt-0.5 transition-colors ${
-                          isActive ? 'text-[#2c824e]' : 'text-[#5b635d]/55'
+                          isActive ? 'text-[#327a4d]' : 'text-[#5b635d]/55'
                         }`}
                       >
                         0{idx + 1}
@@ -110,7 +110,7 @@ export function PhilosophyScrollShowcase() {
                       <div className="flex-1 min-w-0">
                         <div
                           className={`font-serif text-[19px] font-semibold transition-colors ${
-                            isActive ? 'text-[#1e5c36]' : 'text-[#4e5852]'
+                            isActive ? 'text-[#2f6f46]' : 'text-[#4e5852]'
                           }`}
                         >
                           {item.title}
@@ -136,7 +136,7 @@ export function PhilosophyScrollShowcase() {
                     <div className="absolute bottom-0 left-0 right-0 h-[2.5px] bg-[#c7dfd0]/50">
                       <motion.div
                         style={{ scaleX: bars[idx], transformOrigin: '0% 50%' }}
-                        className="h-full bg-[#1e5c36]"
+                        className="h-full bg-[#2f6f46]"
                       />
                     </div>
                   </button>
@@ -146,7 +146,7 @@ export function PhilosophyScrollShowcase() {
           </div>
 
           {/* Right Sticky Layered Panel Stack (Card 2 slides over 1, Card 3 over 2) */}
-          <div className="col-span-7 relative h-full min-h-[480px] rounded-3xl overflow-hidden shadow-[0_32px_80px_rgba(30,92,54,0.2)] border-2 border-[#c7dfd0] bg-[#1e5c36]">
+          <div className="col-span-7 relative h-full min-h-[480px] rounded-3xl overflow-hidden shadow-[0_32px_80px_rgba(47,111,70,0.2)] border-2 border-[#c7dfd0] bg-[#2f6f46]">
             {/* Panel 1 */}
             <motion.div
               style={{ scale: panel1Scale }}
@@ -157,7 +157,7 @@ export function PhilosophyScrollShowcase() {
                 alt={DEVELOPER_PHILOSOPHY[0].title}
                 className="w-full h-full object-cover"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-[#154227]/88 via-[#154227]/20 to-transparent" />
+              <div className="absolute inset-0 bg-gradient-to-t from-[#235535]/88 via-[#235535]/20 to-transparent" />
               <div className="absolute bottom-8 left-8 right-8 text-[#ffffff]">
                 <span className="inline-block text-[10.5px] font-bold uppercase tracking-[0.24em] text-[#d5ebdd] mb-2">
                   01 · {PILLAR_MEDIA[0].tag}
@@ -181,7 +181,7 @@ export function PhilosophyScrollShowcase() {
                 alt={DEVELOPER_PHILOSOPHY[1].title}
                 className="w-full h-full object-cover"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-[#154227]/88 via-[#154227]/20 to-transparent" />
+              <div className="absolute inset-0 bg-gradient-to-t from-[#235535]/88 via-[#235535]/20 to-transparent" />
               <div className="absolute bottom-8 left-8 right-8 text-[#ffffff]">
                 <span className="inline-block text-[10.5px] font-bold uppercase tracking-[0.24em] text-[#d5ebdd] mb-2">
                   02 · {PILLAR_MEDIA[1].tag}
@@ -205,7 +205,7 @@ export function PhilosophyScrollShowcase() {
                 alt={DEVELOPER_PHILOSOPHY[2].title}
                 className="w-full h-full object-cover"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-[#154227]/88 via-[#154227]/20 to-transparent" />
+              <div className="absolute inset-0 bg-gradient-to-t from-[#235535]/88 via-[#235535]/20 to-transparent" />
               <div className="absolute bottom-8 left-8 right-8 text-[#ffffff]">
                 <span className="inline-block text-[10.5px] font-bold uppercase tracking-[0.24em] text-[#d5ebdd] mb-2">
                   03 · {PILLAR_MEDIA[2].tag}
@@ -220,7 +220,7 @@ export function PhilosophyScrollShowcase() {
             </motion.div>
 
             {/* Live Chapter Indicator Top-Right */}
-            <div className="absolute top-5 right-5 z-20 rounded-full bg-[#1e5c36]/85 backdrop-blur-md border border-[#d5ebdd]/45 px-4 py-1.5 text-[11px] font-bold tracking-[0.18em] text-[#d5ebdd] tabular-nums">
+            <div className="absolute top-5 right-5 z-20 rounded-full bg-[#2f6f46]/85 backdrop-blur-md border border-[#d5ebdd]/45 px-4 py-1.5 text-[11px] font-bold tracking-[0.18em] text-[#d5ebdd] tabular-nums">
               0{activeIdx + 1} / 03
             </div>
           </div>
@@ -229,11 +229,11 @@ export function PhilosophyScrollShowcase() {
 
       {/* Tablet & Mobile Graceful Stacked Cards */}
       <div className="lg:hidden pt-12 border-t border-[#c7dfd0]">
-        <p className="text-[11px] font-bold uppercase tracking-[0.22em] text-[#1e5c36] mb-2">
+        <p className="text-[11px] font-bold uppercase tracking-[0.22em] text-[#2f6f46] mb-2">
           Tharwani Realty · MMR Legacy
         </p>
-        <h3 className="font-serif text-3xl text-[#1e5c36] font-semibold mb-7">
-          Core Development <span className="italic text-[#2c824e]">Philosophy</span>
+        <h3 className="font-serif text-3xl text-[#2f6f46] font-semibold mb-7">
+          Core Development <span className="italic text-[#327a4d]">Philosophy</span>
         </h3>
         <div className="grid md:grid-cols-3 gap-5">
           {DEVELOPER_PHILOSOPHY.map((item, idx) => (
@@ -255,12 +255,12 @@ export function PhilosophyScrollShowcase() {
                   decoding="async"
                   className="w-full h-full object-cover"
                 />
-                <span className="absolute top-3 left-3 rounded-full bg-[#1e5c36]/90 text-[#d5ebdd] text-[10px] font-bold uppercase tracking-[0.18em] px-3 py-1">
+                <span className="absolute top-3 left-3 rounded-full bg-[#2f6f46]/90 text-[#d5ebdd] text-[10px] font-bold uppercase tracking-[0.18em] px-3 py-1">
                   0{idx + 1} · {PILLAR_MEDIA[idx].tag}
                 </span>
               </div>
               <div className="p-5">
-                <h4 className="font-serif text-xl font-semibold text-[#1e5c36]">{item.title}</h4>
+                <h4 className="font-serif text-xl font-semibold text-[#2f6f46]">{item.title}</h4>
                 <p className="mt-2 text-[13.5px] leading-[1.68] text-[#4e5852]">{item.desc}</p>
               </div>
             </motion.div>

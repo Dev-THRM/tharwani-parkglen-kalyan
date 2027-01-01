@@ -23,7 +23,7 @@ export function ScrollProgressBar() {
   return (
     <motion.div
       style={{ scaleX, transformOrigin: '0% 50%' }}
-      className="fixed top-0 left-0 right-0 h-[3px] z-[70] bg-gradient-to-r from-[#2c824e] via-[#d5ebdd] to-[#8ab398] pointer-events-none"
+      className="fixed top-0 left-0 right-0 h-[3px] z-[70] bg-gradient-to-r from-[#327a4d] via-[#d5ebdd] to-[#8ab398] pointer-events-none"
     />
   );
 }
@@ -138,7 +138,7 @@ export function TiltCard({ children, className = '', onClick, dark = false }: Ti
   });
 
   const sheen = useMotionTemplate`radial-gradient(280px circle at ${glowX}% ${glowY}%, ${
-    dark ? 'rgba(255,255,255,0.16)' : 'rgba(30,92,54,0.09)'
+    dark ? 'rgba(255,255,255,0.16)' : 'rgba(47,111,70,0.09)'
   }, transparent 70%)`;
 
   const handleMove = (e: React.MouseEvent<HTMLDivElement>) => {
@@ -228,7 +228,7 @@ export function MagneticWrap({ children, className = '' }: MagneticButtonProps) 
 export function RoyalCrest({ light = false, className = '' }: { light?: boolean; className?: string }) {
   const { scrollYProgress } = useScroll();
   const rotate = useTransform(scrollYProgress, [0, 1], [0, 320]);
-  const color = light ? '#d5ebdd' : '#1e5c36';
+  const color = light ? '#d5ebdd' : '#2f6f46';
 
   return (
     <motion.svg
@@ -349,11 +349,11 @@ export function SectionHeading({
           viewport={{ once: true, amount: 'some' }}
           transition={{ duration: 0.65, ease: EASE_LUXURY }}
           style={{ transformOrigin: '100% 50%' }}
-          className={`h-[1.5px] w-8 ${light ? 'bg-[#d5ebdd]' : 'bg-[#1e5c36]'}`}
+          className={`h-[1.5px] w-8 ${light ? 'bg-[#d5ebdd]' : 'bg-[#2f6f46]'}`}
         />
         <span
           className={`text-[11.5px] font-bold uppercase tracking-[0.22em] ${
-            light ? 'text-[#d5ebdd]' : 'text-[#1e5c36]'
+            light ? 'text-[#d5ebdd]' : 'text-[#2f6f46]'
           }`}
         >
           {eyebrow}
@@ -365,14 +365,14 @@ export function SectionHeading({
             viewport={{ once: true, amount: 'some' }}
             transition={{ duration: 0.65, ease: EASE_LUXURY }}
             style={{ transformOrigin: '0% 50%' }}
-            className={`h-[1.5px] w-8 ${light ? 'bg-[#d5ebdd]' : 'bg-[#1e5c36]'}`}
+            className={`h-[1.5px] w-8 ${light ? 'bg-[#d5ebdd]' : 'bg-[#2f6f46]'}`}
           />
         )}
       </motion.div>
 
       <h2
         className={`font-serif text-[1.85rem] min-[400px]:text-[2.15rem] sm:text-[2.75rem] lg:text-[3.15rem] leading-[1.12] font-semibold tracking-[-0.015em] ${
-          light ? 'text-[#ffffff]' : 'text-[#1e5c36]'
+          light ? 'text-[#ffffff]' : 'text-[#2f6f46]'
         }`}
       >
         {words.map((w, i) => (
@@ -399,7 +399,7 @@ export function SectionHeading({
               viewport={{ once: true, amount: 'some' }}
               transition={{ duration: 0.75, delay: words.length * 0.06 + 0.04, ease: EASE_LUXURY }}
               className={`inline-block italic font-semibold ${
-                light ? 'text-[#d5ebdd]' : 'text-[#2c824e]'
+                light ? 'text-[#d5ebdd]' : 'text-[#327a4d]'
               }`}
             >
               {italicAccent}
@@ -534,7 +534,7 @@ export function Preloader() {
           initial={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           transition={{ duration: 0.35, ease: EASE_LUXURY }}
-          className="fixed inset-0 z-[100] bg-[#1e5c36] flex flex-col items-center justify-center px-6"
+          className="fixed inset-0 z-[100] bg-[#2f6f46] flex flex-col items-center justify-center px-6"
         >
           <motion.div
             initial={{ opacity: 0, y: 12, scale: 0.96 }}
@@ -559,7 +559,7 @@ export function Preloader() {
                 initial={{ x: '-100%' }}
                 animate={{ x: '0%' }}
                 transition={{ duration: 0.28, ease: EASE_LUXURY }}
-                className="h-full w-full bg-gradient-to-r from-[#2c824e] via-[#d5ebdd] to-[#ffffff]"
+                className="h-full w-full bg-gradient-to-r from-[#327a4d] via-[#d5ebdd] to-[#ffffff]"
               />
             </div>
           </motion.div>

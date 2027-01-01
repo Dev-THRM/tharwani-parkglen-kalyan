@@ -103,7 +103,7 @@ export function AmenitiesSection({ onOpenLightbox, onEnquire }: AmenitiesSection
   return (
     <section
       id="amenities"
-      className="relative py-16 sm:py-24 bg-[#1e5c36] text-[#ffffff] overflow-hidden"
+      className="relative py-16 sm:py-24 bg-[#2f6f46] text-[#ffffff] overflow-hidden"
     >
       <div className="hidden sm:block pointer-events-none absolute top-0 left-1/4 w-[480px] h-[480px] rounded-full bg-[#d5ebdd]/12 blur-[130px] animate-orb" />
       <RoyalCrest light className="absolute -right-12 top-20 hidden lg:block" />
@@ -122,7 +122,7 @@ export function AmenitiesSection({ onOpenLightbox, onEnquire }: AmenitiesSection
                 }}
                 className={`relative shrink-0 whitespace-nowrap px-4 sm:px-5 py-2.5 rounded-full text-[11.5px] sm:text-[12px] font-bold tracking-wide transition-colors cursor-pointer ${
                   isActive
-                    ? 'text-[#1e5c36]'
+                    ? 'text-[#2f6f46]'
                     : 'text-[#ffffff]/88 hover:text-[#d5ebdd] border border-[#ffffff]/25'
                 }`}
               >
@@ -137,7 +137,7 @@ export function AmenitiesSection({ onOpenLightbox, onEnquire }: AmenitiesSection
                   {tab.label}
                   <span
                     className={`text-[10.5px] px-1.5 py-0.5 rounded-full ${
-                      isActive ? 'bg-[#1e5c36]/12 text-[#1e5c36]' : 'bg-[#ffffff]/15 text-[#d5ebdd]'
+                      isActive ? 'bg-[#2f6f46]/12 text-[#2f6f46]' : 'bg-[#ffffff]/15 text-[#d5ebdd]'
                     }`}
                   >
                     {tab.count}
@@ -176,9 +176,9 @@ export function AmenitiesSection({ onOpenLightbox, onEnquire }: AmenitiesSection
                       `${item.number ? `${item.number} · ` : ''}${item.name} (${item.categoryLabel})`
                     )
                   }
-                  className="group rounded-2xl overflow-hidden bg-white text-[#1b221e] border border-white/90 hover:border-[#c7dfd0] transition-all duration-300 cursor-pointer flex flex-col shadow-[0_14px_34px_rgba(21,66,39,0.22)]"
+                  className="group rounded-2xl overflow-hidden bg-white text-[#1b221e] border border-white/90 hover:border-[#c7dfd0] transition-all duration-300 cursor-pointer flex flex-col shadow-[0_14px_34px_rgba(35,85,53,0.22)]"
                 >
-                  <div className="relative aspect-[16/10] overflow-hidden bg-[#1a5030]">
+                  <div className="relative aspect-[16/10] overflow-hidden bg-[#255938]">
                     <img
                       src={item.image}
                       alt={item.name}
@@ -188,24 +188,24 @@ export function AmenitiesSection({ onOpenLightbox, onEnquire }: AmenitiesSection
                       decoding="async"
                       className="w-full h-full object-cover scale-[1.1] group-hover:scale-[1.19] transition-transform duration-700 ease-out"
                     />
-                    <div className="absolute inset-0 bg-gradient-to-t from-[#154227]/55 via-transparent to-transparent opacity-50 group-hover:opacity-25 transition-opacity" />
+                    <div className="absolute inset-0 bg-gradient-to-t from-[#235535]/55 via-transparent to-transparent opacity-50 group-hover:opacity-25 transition-opacity" />
 
                     {item.number && (
-                      <span className="absolute top-3 left-3 w-8 h-8 rounded-full bg-white/95 border border-[#c7dfd0] text-[#1e5c36] text-[11px] font-bold flex items-center justify-center shadow-md backdrop-blur-sm">
+                      <span className="absolute top-3 left-3 w-8 h-8 rounded-full bg-white/95 border border-[#c7dfd0] text-[#2f6f46] text-[11px] font-bold flex items-center justify-center shadow-md backdrop-blur-sm">
                         {item.number}
                       </span>
                     )}
 
-                    <span className="absolute top-3 right-3 w-8 h-8 rounded-full bg-[#1e5c36]/80 text-white flex items-center justify-center opacity-90 sm:opacity-0 sm:group-hover:opacity-100 transition-opacity shadow-md backdrop-blur-sm">
+                    <span className="absolute top-3 right-3 w-8 h-8 rounded-full bg-[#2f6f46]/80 text-white flex items-center justify-center opacity-90 sm:opacity-0 sm:group-hover:opacity-100 transition-opacity shadow-md backdrop-blur-sm">
                       <Expand className="w-3.5 h-3.5" />
                     </span>
                   </div>
 
                   <div className="p-4 sm:p-5 flex-1 flex flex-col bg-white">
-                    <span className="text-[10px] uppercase tracking-[0.18em] text-[#2c824e] font-bold">
+                    <span className="text-[10px] uppercase tracking-[0.18em] text-[#327a4d] font-bold">
                       {item.categoryLabel}
                     </span>
-                    <h3 className="mt-1 font-serif text-[20px] leading-snug text-[#1b221e] font-semibold group-hover:text-[#1e5c36] transition-colors">
+                    <h3 className="mt-1 font-serif text-[20px] leading-snug text-[#1b221e] font-semibold group-hover:text-[#2f6f46] transition-colors">
                       {item.name}
                     </h3>
                     <p className="mt-1.5 text-[12.8px] leading-[1.6] text-[#4e5852]">
@@ -225,7 +225,7 @@ export function AmenitiesSection({ onOpenLightbox, onEnquire }: AmenitiesSection
               whileHover={{ scale: 1.04 }}
               whileTap={{ scale: 0.96 }}
               onClick={() => setShowAll(true)}
-              className="btn-sheen inline-flex items-center gap-2 rounded-full bg-[#ffffff] text-[#1e5c36] px-7 py-3.5 text-xs font-bold uppercase tracking-[0.14em] hover:bg-[#d5ebdd] hover:text-[#154227] transition-colors cursor-pointer shadow-lg"
+              className="btn-sheen inline-flex items-center gap-2 rounded-full bg-[#ffffff] text-[#2f6f46] px-7 py-3.5 text-xs font-bold uppercase tracking-[0.14em] hover:bg-[#d5ebdd] hover:text-[#235535] transition-colors cursor-pointer shadow-lg"
             >
               <Sparkles className="w-3.5 h-3.5" />
               Show All {AMENITIES_LIST.length} Amenities
@@ -253,7 +253,7 @@ export function AmenitiesSection({ onOpenLightbox, onEnquire }: AmenitiesSection
                   type="button"
                   whileHover={{ y: -4 }}
                   onClick={() => onOpenLightbox(render.src, render.title)}
-                  className="group block w-full text-left rounded-2xl overflow-hidden border border-[#d5ebdd]/22 bg-[#267244]/70 hover:border-[#d5ebdd]/65 transition-all cursor-pointer shadow-lg"
+                  className="group block w-full text-left rounded-2xl overflow-hidden border border-[#d5ebdd]/22 bg-[#3b8254]/70 hover:border-[#d5ebdd]/65 transition-all cursor-pointer shadow-lg"
                 >
                   <div className="relative aspect-[16/10] w-full overflow-hidden">
                     <img
@@ -265,11 +265,11 @@ export function AmenitiesSection({ onOpenLightbox, onEnquire }: AmenitiesSection
                       decoding="async"
                       className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                     />
-                    <div className="absolute inset-0 bg-gradient-to-t from-[#154227]/82 via-transparent to-transparent" />
-                    <span className="absolute top-3 left-3 rounded-full bg-[#1e5c36]/88 backdrop-blur-sm border border-[#d5ebdd]/40 px-2.5 py-0.5 text-[9.5px] font-bold uppercase tracking-[0.14em] text-[#d5ebdd]">
+                    <div className="absolute inset-0 bg-gradient-to-t from-[#235535]/82 via-transparent to-transparent" />
+                    <span className="absolute top-3 left-3 rounded-full bg-[#2f6f46]/88 backdrop-blur-sm border border-[#d5ebdd]/40 px-2.5 py-0.5 text-[9.5px] font-bold uppercase tracking-[0.14em] text-[#d5ebdd]">
                       {render.tag}
                     </span>
-                    <span className="absolute top-3 right-3 w-8 h-8 rounded-full bg-[#1e5c36]/75 text-[#ffffff] flex items-center justify-center opacity-90 sm:opacity-0 sm:group-hover:opacity-100 transition-opacity backdrop-blur-sm">
+                    <span className="absolute top-3 right-3 w-8 h-8 rounded-full bg-[#2f6f46]/75 text-[#ffffff] flex items-center justify-center opacity-90 sm:opacity-0 sm:group-hover:opacity-100 transition-opacity backdrop-blur-sm">
                       <Expand className="w-3.5 h-3.5" />
                     </span>
                     <div className="absolute bottom-3 left-3.5 right-3.5 font-serif text-[15px] sm:text-base font-semibold text-[#ffffff] leading-snug">
@@ -310,7 +310,7 @@ export function AmenitiesSection({ onOpenLightbox, onEnquire }: AmenitiesSection
                   type="button"
                   whileHover={{ y: -5 }}
                   onClick={() => onOpenLightbox(board.src, board.title)}
-                  className="w-full text-left group rounded-2xl overflow-hidden border border-white/90 bg-white text-[#1b221e] hover:border-[#c7dfd0] transition-all cursor-pointer shadow-[0_14px_34px_rgba(21,66,39,0.22)]"
+                  className="w-full text-left group rounded-2xl overflow-hidden border border-white/90 bg-white text-[#1b221e] hover:border-[#c7dfd0] transition-all cursor-pointer shadow-[0_14px_34px_rgba(35,85,53,0.22)]"
                 >
                   <div className="aspect-[2/1] overflow-hidden">
                     <img
@@ -325,12 +325,12 @@ export function AmenitiesSection({ onOpenLightbox, onEnquire }: AmenitiesSection
                   </div>
                   <div className="p-4 flex items-center justify-between gap-3">
                     <div>
-                      <div className="font-serif text-lg font-semibold text-[#1b221e] group-hover:text-[#1e5c36] transition-colors">
+                      <div className="font-serif text-lg font-semibold text-[#1b221e] group-hover:text-[#2f6f46] transition-colors">
                         {board.title}
                       </div>
                       <div className="text-[11.5px] text-[#4e5852]">{board.caption}</div>
                     </div>
-                    <Expand className="w-4 h-4 text-[#1e5c36] shrink-0" />
+                    <Expand className="w-4 h-4 text-[#2f6f46] shrink-0" />
                   </div>
                 </motion.button>
               ))}
@@ -354,13 +354,13 @@ export function AmenitiesSection({ onOpenLightbox, onEnquire }: AmenitiesSection
                   viewport={{ once: true, amount: 'some' }}
                   transition={{ delay: idx * 0.04, duration: 0.48, ease: EASE_LUXURY }}
                   whileHover={{ y: -4 }}
-                  className="rounded-xl bg-white border border-white/90 p-4 flex items-start gap-3 transition-all shadow-[0_10px_26px_rgba(21,66,39,0.2)] group"
+                  className="rounded-xl bg-white border border-white/90 p-4 flex items-start gap-3 transition-all shadow-[0_10px_26px_rgba(35,85,53,0.2)] group"
                 >
                   <motion.span
                     whileHover={{ rotate: 12, scale: 1.15 }}
                     className="shrink-0 mt-0.5"
                   >
-                    <CheckCircle2 className="w-4.5 h-4.5 text-[#1e5c36]" />
+                    <CheckCircle2 className="w-4.5 h-4.5 text-[#2f6f46]" />
                   </motion.span>
                   <div>
                     <div className="text-[14px] font-bold text-[#1b221e]">{feat.title}</div>

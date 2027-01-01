@@ -148,11 +148,11 @@ export function Navbar({ onEnquire, onNavigate, isNight = false }: NavbarProps) 
           className={`pointer-events-auto max-w-[1440px] mx-auto rounded-full px-3 sm:px-4 py-2 sm:py-2.5 flex items-center justify-between gap-3 transition-all duration-500 ${
             isNight
               ? scrolled
-                ? 'bg-[#154227]/92 backdrop-blur-2xl border border-[#d5ebdd]/28 shadow-[0_14px_42px_rgba(0,0,0,0.45)]'
-                : 'bg-[#1a5030]/70 backdrop-blur-xl border border-[#d5ebdd]/28 shadow-[0_12px_36px_rgba(0,0,0,0.3)]'
+                ? 'bg-[#235535]/92 backdrop-blur-2xl border border-[#d5ebdd]/28 shadow-[0_14px_42px_rgba(0,0,0,0.45)]'
+                : 'bg-[#255938]/70 backdrop-blur-xl border border-[#d5ebdd]/28 shadow-[0_12px_36px_rgba(0,0,0,0.3)]'
               : scrolled
-                ? 'bg-[#f3f8f4]/96 backdrop-blur-2xl border border-[#8ab398]/65 shadow-[0_14px_42px_rgba(21,66,39,0.14)]'
-                : 'bg-[#ffffff]/90 backdrop-blur-xl border border-[#c7dfd0] shadow-[0_10px_30px_rgba(30,92,54,0.09)]'
+                ? 'bg-[#f3f8f4]/96 backdrop-blur-2xl border border-[#8ab398]/65 shadow-[0_14px_42px_rgba(35,85,53,0.14)]'
+                : 'bg-[#ffffff]/90 backdrop-blur-xl border border-[#c7dfd0] shadow-[0_10px_30px_rgba(47,111,70,0.09)]'
           }`}
         >
           {/* Left Brand Emblem */}
@@ -178,7 +178,7 @@ export function Navbar({ onEnquire, onNavigate, isNight = false }: NavbarProps) 
             aria-label="Primary navigation"
             className={`hidden xl:flex items-center gap-0.5 rounded-full p-1 border transition-colors duration-300 ${
               isNight
-                ? 'bg-[#154227]/55 border-[#ffffff]/14'
+                ? 'bg-[#235535]/55 border-[#ffffff]/14'
                 : 'bg-[#f3f8f4]/95 border-[#c7dfd0]'
             }`}
           >
@@ -192,11 +192,11 @@ export function Navbar({ onEnquire, onNavigate, isNight = false }: NavbarProps) 
                   className={`relative px-3.5 py-2 rounded-full text-[12px] font-semibold uppercase tracking-[0.06em] whitespace-nowrap transition-colors duration-150 ${
                     isActive
                       ? isNight
-                        ? 'text-[#1e5c36]'
+                        ? 'text-[#2f6f46]'
                         : 'text-[#ffffff]'
                       : isNight
                         ? 'text-[#ffffff]/90 hover:text-[#d5ebdd]'
-                        : 'text-[#1b221e]/90 hover:text-[#1e5c36]'
+                        : 'text-[#1b221e]/90 hover:text-[#2f6f46]'
                   }`}
                 >
                   {isActive && (
@@ -204,7 +204,7 @@ export function Navbar({ onEnquire, onNavigate, isNight = false }: NavbarProps) 
                       layoutId="navActivePill"
                       transition={{ type: 'spring', stiffness: 240, damping: 28 }}
                       className={`absolute inset-0 rounded-full ${
-                        isNight ? 'bg-[#ffffff]' : 'bg-[#1e5c36]'
+                        isNight ? 'bg-[#ffffff]' : 'bg-[#2f6f46]'
                       }`}
                     />
                   )}
@@ -220,13 +220,13 @@ export function Navbar({ onEnquire, onNavigate, isNight = false }: NavbarProps) 
               href={BRAND.phoneTel}
               className={`hidden md:inline-flex items-center gap-2 rounded-full pl-2 pr-4 py-1.5 text-[13.5px] font-semibold tracking-wide transition-all duration-300 border ${
                 isNight
-                  ? 'border-[#d5ebdd]/38 text-[#ffffff] bg-[#267244]/70 hover:border-[#ffffff]'
-                  : 'border-[#1e5c36]/20 text-[#1e5c36] bg-white hover:border-[#2c824e] hover:text-[#2c824e]'
+                  ? 'border-[#d5ebdd]/38 text-[#ffffff] bg-[#3b8254]/70 hover:border-[#ffffff]'
+                  : 'border-[#2f6f46]/20 text-[#2f6f46] bg-white hover:border-[#327a4d] hover:text-[#327a4d]'
               }`}
             >
               <span
                 className={`w-7 h-7 rounded-full flex items-center justify-center ${
-                  isNight ? 'bg-[#ffffff] text-[#1e5c36]' : 'bg-[#1e5c36] text-[#ffffff]'
+                  isNight ? 'bg-[#ffffff] text-[#2f6f46]' : 'bg-[#2f6f46] text-[#ffffff]'
                 }`}
               >
                 <Phone className="w-3.5 h-3.5" />
@@ -239,8 +239,8 @@ export function Navbar({ onEnquire, onNavigate, isNight = false }: NavbarProps) 
                 onClick={() => onEnquire('General Project Enquiry')}
                 className={`btn-sheen inline-flex items-center gap-1.5 rounded-full px-5 py-2.5 text-[12.5px] font-bold uppercase tracking-[0.11em] transition-all duration-300 cursor-pointer border ${
                   isNight
-                    ? 'bg-[#ffffff] hover:bg-[#e4efe8] text-[#1e5c36] border-[#d4e4da]/40'
-                    : 'bg-[#1e5c36] hover:bg-[#297a49] text-[#ffffff] border-[#1e5c36] shadow-[0_4px_14px_rgba(30,92,54,0.18)]'
+                    ? 'bg-[#ffffff] hover:bg-[#e4efe8] text-[#2f6f46] border-[#d4e4da]/40'
+                    : 'bg-[#2f6f46] hover:bg-[#3e8a59] text-[#ffffff] border-[#2f6f46] shadow-[0_4px_14px_rgba(47,111,70,0.18)]'
                 }`}
               >
                 <span>Enquire</span>
@@ -253,8 +253,8 @@ export function Navbar({ onEnquire, onNavigate, isNight = false }: NavbarProps) 
               aria-label="Open menu"
               className={`xl:hidden inline-flex items-center justify-center w-10 h-10 rounded-full border transition-colors cursor-pointer ${
                 isNight
-                  ? 'border-[#d5ebdd]/40 text-[#d5ebdd] bg-[#154227]/55 hover:bg-[#ffffff] hover:text-[#1e5c36]'
-                  : 'border-[#1e5c36]/22 text-[#1e5c36] bg-white hover:bg-[#1e5c36] hover:text-[#ffffff]'
+                  ? 'border-[#d5ebdd]/40 text-[#d5ebdd] bg-[#235535]/55 hover:bg-[#ffffff] hover:text-[#2f6f46]'
+                  : 'border-[#2f6f46]/22 text-[#2f6f46] bg-white hover:bg-[#2f6f46] hover:text-[#ffffff]'
               }`}
             >
               <Menu className="w-5 h-5" />
@@ -272,7 +272,7 @@ export function Navbar({ onEnquire, onNavigate, isNight = false }: NavbarProps) 
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
               onClick={() => setMobileOpen(false)}
-              className="fixed inset-0 z-[80] bg-[#154227]/75 backdrop-blur-sm"
+              className="fixed inset-0 z-[80] bg-[#235535]/75 backdrop-blur-sm"
             />
             <motion.aside
               initial={{ x: '100%' }}
@@ -280,7 +280,7 @@ export function Navbar({ onEnquire, onNavigate, isNight = false }: NavbarProps) 
               exit={{ x: '100%' }}
               transition={{ duration: 0.38, ease: EASE_LUXURY }}
               data-lenis-prevent
-              className="font-nav fixed top-0 right-0 bottom-0 z-[85] w-[86vw] max-w-sm bg-[#1e5c36] text-[#ffffff] px-6 pt-6 pb-[max(1.5rem,env(safe-area-inset-bottom))] sm:p-7 flex flex-col justify-between overflow-y-auto shadow-2xl border-l border-[#d5ebdd]/30"
+              className="font-nav fixed top-0 right-0 bottom-0 z-[85] w-[86vw] max-w-sm bg-[#2f6f46] text-[#ffffff] px-6 pt-6 pb-[max(1.5rem,env(safe-area-inset-bottom))] sm:p-7 flex flex-col justify-between overflow-y-auto shadow-2xl border-l border-[#d5ebdd]/30"
             >
               <div>
                 <div className="flex items-center justify-between pb-4 sm:pb-6 border-b border-[#ffffff]/15">
@@ -290,7 +290,7 @@ export function Navbar({ onEnquire, onNavigate, isNight = false }: NavbarProps) 
                   <button
                     onClick={() => setMobileOpen(false)}
                     aria-label="Close menu"
-                    className="w-10 h-10 rounded-full border border-[#d5ebdd]/35 flex items-center justify-center text-[#d5ebdd] hover:bg-[#d5ebdd] hover:text-[#1e5c36] transition-colors cursor-pointer"
+                    className="w-10 h-10 rounded-full border border-[#d5ebdd]/35 flex items-center justify-center text-[#d5ebdd] hover:bg-[#d5ebdd] hover:text-[#2f6f46] transition-colors cursor-pointer"
                   >
                     <X className="w-5 h-5" />
                   </button>
@@ -352,7 +352,7 @@ export function Navbar({ onEnquire, onNavigate, isNight = false }: NavbarProps) 
                     setMobileOpen(false);
                     onEnquire('Schedule a Site Visit');
                   }}
-                  className="btn-sheen w-full rounded-full py-3.5 bg-[#ffffff] hover:bg-[#e4efe8] text-[#1e5c36] border border-[#d4e4da]/35 text-xs font-bold uppercase tracking-[0.14em] transition-colors cursor-pointer"
+                  className="btn-sheen w-full rounded-full py-3.5 bg-[#ffffff] hover:bg-[#e4efe8] text-[#2f6f46] border border-[#d4e4da]/35 text-xs font-bold uppercase tracking-[0.14em] transition-colors cursor-pointer"
                 >
                   Book Site Visit
                 </button>

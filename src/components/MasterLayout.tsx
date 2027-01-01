@@ -42,8 +42,8 @@ export function MasterLayout({ onOpenLightbox }: MasterLayoutProps) {
                   onClick={() => setActiveId(spot.id)}
                   className={`relative shrink-0 whitespace-nowrap px-3.5 sm:px-4 py-2 rounded-full text-[11.5px] sm:text-[12px] font-semibold transition-all duration-300 cursor-pointer border ${
                     isSelected
-                      ? 'bg-[#1e5c36] text-[#d5ebdd] border-[#1e5c36] shadow-md'
-                      : 'bg-white text-[#4e5852] border-[#c7dfd0] hover:border-[#1e5c36]/50 hover:text-[#1e5c36]'
+                      ? 'bg-[#2f6f46] text-[#d5ebdd] border-[#2f6f46] shadow-md'
+                      : 'bg-white text-[#4e5852] border-[#c7dfd0] hover:border-[#2f6f46]/50 hover:text-[#2f6f46]'
                   }`}
                 >
                   {spot.label}
@@ -55,7 +55,7 @@ export function MasterLayout({ onOpenLightbox }: MasterLayoutProps) {
 
         {/* Master Layout Interactive Board */}
         <Reveal delay={0.18}>
-          <div className="mt-9 relative rounded-3xl overflow-hidden border-2 border-[#1e5c36]/20 bg-white shadow-[0_30px_80px_rgba(30,92,54,0.15)]">
+          <div className="mt-9 relative rounded-3xl overflow-hidden border-2 border-[#2f6f46]/20 bg-white shadow-[0_30px_80px_rgba(47,111,70,0.15)]">
             <div className="relative aspect-[2/1] w-full overflow-hidden">
               <img
                 src="/images/boards/master-layout.jpg"
@@ -63,7 +63,7 @@ export function MasterLayout({ onOpenLightbox }: MasterLayoutProps) {
                 className="w-full h-full object-cover"
               />
 
-            <div className="absolute inset-0 bg-[#154227]/5 pointer-events-none" />
+            <div className="absolute inset-0 bg-[#235535]/5 pointer-events-none" />
 
             {/* Subtle Animated Radar Wave Behind Active Pin */}
             <motion.span
@@ -90,8 +90,8 @@ export function MasterLayout({ onOpenLightbox }: MasterLayoutProps) {
                   style={{ left: `${spot.x}%`, top: `${spot.y}%` }}
                   className={`absolute -translate-x-1/2 -translate-y-1/2 z-20 flex items-center justify-center rounded-full transition-colors duration-300 cursor-pointer ${
                     isSelected
-                      ? 'w-6 h-6 sm:w-9 sm:h-9 bg-[#1e5c36] text-[#ffffff] ring-2 sm:ring-3 ring-[#d5ebdd]/85 scale-110 shadow-2xl'
-                      : 'hotspot-pulse w-5 h-5 sm:w-7 sm:h-7 bg-[#267244]/92 text-[#ffffff] border-[1.5px] border-[#d5ebdd]'
+                      ? 'w-6 h-6 sm:w-9 sm:h-9 bg-[#2f6f46] text-[#ffffff] ring-2 sm:ring-3 ring-[#d5ebdd]/85 scale-110 shadow-2xl'
+                      : 'hotspot-pulse w-5 h-5 sm:w-7 sm:h-7 bg-[#3b8254]/92 text-[#ffffff] border-[1.5px] border-[#d5ebdd]'
                   }`}
                 >
                   <span className="text-[9px] sm:text-[11px] font-bold">{idx + 1}</span>
@@ -107,7 +107,7 @@ export function MasterLayout({ onOpenLightbox }: MasterLayoutProps) {
                 animate={{ opacity: 1, y: 0, scale: 1 }}
                 exit={{ opacity: 0, y: 4, scale: 0.94 }}
                 transition={{ duration: 0.25, ease: EASE_LUXURY }}
-                className="hidden sm:flex items-center gap-2 absolute bottom-4 left-4 z-30 rounded-full bg-[#1e5c36]/90 backdrop-blur-md border border-[#d5ebdd]/50 text-[#ffffff] px-4 py-1.5 text-[11.5px] font-semibold shadow-xl pointer-events-none"
+                className="hidden sm:flex items-center gap-2 absolute bottom-4 left-4 z-30 rounded-full bg-[#2f6f46]/90 backdrop-blur-md border border-[#d5ebdd]/50 text-[#ffffff] px-4 py-1.5 text-[11.5px] font-semibold shadow-xl pointer-events-none"
               >
                 <span className="w-2 h-2 rounded-full bg-[#d5ebdd] animate-pulse" />
                 <span>{active.label}</span>
@@ -123,7 +123,7 @@ export function MasterLayout({ onOpenLightbox }: MasterLayoutProps) {
                   'Tharwani Parkglen — Master Layout Plan'
                 )
               }
-              className="absolute top-2.5 right-2.5 sm:top-4 sm:right-4 z-30 inline-flex items-center gap-1.5 sm:gap-2 rounded-full bg-[#1e5c36]/92 backdrop-blur-md text-[#ffffff] border border-[#d5ebdd]/50 px-3 py-1.5 sm:px-4 sm:py-2 text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.1em] sm:tracking-[0.12em] hover:bg-[#267244] transition-colors cursor-pointer shadow-lg"
+              className="absolute top-2.5 right-2.5 sm:top-4 sm:right-4 z-30 inline-flex items-center gap-1.5 sm:gap-2 rounded-full bg-[#2f6f46]/92 backdrop-blur-md text-[#ffffff] border border-[#d5ebdd]/50 px-3 py-1.5 sm:px-4 sm:py-2 text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.1em] sm:tracking-[0.12em] hover:bg-[#3b8254] transition-colors cursor-pointer shadow-lg"
             >
               <Expand className="w-3 h-3 sm:w-3.5 sm:h-3.5" />
               Full View
@@ -131,7 +131,7 @@ export function MasterLayout({ onOpenLightbox }: MasterLayoutProps) {
           </div>
 
           {/* Active Hotspot Detail Strip */}
-          <div className="bg-[#1e5c36] text-[#ffffff] px-6 py-5 sm:px-8 sm:py-6 border-t-2 border-[#d5ebdd]/55">
+          <div className="bg-[#2f6f46] text-[#ffffff] px-6 py-5 sm:px-8 sm:py-6 border-t-2 border-[#d5ebdd]/55">
             <AnimatePresence mode="wait">
               <motion.div
                 key={active.id}
@@ -158,7 +158,7 @@ export function MasterLayout({ onOpenLightbox }: MasterLayoutProps) {
                   </div>
                 </div>
                 <div className="flex items-center gap-4 shrink-0 pl-0">
-                  <div className="font-serif text-lg font-bold text-[#d5ebdd] tabular-nums border border-[#d5ebdd]/35 rounded-full px-3.5 py-1 bg-[#267244]/60">
+                  <div className="font-serif text-lg font-bold text-[#d5ebdd] tabular-nums border border-[#d5ebdd]/35 rounded-full px-3.5 py-1 bg-[#3b8254]/60">
                     0{activeIdx + 1} <span className="text-[#ffffff]/45">/ 0{MASTER_LAYOUT_HOTSPOTS.length}</span>
                   </div>
                   <div className="hidden lg:flex items-center gap-1.5 text-xs text-[#d5ebdd] font-semibold">
