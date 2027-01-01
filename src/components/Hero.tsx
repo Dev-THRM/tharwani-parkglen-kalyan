@@ -1,7 +1,7 @@
 import { useRef } from 'react';
 import { motion, useScroll, useTransform } from 'framer-motion';
 import {
-  ArrowDownRight,
+  ArrowRight,
   CalendarCheck,
   Moon,
   Sun,
@@ -193,34 +193,33 @@ export function Hero({
                   e.preventDefault();
                   onNavigate('#master-layout');
                 }}
-                className={`btn-sheen w-full sm:w-auto inline-flex items-center justify-center gap-2.5 rounded-full px-6 sm:px-7 py-3.5 sm:py-4 text-[12px] sm:text-[12.5px] font-bold uppercase tracking-[0.14em] hover:translate-y-[-2px] transition-all duration-300 cursor-pointer border ${
+                className={`group btn-sheen w-full sm:w-auto inline-flex items-center justify-center gap-2.5 h-12 sm:h-[52px] rounded-full px-6 sm:px-7 text-[14px] font-semibold tracking-[0.01em] transition-all duration-300 ease-out hover:-translate-y-0.5 cursor-pointer ${
                   isNight
-                    ? 'bg-[#ffffff] hover:bg-[#e4efe8] text-[#0d2016] border-[#d4e4da]/40 shadow-[0_8px_22px_rgba(0,0,0,0.28)]'
-                    : 'bg-[#0d2016] hover:bg-[#1a4d30] text-[#ffffff] border-[#0d2016] shadow-[0_8px_22px_rgba(13,32,22,0.22)]'
+                    ? 'bg-[#ffffff] hover:bg-[#edf4ef] text-[#0d2016] shadow-[0_10px_28px_rgba(0,0,0,0.3)]'
+                    : 'bg-[#0d2016] hover:bg-[#173e29] text-[#ffffff] shadow-[0_10px_28px_rgba(13,32,22,0.2)] hover:shadow-[0_14px_34px_rgba(13,32,22,0.28)]'
                 }`}
               >
-                Explore Master Plan
-                <ArrowDownRight className="w-4 h-4" />
+                <span>Explore Master Plan</span>
+                <ArrowRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1" strokeWidth={2} />
               </a>
             </MagneticWrap>
 
             <MagneticWrap className="w-full sm:w-auto">
               <button
                 onClick={() => onEnquire('Schedule Site Visit Appointment')}
-                className={`group w-full sm:w-auto inline-flex items-center justify-center gap-2.5 rounded-full px-6 sm:px-7 py-3.5 sm:py-4 border-2 backdrop-blur-md text-[12px] sm:text-[12.5px] font-bold uppercase tracking-[0.12em] transition-all duration-300 cursor-pointer ${
+                className={`group w-full sm:w-auto inline-flex items-center justify-center gap-2.5 h-12 sm:h-[52px] rounded-full px-6 sm:px-7 border backdrop-blur-md text-[14px] font-semibold tracking-[0.01em] transition-all duration-300 ease-out hover:-translate-y-0.5 cursor-pointer ${
                   isNight
-                    ? 'border-[#d9ebe0]/75 bg-[#0d2016]/65 text-[#ffffff] hover:bg-[#ffffff] hover:text-[#0d2016] hover:border-[#ffffff]'
-                    : 'border-[#0d2016] bg-[#ffffff]/90 text-[#0d2016] hover:bg-[#0d2016] hover:text-[#ffffff] shadow-[0_6px_18px_rgba(13,32,22,0.08)]'
+                    ? 'border-[#ffffff]/35 bg-[#08150e]/55 text-[#ffffff] hover:bg-[#ffffff]/12 hover:border-[#ffffff]/70 shadow-[0_8px_24px_rgba(0,0,0,0.22)]'
+                    : 'border-[#0d2016]/25 bg-[#ffffff]/88 text-[#0d2016] hover:bg-[#f2f7f4] hover:border-[#0d2016]/60 shadow-[0_8px_24px_rgba(13,32,22,0.08)]'
                 }`}
               >
                 <CalendarCheck
-                  className={`w-4 h-4 transition-colors ${
-                    isNight
-                      ? 'text-[#d9ebe0] group-hover:text-[#0d2016]'
-                      : 'text-[#1d5e39] group-hover:text-[#ffffff]'
+                  className={`w-4 h-4 transition-transform duration-300 group-hover:scale-110 ${
+                    isNight ? 'text-[#d9ebe0]' : 'text-[#1d5e39]'
                   }`}
+                  strokeWidth={1.9}
                 />
-                Schedule Appointment
+                <span>Schedule Appointment</span>
               </button>
             </MagneticWrap>
           </motion.div>
