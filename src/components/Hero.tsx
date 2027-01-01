@@ -129,20 +129,16 @@ export function Hero({
   const isEvening = !isNight && timeTheme === 'evening';
   const isMorning = !isNight && timeTheme === 'morning';
 
-  // Crisp localized left fade so headline pops clearly across EVERY sliding render while keeping right side vivid
+  // Even, crisp Nature Green cinematic glaze — 100% of every building render stays vivid edge-to-edge (ZERO uneven white wash on left!)
   const scrimMain = isNight
-    ? 'from-[#123821]/92 via-[#194c2d]/62 sm:via-[#194c2d]/46 sm:via-[48%] to-transparent'
-    : isEvening
-      ? 'from-[#fff6ee]/94 via-[#fff1e2]/68 sm:via-[#fff1e2]/48 sm:via-[46%] to-transparent'
-      : isMorning
-        ? 'from-[#fffdf9]/94 via-[#fff6ea]/66 sm:via-[#fff6ea]/46 sm:via-[46%] to-transparent'
-        : 'from-[#ffffff]/94 via-[#ffffff]/68 sm:via-[#ffffff]/48 sm:via-[46%] to-transparent';
+    ? 'from-[#123821]/68 via-[#154227]/32 to-[#123821]/26'
+    : 'from-[#154227]/56 via-[#194c2d]/22 to-[#154227]/12';
 
   const scrimVertical = isNight
-    ? 'from-[#154227]/82 via-transparent via-[28%] to-[#123821]/34'
-    : 'from-[#ffffff]/52 via-transparent via-[20%] to-transparent';
+    ? 'from-[#154227]/82 via-[#154227]/20 to-[#123821]/42'
+    : 'from-[#154227]/68 via-[#154227]/10 to-[#154227]/24';
 
-  const sectionBg = isNight ? 'bg-[#154227]' : 'bg-[#ffffff]';
+  const sectionBg = 'bg-[#154227]';
 
   return (
     <section
@@ -170,7 +166,7 @@ export function Hero({
             animate={{ opacity: 1, scale: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.65, ease: EASE_LUXURY }}
-            className="absolute inset-0 w-full h-full object-cover object-center sm:object-[60%_center] animate-kenburns"
+            className="absolute inset-0 w-full h-full object-cover object-center animate-kenburns"
           />
         </AnimatePresence>
         {/* Dynamic Time-of-Day Architectural Scrim */}
@@ -188,9 +184,9 @@ export function Hero({
           isNight
             ? 'opacity-0'
             : isEvening
-              ? 'opacity-100 bg-gradient-to-tr from-transparent via-transparent to-[#e06534]/22'
+              ? 'opacity-100 bg-gradient-to-tr from-transparent via-transparent to-[#e06534]/16'
               : isMorning
-                ? 'opacity-100 bg-gradient-to-tr from-transparent via-transparent to-[#ffd08f]/20'
+                ? 'opacity-100 bg-gradient-to-tr from-transparent via-transparent to-[#ffd08f]/14'
                 : 'opacity-0'
         }`}
       />
@@ -207,16 +203,10 @@ export function Hero({
               initial={{ y: '100%', opacity: 0 }}
               animate={{ y: '0%', opacity: 1 }}
               transition={{ duration: 0.65, delay: 0.18, ease: EASE_LUXURY }}
-              className={`font-serif text-[2.35rem] min-[400px]:text-[2.75rem] sm:text-[4rem] lg:text-[4.85rem] leading-[1.14] font-bold tracking-[-0.015em] transition-colors duration-500 ${
-                isNight ? 'text-[#ffffff]' : 'text-[#1e5c36]'
-              }`}
+              className="font-serif text-[2.35rem] min-[400px]:text-[2.75rem] sm:text-[4rem] lg:text-[4.85rem] leading-[1.14] font-bold tracking-[-0.015em] text-[#ffffff] drop-shadow-[0_4px_24px_rgba(12,40,24,0.65)]"
             >
               Tharwani{' '}
-              <span
-                className={`italic font-semibold transition-colors duration-500 ${
-                  isNight ? 'text-[#d5ebdd]' : 'text-[#2c824e]'
-                }`}
-              >
+              <span className="italic font-semibold text-[#d5ebdd]">
                 Parkglen
               </span>
             </motion.h1>
@@ -234,20 +224,14 @@ export function Hero({
               animate={{ scaleX: 1 }}
               transition={{ duration: 0.6, delay: 0.34, ease: EASE_LUXURY }}
               style={{ transformOrigin: '0% 50%' }}
-              className={`h-[2px] w-8 sm:w-12 shrink-0 transition-colors duration-500 ${
-                isNight ? 'bg-[#d5ebdd]' : 'bg-[#1e5c36]'
-              }`}
+              className="h-[2px] w-8 sm:w-12 shrink-0 bg-[#d5ebdd] shadow-sm"
             />
-            <p
-              className={`font-serif italic text-[1.18rem] min-[400px]:text-[1.35rem] sm:text-[1.95rem] lg:text-[2.25rem] font-semibold leading-snug transition-colors duration-500 ${
-                isNight ? 'text-[#d5ebdd]' : 'text-[#2c824e]'
-              }`}
-            >
+            <p className="font-serif italic text-[1.18rem] min-[400px]:text-[1.35rem] sm:text-[1.95rem] lg:text-[2.25rem] font-semibold leading-snug text-[#ffffff] drop-shadow-[0_2px_16px_rgba(12,40,24,0.7)]">
               Where Family Moments Begin
             </p>
           </motion.div>
 
-          {/* Magnetic CTAs */}
+          {/* Sleek Luxury CTAs */}
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
@@ -261,11 +245,7 @@ export function Hero({
                   e.preventDefault();
                   onNavigate('#master-layout');
                 }}
-                className={`group btn-sheen w-full sm:w-auto inline-flex items-center justify-center gap-2.5 h-12 sm:h-[52px] rounded-full px-6 sm:px-7 text-[14px] font-semibold tracking-[0.01em] transition-all duration-300 ease-out hover:-translate-y-0.5 cursor-pointer ${
-                  isNight
-                    ? 'bg-[#ffffff] hover:bg-[#edf4ef] text-[#1e5c36] shadow-[0_10px_28px_rgba(0,0,0,0.3)]'
-                    : 'bg-[#1e5c36] hover:bg-[#297a49] text-[#ffffff] shadow-[0_10px_28px_rgba(30,92,54,0.2)] hover:shadow-[0_14px_34px_rgba(30,92,54,0.28)]'
-                }`}
+                className="group btn-sheen w-full sm:w-auto inline-flex items-center justify-center gap-2.5 h-12 sm:h-[52px] rounded-full px-6 sm:px-7 text-[14px] font-semibold tracking-[0.01em] transition-all duration-300 ease-out hover:-translate-y-0.5 cursor-pointer bg-[#1e5c36] hover:bg-[#297a49] text-[#ffffff] border border-[#d5ebdd]/25 shadow-[0_12px_28px_rgba(12,40,24,0.38)]"
               >
                 <span>Explore Master Plan</span>
                 <ArrowRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1" strokeWidth={2} />
@@ -275,16 +255,10 @@ export function Hero({
             <MagneticWrap className="w-full sm:w-auto">
               <button
                 onClick={() => onEnquire('Schedule Site Visit Appointment')}
-                className={`group w-full sm:w-auto inline-flex items-center justify-center gap-2.5 h-12 sm:h-[52px] rounded-full px-6 sm:px-7 border backdrop-blur-md text-[14px] font-semibold tracking-[0.01em] transition-all duration-300 ease-out hover:-translate-y-0.5 cursor-pointer ${
-                  isNight
-                    ? 'border-[#ffffff]/35 bg-[#154227]/55 text-[#ffffff] hover:bg-[#ffffff]/12 hover:border-[#ffffff]/70 shadow-[0_8px_24px_rgba(0,0,0,0.22)]'
-                    : 'border-[#1e5c36]/25 bg-[#ffffff]/88 text-[#1e5c36] hover:bg-[#f2f7f4] hover:border-[#1e5c36]/60 shadow-[0_8px_24px_rgba(30,92,54,0.08)]'
-                }`}
+                className="group w-full sm:w-auto inline-flex items-center justify-center gap-2.5 h-12 sm:h-[52px] rounded-full px-6 sm:px-7 border border-[#ffffff]/70 bg-[#ffffff]/94 hover:bg-[#f3f8f4] text-[#1e5c36] backdrop-blur-md text-[14px] font-semibold tracking-[0.01em] transition-all duration-300 ease-out hover:-translate-y-0.5 cursor-pointer shadow-[0_10px_26px_rgba(12,40,24,0.22)]"
               >
                 <CalendarCheck
-                  className={`w-4 h-4 transition-transform duration-300 group-hover:scale-110 ${
-                    isNight ? 'text-[#d5ebdd]' : 'text-[#2c824e]'
-                  }`}
+                  className="w-4 h-4 text-[#2c824e] transition-transform duration-300 group-hover:scale-110"
                   strokeWidth={1.9}
                 />
                 <span>Schedule Appointment</span>
