@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { CheckCircle2, Expand, ExternalLink, FileImage, Sparkles } from 'lucide-react';
+import { CheckCircle2, Expand, FileImage, Sparkles } from 'lucide-react';
 import { AMENITIES_LIST, CORE_FEATURES, type AmenityCategory } from '../data/siteContent';
 import { EASE_LUXURY, Reveal, RoyalCrest, TiltCard } from './MotionPrimitives';
 
@@ -58,6 +58,11 @@ const REAL_PODIUM_RENDERS = [
     title: 'Twilight Plaza & Hammock Court',
     src: '/images/project/real-twilight-plaza.jpg',
     tag: 'Evening Lounge',
+  },
+  {
+    title: 'Waterfront Nature Elevation',
+    src: '/images/project/real-elevation-7.jpg',
+    tag: 'Estate View',
   },
 ];
 
@@ -229,63 +234,46 @@ export function AmenitiesSection({ onOpenLightbox, onEnquire }: AmenitiesSection
           </div>
         )}
 
-        {/* Real Project Renders Showcase — All 7 Uploaded Podium Views */}
+        {/* Real Project Renders Showcase — Equal Symmetric Grid */}
         <Reveal delay={0.12}>
           <div className="mt-16 pt-12 border-t border-[#ffffff]/18">
-            <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
-              <div>
-                <p className="text-[10.5px] uppercase tracking-[0.22em] text-[#d5ebdd] font-bold flex items-center gap-2">
-                  <Sparkles className="w-3.5 h-3.5" />
-                  Actual Architectural Renders
-                </p>
-                <h3 className="mt-1 font-serif text-2xl sm:text-3xl text-[#ffffff] font-semibold">
-                  Podium &amp; <span className="italic text-[#d5ebdd]">Estate Views</span>
-                </h3>
-              </div>
-              <a
-                href="https://drive.google.com/drive/folders/1HYTBBthwMN65HQBMJBD41q9muEQzOddr"
-                target="_blank"
-                rel="noreferrer"
-                className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-[0.13em] text-[#d5ebdd] hover:text-[#ffffff] transition-colors self-start sm:self-auto"
-              >
-                Open Full Drive Gallery
-                <ExternalLink className="w-3.5 h-3.5" />
-              </a>
+            <div className="mb-6">
+              <p className="text-[10.5px] uppercase tracking-[0.22em] text-[#d5ebdd] font-bold flex items-center gap-2">
+                <Sparkles className="w-3.5 h-3.5" />
+                Actual Architectural Renders
+              </p>
+              <h3 className="mt-1 font-serif text-2xl sm:text-3xl text-[#ffffff] font-semibold">
+                Podium &amp; <span className="italic text-[#d5ebdd]">Estate Views</span>
+              </h3>
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
-              {REAL_PODIUM_RENDERS.map((render, idx) => (
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
+              {REAL_PODIUM_RENDERS.map((render) => (
                 <motion.button
                   key={render.src}
                   type="button"
                   whileHover={{ y: -4 }}
                   onClick={() => onOpenLightbox(render.src, render.title)}
-                  className={`group text-left rounded-2xl overflow-hidden border border-[#d5ebdd]/22 bg-[#267244]/70 hover:border-[#d5ebdd]/65 transition-all cursor-pointer shadow-lg ${
-                    idx === 0 ? 'sm:col-span-2 lg:col-span-2' : ''
-                  }`}
+                  className="group block w-full text-left rounded-2xl overflow-hidden border border-[#d5ebdd]/22 bg-[#267244]/70 hover:border-[#d5ebdd]/65 transition-all cursor-pointer shadow-lg"
                 >
-                  <div
-                    className={`relative overflow-hidden ${
-                      idx === 0 ? 'aspect-[16/9] lg:aspect-[2/1]' : 'aspect-[16/10]'
-                    }`}
-                  >
+                  <div className="relative aspect-[16/10] w-full overflow-hidden">
                     <img
                       src={render.src}
                       alt={render.title}
                       width={1280}
-                      height={640}
+                      height={800}
                       loading="lazy"
                       decoding="async"
                       className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                     />
-                    <div className="absolute inset-0 bg-gradient-to-t from-[#154227]/80 via-transparent to-transparent" />
-                    <span className="absolute top-3 left-3 rounded-full bg-[#1e5c36]/88 backdrop-blur-sm border border-[#d5ebdd]/40 px-3 py-0.5 text-[10px] font-bold uppercase tracking-[0.16em] text-[#d5ebdd]">
+                    <div className="absolute inset-0 bg-gradient-to-t from-[#154227]/82 via-transparent to-transparent" />
+                    <span className="absolute top-3 left-3 rounded-full bg-[#1e5c36]/88 backdrop-blur-sm border border-[#d5ebdd]/40 px-2.5 py-0.5 text-[9.5px] font-bold uppercase tracking-[0.14em] text-[#d5ebdd]">
                       {render.tag}
                     </span>
                     <span className="absolute top-3 right-3 w-8 h-8 rounded-full bg-[#1e5c36]/75 text-[#ffffff] flex items-center justify-center opacity-90 sm:opacity-0 sm:group-hover:opacity-100 transition-opacity backdrop-blur-sm">
                       <Expand className="w-3.5 h-3.5" />
                     </span>
-                    <div className="absolute bottom-3 left-4 right-4 font-serif text-base sm:text-lg font-semibold text-[#ffffff]">
+                    <div className="absolute bottom-3 left-3.5 right-3.5 font-serif text-[15px] sm:text-base font-semibold text-[#ffffff] leading-snug">
                       {render.title}
                     </div>
                   </div>
