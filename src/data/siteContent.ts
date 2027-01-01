@@ -573,7 +573,7 @@ export const FLOOR_PLANS: FloorPlan[] = [
     group: '1 BHK',
     carpet: 'On Request',
     price: '₹41.99 Lakhs*',
-    image: '/images/plans/1bhk-394.webp',
+    image: '/images/project/real-plan-1bhk.jpg',
     badge: 'Smart Residence',
     summary:
       'Thoughtfully planned one-bedroom villa home maximizing natural ventilation, daylight, and smart functional space for modern urban living.',
@@ -584,7 +584,7 @@ export const FLOOR_PLANS: FloorPlan[] = [
     group: '2 BHK',
     carpet: 'On Request',
     price: '₹62.99 Lakhs*',
-    image: '/images/plans/2bhk-590.webp',
+    image: '/images/project/real-plan-2bhk.jpg',
     badge: 'Popular Choice',
     summary:
       'Well-proportioned two-bedroom sanctuary with distinct living-dining zones, airy layout, minimal corridor waste, and enhanced family privacy.',
@@ -732,25 +732,25 @@ export const GALLERY_ITEMS = [
     id: 'gal-1',
     title: 'Twilight Architectural Sanctuary',
     category: 'Architecture',
-    src: '/images/editorial/hero-estate.jpg',
+    src: '/images/project/real-elevation-1.jpg',
   },
   {
     id: 'gal-2',
     title: 'Aerial Estate Masterview',
     category: 'Masterview',
-    src: '/images/editorial/aerial-twilight.jpg',
+    src: '/images/project/real-elevation-8.jpg',
   },
   {
     id: 'gal-3',
     title: 'Grand Double-Height Entrance Lobby',
     category: 'Interiors',
-    src: '/images/editorial/about-sanctuary.jpg',
+    src: '/images/project/real-dropoff-fountain.jpg',
   },
   {
     id: 'gal-4',
     title: 'Villa Living & Sundeck Vista',
     category: 'Interiors',
-    src: '/images/editorial/interior-villa.jpg',
+    src: '/images/project/real-podium-temple.jpg',
   },
   {
     id: 'gal-5',

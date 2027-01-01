@@ -81,7 +81,7 @@ values
   'Why Kalyan West Is Becoming a Preferred Residential Destination in MMR',
   'September 29, 2026',
   '4 min read',
-  '/images/editorial/aerial-twilight.jpg',
+  '/images/project/real-elevation-7.jpg',
   'Kalyan West blends suburban calm with urban accessibility—driven by Kalyan Junction, Metro Line 5, Ring Road expansion, and planned communities near Khadakpada.',
   '[
     {"paragraphs":["Kalyan West has emerged as one of the most promising residential destinations in the Mumbai Metropolitan Region (MMR), attracting homebuyers, investors, and professionals looking for well-connected homes with long-term value. With improving infrastructure, expanding social facilities, and increasing demand for quality housing, the locality is gradually transforming into a preferred choice for modern residential development.","Unlike crowded city locations where affordability and space remain major concerns, Kalyan West offers a balanced lifestyle with better living spaces, convenient connectivity, and access to essential facilities. This growth has encouraged reputed developers to introduce thoughtfully planned residential projects that match the changing expectations of today''s buyers."]},
@@ -100,7 +100,7 @@ values
   'Kalyan West Real Estate Investment Potential in 2026',
   'September 29, 2026',
   '4 min read',
-  '/images/editorial/hero-estate.jpg',
+  '/images/project/real-elevation-1.jpg',
   'Evaluating affordability, infrastructure upgrades, Ring Road expansion, and developer credibility behind Kalyan West’s rising long-term residential appeal.',
   '[
     {"paragraphs":["Kalyan West has emerged as one of the promising real estate investment destinations within the Mumbai Metropolitan Region (MMR), attracting homebuyers and investors looking for long-term growth opportunities. The combination of improving infrastructure, strategic connectivity, expanding social facilities, and increasing demand for quality housing has strengthened the appeal of this developing residential market.","For investors evaluating property options in MMR, location growth, developer credibility, construction quality, and future infrastructure development are important factors. Kalyan West offers better affordability compared to established Mumbai suburbs while maintaining connectivity to important employment and lifestyle destinations."]},
@@ -119,7 +119,7 @@ values
   '2 BHK vs 3 BHK Flats in Kalyan West: A Complete Buyer Guide',
   'September 29, 2026',
   '5 min read',
-  '/images/editorial/interior-villa.jpg',
+  '/images/project/real-twilight-plaza.jpg',
   'A practical breakdown comparing 2 BHK and 3 BHK villa homes across family needs, flexibility, maintenance, and long-term living comfort in Kalyan West.',
   '[
     {"paragraphs":["Choosing between a 2 BHK and 3 BHK flat is one of the most important decisions for homebuyers planning to purchase a residential property in Kalyan West. While both configurations offer comfortable living spaces, the right choice depends on family requirements, lifestyle preferences, budget planning, future needs, and investment goals."]},

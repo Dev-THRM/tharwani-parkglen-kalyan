@@ -23,13 +23,20 @@ interface BlogRow {
 export const BLOGS_UPDATED_EVENT = 'parkglen:blogs-updated';
 
 export const COVER_PRESETS = [
-  { label: 'Aerial Twilight Estate', src: '/images/editorial/aerial-twilight.jpg' },
-  { label: 'Twilight Towers Hero', src: '/images/editorial/hero-estate.jpg' },
-  { label: 'Villa Living Interior', src: '/images/editorial/interior-villa.jpg' },
-  { label: 'Grand Entrance Lobby', src: '/images/editorial/about-sanctuary.jpg' },
-  { label: 'Resort Swimming Pool', src: '/images/amenities/l25-swimming-pool.jpg' },
-  { label: 'Sunken Bonfire Lounge', src: '/images/amenities/l29-sunken-bonfire.jpg' },
+  { label: 'Waterfront Elevation', src: '/images/project/real-elevation-7.jpg' },
+  { label: 'Grand Sunset Facade', src: '/images/project/real-elevation-1.jpg' },
+  { label: 'Golden Sunrise View', src: '/images/project/real-elevation-3.jpg' },
+  { label: 'Night Aerial Towers', src: '/images/project/real-elevation-8.jpg' },
+  { label: 'Pool Deck & Cabana', src: '/images/project/real-pool-cabana.jpg' },
+  { label: 'Grand Drop-Off Fountain', src: '/images/project/real-dropoff-fountain.jpg' },
 ];
+
+const LEGACY_IMAGE_MAP: Record<string, string> = {
+  '/images/editorial/aerial-twilight.jpg': '/images/project/real-elevation-7.jpg',
+  '/images/editorial/hero-estate.jpg': '/images/project/real-elevation-1.jpg',
+  '/images/editorial/interior-villa.jpg': '/images/project/real-twilight-plaza.jpg',
+  '/images/editorial/about-sanctuary.jpg': '/images/project/real-dropoff-fountain.jpg',
+};
 
 export const BLOG_CATEGORIES = [
   'Destination',
@@ -48,7 +55,7 @@ function rowToPost(row: BlogRow): StoredBlogPost {
     title: row.title,
     date: row.date,
     readTime: row.read_time,
-    image: row.image,
+    image: LEGACY_IMAGE_MAP[row.image] ?? row.image,
     excerpt: row.excerpt,
     sections: Array.isArray(row.sections) ? row.sections : [],
     status: row.status,
