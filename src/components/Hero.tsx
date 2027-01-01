@@ -76,7 +76,7 @@ function slideIndexForTime(theme: TimeOfDay): number {
   return idx >= 0 ? idx : 0;
 }
 
-const SLIDE_INTERVAL_MS = 5500;
+const SLIDE_INTERVAL_MS = 3500;
 
 const THEME_BUTTONS: { id: TimeOfDay; label: string; Icon: React.ElementType }[] = [
   { id: 'morning', label: 'Morning', Icon: Sunrise },
@@ -169,7 +169,7 @@ export function Hero({
             initial={{ opacity: 0, scale: 1.04 }}
             animate={{ opacity: 1, scale: 1 }}
             exit={{ opacity: 0 }}
-            transition={{ duration: 1.05, ease: EASE_LUXURY }}
+            transition={{ duration: 0.65, ease: EASE_LUXURY }}
             className="absolute inset-0 w-full h-full object-cover object-center sm:object-[60%_center] animate-kenburns"
           />
         </AnimatePresence>
