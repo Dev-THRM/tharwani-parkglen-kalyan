@@ -47,13 +47,13 @@ export const TIME_THEME_META: Record<
     greeting: 'Good Morning',
   },
   day: {
-    label: 'Bright Day',
-    shortLabel: 'Day',
+    label: 'Afternoon',
+    shortLabel: 'Afternoon',
     isDark: false,
     greeting: 'Good Afternoon',
   },
   evening: {
-    label: 'Sunset',
+    label: 'Evening',
     shortLabel: 'Evening',
     isDark: false,
     greeting: 'Good Evening',

@@ -34,33 +34,34 @@ interface HeroSlide {
   src: string;
   alt: string;
   label: string;
-  timeOfDay?: TimeOfDay;
+  timeOfDay: TimeOfDay;
   isDark?: boolean;
 }
 
 const HERO_SLIDES: HeroSlide[] = [
   {
-    src: '/images/project/real-elevation-7.jpg',
-    alt: 'Tharwani Parkglen Kalyan West daylight nature waterfront view',
-    label: 'Waterfront Elevation',
+    src: '/images/project/real-elevation-3.jpg',
+    alt: 'Tharwani Parkglen Kalyan West morning sunrise elevation',
+    label: 'Morning Sunrise',
+    timeOfDay: 'morning',
+  },
+  {
+    src: '/images/project/real-elevation-2.jpg',
+    alt: 'Tharwani Parkglen Kalyan West bright afternoon blue sky elevation',
+    label: 'Afternoon Sky',
     timeOfDay: 'day',
   },
   {
-    src: '/images/project/real-elevation-3.jpg',
-    alt: 'Tharwani Parkglen Kalyan West golden sunrise elevation',
-    label: 'Sunrise View',
-    timeOfDay: 'morning',
+    src: '/images/project/real-elevation-7.jpg',
+    alt: 'Tharwani Parkglen Kalyan West daytime nature waterfront view',
+    label: 'Daytime Waterfront',
+    timeOfDay: 'day',
   },
   {
     src: '/images/project/real-elevation-1.jpg',
     alt: 'Tharwani Parkglen Kalyan West evening sunset elevation',
-    label: 'Grand Facade',
+    label: 'Evening Sunset',
     timeOfDay: 'evening',
-  },
-  {
-    src: '/images/project/real-elevation-2.jpg',
-    alt: 'Tharwani Parkglen Kalyan West signature classical towers',
-    label: 'Signature Towers',
   },
   {
     src: '/images/project/real-elevation-8.jpg',
@@ -71,17 +72,20 @@ const HERO_SLIDES: HeroSlide[] = [
   },
 ];
 
-function slideIndexForTime(theme: TimeOfDay): number {
-  const idx = HERO_SLIDES.findIndex((s) => s.timeOfDay === theme);
-  return idx >= 0 ? idx : 0;
+function slideIndicesForTime(theme: TimeOfDay): number[] {
+  const matches = HERO_SLIDES.reduce<number[]>((acc, s, idx) => {
+    if (s.timeOfDay === theme) acc.push(idx);
+    return acc;
+  }, []);
+  return matches.length > 0 ? matches : [0];
 }
 
 const SLIDE_INTERVAL_MS = 3500;
 
 const THEME_BUTTONS: { id: TimeOfDay; label: string; Icon: React.ElementType }[] = [
   { id: 'morning', label: 'Morning', Icon: Sunrise },
-  { id: 'day', label: 'Day', Icon: Sun },
-  { id: 'evening', label: 'Sunset', Icon: Sunset },
+  { id: 'day', label: 'Afternoon', Icon: Sun },
+  { id: 'evening', label: 'Evening', Icon: Sunset },
   { id: 'night', label: 'Night', Icon: Moon },
 ];
 
@@ -93,26 +97,48 @@ export function Hero({
   onSelectTimePref,
 }: HeroProps) {
   const sectionRef = useRef<HTMLElement>(null);
-  const [slideIdx, setSlideIdx] = useState<number>(() => slideIndexForTime(timeTheme));
+  const [slideIdx, setSlideIdx] = useState<number>(() => slideIndicesForTime(timeTheme)[0]);
+  const [manualBrowse, setManualBrowse] = useState(false);
   const [paused, setPaused] = useState(false);
 
-  // Sync slider to matching real elevation whenever user changes time-of-day theme
+  // Lock Hero image to the real Drive elevation(s) matching the current time of day
   useEffect(() => {
-    setSlideIdx(slideIndexForTime(timeTheme));
+    setManualBrowse(false);
+    setSlideIdx(slideIndicesForTime(timeTheme)[0]);
   }, [timeTheme]);
 
-  // Smooth auto-advance through all 5 Drive elevation renders
+  // If the active time of day has multiple matching Drive views (e.g. Afternoon), cycle smoothly among only those views
   useEffect(() => {
-    if (paused) return;
+    if (paused || manualBrowse) return;
+    const matching = slideIndicesForTime(timeTheme);
+    if (matching.length <= 1) return;
     const id = window.setInterval(() => {
-      setSlideIdx((prev) => (prev + 1) % HERO_SLIDES.length);
+      setSlideIdx((prev) => {
+        const pos = matching.indexOf(prev);
+        return matching[(pos + 1) % matching.length];
+      });
     }, SLIDE_INTERVAL_MS);
     return () => window.clearInterval(id);
-  }, [paused]);
+  }, [paused, manualBrowse, timeTheme]);
 
-  const goPrev = () =>
+  const goPrev = () => {
+    setManualBrowse(true);
     setSlideIdx((prev) => (prev - 1 + HERO_SLIDES.length) % HERO_SLIDES.length);
-  const goNext = () => setSlideIdx((prev) => (prev + 1) % HERO_SLIDES.length);
+  };
+  const goNext = () => {
+    setManualBrowse(true);
+    setSlideIdx((prev) => (prev + 1) % HERO_SLIDES.length);
+  };
+  const goToSlide = (idx: number) => {
+    setManualBrowse(true);
+    setSlideIdx(idx);
+  };
+  const handleSelectTime = (pref: TimeThemePref) => {
+    setManualBrowse(false);
+    onSelectTimePref(pref);
+    const nextTheme = pref === 'auto' ? timeTheme : pref;
+    setSlideIdx(slideIndicesForTime(nextTheme)[0]);
+  };
 
   const { scrollYProgress } = useScroll({
     target: sectionRef,
@@ -125,7 +151,7 @@ export function Hero({
   const contentOpacity = useTransform(scrollYProgress, [0, 0.72], [1, 0]);
 
   const activeSlide = HERO_SLIDES[slideIdx];
-  const isNight = timeTheme === 'night' || Boolean(activeSlide.isDark);
+  const isNight = Boolean(activeSlide.isDark);
 
   const sectionBg = 'bg-[#f7faf7]';
 
@@ -307,7 +333,7 @@ export function Hero({
                   <button
                     key={s.src}
                     type="button"
-                    onClick={() => setSlideIdx(idx)}
+                    onClick={() => goToSlide(idx)}
                     aria-label={`View ${s.label}`}
                     title={s.label}
                     className={`h-1.5 rounded-full transition-all duration-400 cursor-pointer ${
@@ -350,7 +376,7 @@ export function Hero({
           >
             <button
               type="button"
-              onClick={() => onSelectTimePref('auto')}
+              onClick={() => handleSelectTime('auto')}
               title={`Auto (${TIME_THEME_META[timeTheme].label})`}
               className={`px-2.5 py-1 rounded-full text-[10px] font-bold uppercase tracking-[0.1em] transition-colors cursor-pointer ${
                 timePref === 'auto'
@@ -369,7 +395,7 @@ export function Hero({
                 <button
                   key={id}
                   type="button"
-                  onClick={() => onSelectTimePref(id)}
+                  onClick={() => handleSelectTime(id)}
                   aria-label={`${label} theme`}
                   title={`${label} theme`}
                   className={`w-7 h-7 rounded-full flex items-center justify-center transition-colors cursor-pointer ${
