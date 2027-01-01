@@ -33,7 +33,6 @@ import {
   RoyalCrest,
   ScrollHairline,
   SectionHeading,
-  TiltCard,
 } from './MotionPrimitives';
 
 const ICON_MAP: Record<HighlightItem['icon'], React.ElementType> = {
@@ -181,7 +180,7 @@ export function AboutAndHighlights({ onEnquire }: AboutAndHighlightsProps) {
         </div>
       </section>
 
-      {/* Project Highlights Royal Green Band */}
+      {/* Project Highlights — Editorial Bento Showcase (Nature Green BG + Crisp White Cards) */}
       <section
         id="highlights"
         className="relative py-16 sm:py-24 lg:py-32 bg-[#1e5c36] text-[#ffffff] overflow-hidden"
@@ -190,20 +189,20 @@ export function AboutAndHighlights({ onEnquire }: AboutAndHighlightsProps) {
         <RoyalCrest light className="absolute -left-16 bottom-12 hidden md:block" />
 
         <div className="max-w-[1380px] mx-auto px-4 sm:px-8 relative z-10">
-          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 sm:gap-8 mb-10 sm:mb-14">
+          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 sm:gap-8 mb-10 sm:mb-12">
             <SectionHeading
               eyebrow="Key Specifications"
               title="Project"
               italicAccent="Highlights"
-              subtitle="Tharwani Parkglen Kalyan is a premium residential project offering spacious apartments, modern planning, strategic location advantages, and a trusted development approach by Tharwani Realty for comfortable family living."
+              subtitle="A landmark residential enclave near Khadakpada, Kalyan West — crafted by Tharwani Realtors for elevated family living and long-term appreciation."
               align="left"
               light
             />
             <Reveal delay={0.15}>
-              <MagneticWrap>
+              <MagneticWrap className="w-full sm:w-auto">
                 <button
                   onClick={() => onEnquire('Request Complete Cost Sheet & Payment Plan')}
-                  className="btn-sheen shrink-0 inline-flex items-center gap-2 rounded-full px-7 py-4 bg-[#ffffff] hover:bg-[#e4efe8] text-[#1e5c36] border border-[#d4e4da]/35 text-xs font-bold uppercase tracking-[0.14em] transition-all shadow-[0_8px_22px_rgba(0,0,0,0.22)] cursor-pointer"
+                  className="btn-sheen w-full sm:w-auto shrink-0 inline-flex items-center justify-center gap-2 rounded-full px-7 py-3.5 sm:py-4 bg-[#ffffff] hover:bg-[#e6f2ea] text-[#1e5c36] text-[13px] font-bold tracking-[0.04em] transition-all shadow-[0_10px_28px_rgba(12,40,24,0.28)] cursor-pointer"
                 >
                   Schedule Appointment
                   <ArrowUpRight className="w-4 h-4" />
@@ -212,35 +211,139 @@ export function AboutAndHighlights({ onEnquire }: AboutAndHighlightsProps) {
             </Reveal>
           </div>
 
-          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-5">
-            {PROJECT_HIGHLIGHTS.map((item, idx) => {
-              const Icon = ICON_MAP[item.icon];
-              return (
-                <motion.div
-                  key={item.label}
-                  initial={{ opacity: 0, y: 20, scale: 0.96 }}
-                  whileInView={{ opacity: 1, y: 0, scale: 1 }}
-                  viewport={{ once: true, amount: 'some' }}
-                  transition={{ duration: 0.45, delay: Math.min(idx * 0.035, 0.25), ease: EASE_LUXURY }}
-                >
-                  <TiltCard
-                    className="group rounded-2xl border border-white/90 bg-white p-4 sm:p-6 hover:border-[#c7dfd0] hover:-translate-y-1 transition-all duration-300 shadow-[0_14px_34px_rgba(21,66,39,0.22)]"
+          {/* Row 1: Asymmetric Bento — Real Elevation Feature Card + Signature Numbers Card */}
+          <div className="grid lg:grid-cols-12 gap-5 sm:gap-6 items-stretch">
+            {/* Left Feature Architectural Photo Card (7 cols) */}
+            <motion.div
+              initial={{ opacity: 0, y: 24 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 'some' }}
+              transition={{ duration: 0.65, ease: EASE_LUXURY }}
+              className="lg:col-span-7 rounded-3xl overflow-hidden bg-white shadow-[0_24px_60px_rgba(12,40,24,0.28)] border border-white/90 flex flex-col group"
+            >
+              <div className="relative flex-1 min-h-[260px] sm:min-h-[340px] overflow-hidden">
+                <img
+                  src="/images/project/real-elevation-2.jpg"
+                  alt="Tharwani Parkglen classical residential towers in Kalyan West"
+                  width={1440}
+                  height={720}
+                  loading="lazy"
+                  decoding="async"
+                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-out"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#154227]/72 via-transparent to-transparent" />
+                <span className="absolute top-4 left-4 inline-flex items-center gap-2 rounded-full bg-white/95 backdrop-blur-sm px-3.5 py-1.5 text-[10.5px] font-bold uppercase tracking-[0.14em] text-[#1e5c36] shadow-md">
+                  <span className="w-2 h-2 rounded-full bg-[#2c824e] animate-pulse" />
+                  Under Construction
+                </span>
+                <div className="absolute bottom-5 left-5 right-5 flex flex-wrap items-end justify-between gap-3">
+                  <div>
+                    <p className="text-[10.5px] uppercase tracking-[0.2em] font-bold text-[#d5ebdd]">
+                      By Tharwani Realtors
+                    </p>
+                    <h3 className="font-serif text-2xl sm:text-3xl font-bold text-white leading-tight mt-0.5">
+                      Tharwani Parkglen
+                    </h3>
+                  </div>
+                  <span className="rounded-full bg-white/95 text-[#1e5c36] px-4 py-1.5 text-[11px] font-bold tracking-wide shadow-md">
+                    1, 2 &amp; 3 BHK Villas
+                  </span>
+                </div>
+              </div>
+            </motion.div>
+
+            {/* Right Signature Stats Trio (5 cols) */}
+            <motion.div
+              initial={{ opacity: 0, y: 24 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 'some' }}
+              transition={{ duration: 0.65, delay: 0.1, ease: EASE_LUXURY }}
+              className="lg:col-span-5 rounded-3xl bg-white text-[#1b221e] shadow-[0_24px_60px_rgba(12,40,24,0.28)] border border-white/90 overflow-hidden flex flex-col divide-y divide-[#e6f2ea]"
+            >
+              {[
+                {
+                  icon: Trees,
+                  num: '5.19 Acres',
+                  label: 'Land Parcel',
+                  note: 'Expansive green community with podium gardens',
+                },
+                {
+                  icon: Grid2x2,
+                  num: '425 Units',
+                  label: 'Total Residences',
+                  note: '1, 2 & 3 BHK Villa Homes starting ₹41.99L*',
+                },
+                {
+                  icon: Layers,
+                  num: 'Up to 45*',
+                  label: 'Storeys · 9 Towers',
+                  note: 'Phase Layout featuring Wings A–D',
+                },
+              ].map((row) => {
+                const RowIcon = row.icon;
+                return (
+                  <div
+                    key={row.label}
+                    className="flex-1 p-5 sm:p-7 flex items-center gap-4 sm:gap-5 hover:bg-[#f3f8f4] transition-colors group"
                   >
-                    <div className="w-9 h-9 sm:w-11 sm:h-11 rounded-xl bg-[#e6f2ea] border border-[#c7dfd0] flex items-center justify-center text-[#1e5c36] group-hover:bg-[#1e5c36] group-hover:text-white group-hover:rotate-6 transition-all duration-300 mb-3 sm:mb-4">
-                      <Icon className="w-4.5 h-4.5 sm:w-5 sm:h-5" strokeWidth={1.7} />
+                    <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-[#e6f2ea] border border-[#c7dfd0] text-[#1e5c36] flex items-center justify-center shrink-0 group-hover:bg-[#1e5c36] group-hover:text-white transition-colors">
+                      <RowIcon className="w-5.5 h-5.5 sm:w-6 sm:h-6" strokeWidth={1.7} />
                     </div>
-                    <div className="text-[9.5px] sm:text-[11px] uppercase tracking-[0.14em] sm:tracking-[0.18em] text-[#2c824e] font-bold">
-                      {item.label}
+                    <div className="min-w-0">
+                      <div className="text-[10px] uppercase tracking-[0.18em] font-bold text-[#2c824e]">
+                        {row.label}
+                      </div>
+                      <div className="font-serif text-2xl sm:text-[1.9rem] font-bold text-[#1b221e] leading-tight mt-0.5 tabular-nums">
+                        {row.num}
+                      </div>
+                      <div className="text-[12.5px] text-[#4e5852] mt-0.5 leading-snug">
+                        {row.note}
+                      </div>
                     </div>
-                    <div className="mt-1 sm:mt-1.5 font-serif text-[16px] min-[400px]:text-[18px] sm:text-[22px] leading-snug text-[#1b221e] font-semibold break-words">
-                      {item.value}
-                    </div>
-                  </TiltCard>
-                </motion.div>
-              );
-            })}
+                  </div>
+                );
+              })}
+            </motion.div>
           </div>
-          <p className="mt-6 text-[11.5px] text-[#ffffff]/70">
+
+          {/* Row 2: Sleek White Architectural Specification Ledger */}
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 'some' }}
+            transition={{ duration: 0.6, delay: 0.16, ease: EASE_LUXURY }}
+            className="mt-5 sm:mt-6 rounded-3xl bg-white text-[#1b221e] border border-white/90 shadow-[0_20px_50px_rgba(12,40,24,0.24)] overflow-hidden"
+          >
+            <div className="grid grid-cols-2 lg:grid-cols-4 divide-y lg:divide-y-0 lg:divide-x divide-[#e6f2ea]">
+              {PROJECT_HIGHLIGHTS.filter((h) =>
+                ['RERA', 'Launch Date', 'Possession', 'Location'].includes(h.label)
+              ).map((item, idx) => {
+                const Icon = ICON_MAP[item.icon];
+                return (
+                  <div
+                    key={item.label}
+                    className={`p-5 sm:p-6 flex items-start gap-3.5 hover:bg-[#f3f8f4] transition-colors ${
+                      idx % 2 === 1 ? 'border-l border-[#e6f2ea] lg:border-l-0' : ''
+                    }`}
+                  >
+                    <div className="w-9 h-9 rounded-xl bg-[#e6f2ea] text-[#1e5c36] flex items-center justify-center shrink-0 mt-0.5">
+                      <Icon className="w-4.5 h-4.5" strokeWidth={1.8} />
+                    </div>
+                    <div className="min-w-0">
+                      <div className="text-[10px] uppercase tracking-[0.16em] text-[#2c824e] font-bold">
+                        {item.label}
+                      </div>
+                      <div className="font-serif text-[16px] sm:text-[19px] font-bold text-[#1b221e] leading-snug mt-0.5 break-all sm:break-normal">
+                        {item.value}
+                      </div>
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+          </motion.div>
+
+          <p className="mt-5 text-[11.5px] text-[#ffffff]/75">
             *Project elevations across phases include high-rise configurations up to 45 storeys as
             published; verify final tower-wise approvals on MahaRERA ({BRAND.reraNumber}).
           </p>
