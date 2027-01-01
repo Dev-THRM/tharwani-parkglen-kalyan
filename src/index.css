@@ -361,15 +361,6 @@ html[data-time-theme="night"] section.cream-pattern [class*="bg-[#0d2016]"]:not(
   background-color: #163624 !important;
 }
 
-@keyframes star-twinkle {
-  0%, 100% { opacity: 0.25; transform: scale(0.85); }
-  50% { opacity: 0.95; transform: scale(1.15); }
-}
-
-.animate-twinkle {
-  animation: star-twinkle 3.2s ease-in-out infinite;
-}
-
 @media (max-width: 767px) {
   .animate-float {
     animation: none;

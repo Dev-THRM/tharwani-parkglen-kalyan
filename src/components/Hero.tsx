@@ -1,5 +1,5 @@
 import { useRef } from 'react';
-import { AnimatePresence, motion, useScroll, useTransform } from 'framer-motion';
+import { motion, useScroll, useTransform } from 'framer-motion';
 import {
   ArrowDownRight,
   CalendarCheck,
@@ -28,19 +28,6 @@ interface HeroProps {
   timePref: TimeThemePref;
   onSelectTimePref: (pref: TimeThemePref) => void;
 }
-
-const NIGHT_STARS = [
-  { left: '12%', top: '14%', size: 2, delay: '0s' },
-  { left: '24%', top: '9%', size: 2.5, delay: '0.7s' },
-  { left: '38%', top: '18%', size: 1.5, delay: '1.2s' },
-  { left: '52%', top: '11%', size: 2, delay: '0.4s' },
-  { left: '64%', top: '22%', size: 2, delay: '1.8s' },
-  { left: '72%', top: '8%', size: 2.5, delay: '0.2s' },
-  { left: '84%', top: '16%', size: 1.5, delay: '1.4s' },
-  { left: '91%', top: '10%', size: 2, delay: '0.9s' },
-  { left: '46%', top: '28%', size: 1.5, delay: '2.1s' },
-  { left: '59%', top: '31%', size: 2, delay: '1.1s' },
-];
 
 const THEME_BUTTONS: { id: TimeOfDay; label: string; Icon: React.ElementType }[] = [
   { id: 'morning', label: 'Morning', Icon: Sunrise },
@@ -128,85 +115,18 @@ export function Hero({
         />
       </motion.div>
 
-      {/* Celestial Sky Layer: Morning Sun / Bright Day Sun / Sunset / Crescent Moon & Stars */}
-      <div className="pointer-events-none absolute inset-0 z-[1] overflow-hidden">
-        <AnimatePresence mode="wait">
-          {timeTheme === 'morning' && (
-            <motion.div
-              key="celestial-morning"
-              initial={{ opacity: 0, y: 40, scale: 0.9 }}
-              animate={{ opacity: 1, y: 0, scale: 1 }}
-              exit={{ opacity: 0, y: -20 }}
-              transition={{ duration: 0.85, ease: EASE_LUXURY }}
-              className="absolute right-[8%] sm:right-[14%] top-[22%] sm:top-[20%]"
-            >
-              <div className="w-44 h-44 sm:w-72 sm:h-72 rounded-full bg-radial from-[#ffdfa6]/80 via-[#ffc67a]/35 to-transparent blur-[14px]" />
-              <div className="w-16 h-16 sm:w-24 sm:h-24 rounded-full bg-gradient-to-b from-[#fff7dc] to-[#ffd28a] shadow-[0_0_55px_rgba(255,201,115,0.75)] absolute inset-0 m-auto" />
-            </motion.div>
-          )}
-
-          {timeTheme === 'day' && (
-            <motion.div
-              key="celestial-day"
-              initial={{ opacity: 0, y: -20, scale: 0.88 }}
-              animate={{ opacity: 1, y: 0, scale: 1 }}
-              exit={{ opacity: 0, scale: 0.9 }}
-              transition={{ duration: 0.85, ease: EASE_LUXURY }}
-              className="absolute right-[6%] sm:right-[12%] top-[12%] sm:top-[11%]"
-            >
-              <div className="w-48 h-48 sm:w-80 sm:h-80 rounded-full bg-radial from-[#ffffff]/90 via-[#fff2b8]/45 to-transparent blur-[16px]" />
-              <div className="w-16 h-16 sm:w-24 sm:h-24 rounded-full bg-gradient-to-b from-[#ffffff] to-[#ffe699] shadow-[0_0_65px_rgba(255,235,160,0.9)] absolute inset-0 m-auto" />
-            </motion.div>
-          )}
-
-          {timeTheme === 'evening' && (
-            <motion.div
-              key="celestial-evening"
-              initial={{ opacity: 0, y: 30, scale: 0.9 }}
-              animate={{ opacity: 1, y: 0, scale: 1 }}
-              exit={{ opacity: 0, y: 36 }}
-              transition={{ duration: 0.85, ease: EASE_LUXURY }}
-              className="absolute right-[8%] sm:right-[18%] top-[30%] sm:top-[28%]"
-            >
-              <div className="w-52 h-52 sm:w-80 sm:h-80 rounded-full bg-radial from-[#ff9f5a]/72 via-[#e25d36]/34 to-transparent blur-[18px]" />
-              <div className="w-16 h-16 sm:w-24 sm:h-24 rounded-full bg-gradient-to-b from-[#ffd48a] via-[#ff8b47] to-[#d94b2b] shadow-[0_0_65px_rgba(235,105,52,0.75)] absolute inset-0 m-auto" />
-            </motion.div>
-          )}
-
-          {timeTheme === 'night' && (
-            <motion.div
-              key="celestial-night"
-              initial={{ opacity: 0, y: -16 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0 }}
-              transition={{ duration: 0.9, ease: EASE_LUXURY }}
-              className="absolute inset-0"
-            >
-              {/* Soft crescent moon */}
-              <div className="absolute right-[8%] sm:right-[14%] top-[15%] sm:top-[14%]">
-                <div className="w-32 h-32 sm:w-52 sm:h-52 rounded-full bg-radial from-[#dceee2]/30 via-[#9ec4ad]/10 to-transparent blur-[14px]" />
-                <div className="w-14 h-14 sm:w-20 sm:h-20 rounded-full bg-[#eff7f2] shadow-[0_0_40px_rgba(220,238,226,0.6)] absolute inset-0 m-auto overflow-hidden">
-                  <div className="w-12 h-12 sm:w-16 sm:h-16 rounded-full bg-[#091810] absolute -top-2 -right-3" />
-                </div>
-              </div>
-              {/* Subtle twinkling stars */}
-              {NIGHT_STARS.map((st, idx) => (
-                <span
-                  key={idx}
-                  style={{
-                    left: st.left,
-                    top: st.top,
-                    width: st.size,
-                    height: st.size,
-                    animationDelay: st.delay,
-                  }}
-                  className="hidden sm:block absolute rounded-full bg-[#eaf6ef] animate-twinkle"
-                />
-              ))}
-            </motion.div>
-          )}
-        </AnimatePresence>
-      </div>
+      {/* Subtle atmospheric glow tint reflecting time of day (no sun/moon icons) */}
+      <div
+        className={`pointer-events-none absolute inset-0 z-[1] transition-opacity duration-700 ${
+          isNight
+            ? 'opacity-0'
+            : isEvening
+              ? 'opacity-100 bg-gradient-to-tr from-transparent via-[#ffbe85]/18 to-[#e06a38]/28'
+              : isMorning
+                ? 'opacity-100 bg-gradient-to-tr from-transparent via-[#ffe8c8]/18 to-[#ffd399]/24'
+                : 'opacity-100 bg-gradient-to-tr from-transparent via-[#ffffff]/14 to-[#dff0ff]/24'
+        }`}
+      />
 
       {/* Main Hero Copy */}
       <motion.div
