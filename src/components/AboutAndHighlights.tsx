@@ -224,16 +224,15 @@ export function AboutAndHighlights({ onEnquire }: AboutAndHighlightsProps) {
                   transition={{ duration: 0.45, delay: Math.min(idx * 0.035, 0.25), ease: EASE_LUXURY }}
                 >
                   <TiltCard
-                    dark
-                    className="group rounded-2xl border border-[#ffffff]/22 bg-[#267244]/75 backdrop-blur-sm p-4 sm:p-6 hover:border-[#d5ebdd] transition-all duration-300 shadow-lg"
+                    className="group rounded-2xl border border-white/90 bg-white p-4 sm:p-6 hover:border-[#c7dfd0] hover:-translate-y-1 transition-all duration-300 shadow-[0_14px_34px_rgba(21,66,39,0.22)]"
                   >
-                    <div className="w-9 h-9 sm:w-11 sm:h-11 rounded-xl bg-[#ffffff]/12 border border-[#d5ebdd]/40 flex items-center justify-center text-[#d5ebdd] group-hover:bg-[#d5ebdd] group-hover:text-[#154227] group-hover:rotate-6 transition-all duration-300 mb-3 sm:mb-4">
+                    <div className="w-9 h-9 sm:w-11 sm:h-11 rounded-xl bg-[#e6f2ea] border border-[#c7dfd0] flex items-center justify-center text-[#1e5c36] group-hover:bg-[#1e5c36] group-hover:text-white group-hover:rotate-6 transition-all duration-300 mb-3 sm:mb-4">
                       <Icon className="w-4.5 h-4.5 sm:w-5 sm:h-5" strokeWidth={1.7} />
                     </div>
-                    <div className="text-[9.5px] sm:text-[11px] uppercase tracking-[0.14em] sm:tracking-[0.18em] text-[#ffffff]/72 font-semibold">
+                    <div className="text-[9.5px] sm:text-[11px] uppercase tracking-[0.14em] sm:tracking-[0.18em] text-[#2c824e] font-bold">
                       {item.label}
                     </div>
-                    <div className="mt-1 sm:mt-1.5 font-serif text-[16px] min-[400px]:text-[18px] sm:text-[22px] leading-snug text-[#ffffff] font-semibold break-words">
+                    <div className="mt-1 sm:mt-1.5 font-serif text-[16px] min-[400px]:text-[18px] sm:text-[22px] leading-snug text-[#1b221e] font-semibold break-words">
                       {item.value}
                     </div>
                   </TiltCard>
