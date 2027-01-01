@@ -240,14 +240,14 @@ export default function App() {
   const openEnquire = (ctx: string) => setEnquiryContext(ctx);
   const openLightbox = (src: string, title: string) => setLightbox({ src, title });
 
-  // Auto-open enquiry popup every 10 seconds while closed (stops after visitor submits)
+  // Auto-open enquiry popup every 20 seconds while closed (stops after visitor submits)
   useEffect(() => {
     if (isAdminRoute || hasSubmittedEnquiry) return;
     if (enquiryContext !== null || lightbox !== null || legalKey !== null) return;
 
     const timerId = window.setTimeout(() => {
       setEnquiryContext('Enquire Now — Exclusive Launch Details');
-    }, 10_000);
+    }, 20_000);
 
     return () => window.clearTimeout(timerId);
   }, [isAdminRoute, hasSubmittedEnquiry, enquiryContext, lightbox, legalKey]);
