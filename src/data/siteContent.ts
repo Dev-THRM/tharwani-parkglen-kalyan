@@ -43,7 +43,7 @@ export const HERO_STATS = [
   { value: 5.19, decimals: 2, suffix: ' Acres', label: 'Lush Land Parcel' },
   { value: 425, decimals: 0, suffix: '', label: 'Total Units' },
   { value: 35, decimals: 0, suffix: '+', label: 'Curated Amenities' },
-  { value: 2031, decimals: 0, suffix: '', label: 'Possession · June', noComma: true },
+  { value: 4, decimals: 0, suffix: '', label: 'Luxury Towers', noComma: true },
 ];
 
 export const OVERVIEW_PARAGRAPHS = [

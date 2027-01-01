@@ -25,7 +25,7 @@ const MARQUEE_WORDS = [
   '35+ Legend Lifestyle Amenities',
   'Near Khadakpada, Kalyan West',
   'MahaRERA: PM1331012601760',
-  'Possession: June 2031',
+  '4 Luxury Towers',
   'Metro Line 5 · 10 Mins',
 ];
 
