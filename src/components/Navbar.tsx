@@ -146,8 +146,8 @@ export function Navbar({ onEnquire, onNavigate }: NavbarProps) {
           transition={{ duration: 0.5, delay: 0.15, ease: EASE_LUXURY }}
           className={`pointer-events-auto max-w-[1440px] mx-auto rounded-full px-3 sm:px-4 py-2 sm:py-2.5 flex items-center justify-between gap-3 transition-all duration-400 ${
             scrolled
-              ? 'bg-[#f4f8f5]/94 backdrop-blur-2xl border border-[#9ab8a6]/45 shadow-[0_14px_42px_rgba(8,21,14,0.14)]'
-              : 'bg-[#0b1b12]/62 backdrop-blur-xl border border-[#d9ebe0]/34 shadow-[0_12px_36px_rgba(0,0,0,0.28)]'
+              ? 'bg-[#f4f8f5]/96 backdrop-blur-2xl border border-[#9ab8a6]/65 shadow-[0_14px_42px_rgba(8,21,14,0.14)]'
+              : 'bg-[#ffffff]/90 backdrop-blur-xl border border-[#cfe0d5] shadow-[0_10px_30px_rgba(13,32,22,0.09)]'
           }`}
         >
           {/* Left Brand Emblem */}
@@ -160,8 +160,8 @@ export function Navbar({ onEnquire, onNavigate }: NavbarProps) {
               whileHover={{ scale: 1.03 }}
               className={`rounded-full px-2.5 sm:px-3.5 py-1.5 transition-all duration-300 border ${
                 scrolled
-                  ? 'bg-white border-[#cfe0d5]/80 shadow-sm'
-                  : 'bg-[#ffffff] border-[#d9ebe0]/50 shadow-md'
+                  ? 'bg-white border-[#cfe0d5]/90 shadow-sm'
+                  : 'bg-white border-[#cfe0d5] shadow-sm'
               }`}
             >
               <img
@@ -177,8 +177,8 @@ export function Navbar({ onEnquire, onNavigate }: NavbarProps) {
             aria-label="Primary navigation"
             className={`hidden xl:flex items-center gap-0.5 rounded-full p-1 border transition-colors duration-300 ${
               scrolled
-                ? 'bg-[#ffffff]/92 border-[#cfe0d5]/85'
-                : 'bg-[#08150e]/45 border-[#ffffff]/14'
+                ? 'bg-[#e8f1eb]/85 border-[#cfe0d5]'
+                : 'bg-[#f4f8f5]/95 border-[#cfe0d5]'
             }`}
           >
             {NAV_LINKS.map((link) => {
@@ -190,23 +190,15 @@ export function Navbar({ onEnquire, onNavigate }: NavbarProps) {
                   onClick={(e) => handleLinkClick(e, link.href)}
                   className={`relative px-3.5 py-2 rounded-full text-[12px] font-semibold uppercase tracking-[0.06em] whitespace-nowrap transition-colors duration-150 ${
                     isActive
-                      ? scrolled
-                        ? 'text-[#d9ebe0]'
-                        : 'text-[#0d2016]'
-                      : scrolled
-                        ? 'text-[#1b221e]/88 hover:text-[#0d2016]'
-                        : 'text-[#ffffff]/92 hover:text-[#d9ebe0]'
+                      ? 'text-[#ffffff]'
+                      : 'text-[#1b221e]/90 hover:text-[#0d2016]'
                   }`}
                 >
                   {isActive && (
                     <motion.span
                       layoutId="navActivePill"
                       transition={{ type: 'spring', stiffness: 240, damping: 28 }}
-                      className={`absolute inset-0 rounded-full ${
-                        scrolled
-                          ? 'bg-[#0d2016]'
-                          : 'bg-[#ffffff] border border-[#d4e4da]/30'
-                      }`}
+                      className="absolute inset-0 rounded-full bg-[#0d2016]"
                     />
                   )}
                   <span className="relative z-10">{link.label}</span>
@@ -219,17 +211,9 @@ export function Navbar({ onEnquire, onNavigate }: NavbarProps) {
           <div className="flex items-center gap-2 shrink-0">
             <a
               href={BRAND.phoneTel}
-              className={`hidden md:inline-flex items-center gap-2 rounded-full pl-2 pr-4 py-1.5 text-[13.5px] font-semibold tracking-wide transition-all duration-300 border ${
-                scrolled
-                  ? 'border-[#0d2016]/18 text-[#0d2016] bg-white hover:border-[#1d5e39] hover:text-[#1d5e39]'
-                  : 'border-[#d9ebe0]/40 text-[#ffffff] bg-[#143021]/65 hover:border-[#d9ebe0] hover:text-[#d9ebe0]'
-              }`}
+              className="hidden md:inline-flex items-center gap-2 rounded-full pl-2 pr-4 py-1.5 text-[13.5px] font-semibold tracking-wide transition-all duration-300 border border-[#0d2016]/20 text-[#0d2016] bg-white hover:border-[#1d5e39] hover:text-[#1d5e39]"
             >
-              <span
-                className={`w-7 h-7 rounded-full flex items-center justify-center ${
-                  scrolled ? 'bg-[#0d2016] text-[#d9ebe0]' : 'bg-[#d9ebe0] text-[#0d2016]'
-                }`}
-              >
+              <span className="w-7 h-7 rounded-full flex items-center justify-center bg-[#0d2016] text-[#ffffff]">
                 <Phone className="w-3.5 h-3.5" />
               </span>
               <span className="tabular-nums">7888179243</span>
@@ -238,7 +222,7 @@ export function Navbar({ onEnquire, onNavigate }: NavbarProps) {
             <MagneticWrap className="hidden sm:inline-block">
               <button
                 onClick={() => onEnquire('General Project Enquiry')}
-                className="btn-sheen inline-flex items-center gap-1.5 rounded-full px-5 py-2.5 text-[12.5px] font-bold uppercase tracking-[0.11em] bg-[#ffffff] hover:bg-[#e4efe8] text-[#0d2016] border border-[#d4e4da]/35 shadow-[0_4px_14px_rgba(0,0,0,0.22)] transition-all duration-300 cursor-pointer"
+                className="btn-sheen inline-flex items-center gap-1.5 rounded-full px-5 py-2.5 text-[12.5px] font-bold uppercase tracking-[0.11em] bg-[#0d2016] hover:bg-[#1a4d30] text-[#ffffff] border border-[#0d2016] shadow-[0_4px_14px_rgba(13,32,22,0.18)] transition-all duration-300 cursor-pointer"
               >
                 <span>Enquire</span>
                 <ArrowUpRight className="w-4 h-4" />
@@ -248,11 +232,7 @@ export function Navbar({ onEnquire, onNavigate }: NavbarProps) {
             <button
               onClick={() => setMobileOpen(true)}
               aria-label="Open menu"
-              className={`xl:hidden inline-flex items-center justify-center w-10 h-10 rounded-full border transition-colors cursor-pointer ${
-                scrolled
-                  ? 'border-[#0d2016]/20 text-[#0d2016] bg-white hover:bg-[#0d2016] hover:text-[#d9ebe0]'
-                  : 'border-[#d9ebe0]/45 text-[#d9ebe0] bg-[#08150e]/50 hover:bg-[#d9ebe0] hover:text-[#0d2016]'
-              }`}
+              className="xl:hidden inline-flex items-center justify-center w-10 h-10 rounded-full border border-[#0d2016]/22 text-[#0d2016] bg-white hover:bg-[#0d2016] hover:text-[#ffffff] transition-colors cursor-pointer"
             >
               <Menu className="w-5 h-5" />
             </button>
