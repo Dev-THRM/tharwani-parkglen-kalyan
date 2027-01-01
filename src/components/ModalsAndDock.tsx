@@ -82,33 +82,33 @@ export function EnquiryModal({ open, context, onClose, onSubmitted }: EnquiryMod
             exit={{ opacity: 0, scale: 0.95, y: 12 }}
             transition={{ duration: 0.34, ease: EASE_LUXURY }}
             data-lenis-prevent
-            className="relative w-full max-w-md max-h-[92svh] overflow-y-auto rounded-2xl sm:rounded-3xl bg-[#f7faf7] text-[#1b221e] p-5 sm:p-8 shadow-2xl border-2 border-[#d5ebdd]/60"
+            className="relative w-full max-w-md max-h-[92svh] overflow-y-auto rounded-2xl sm:rounded-3xl bg-white text-[#111111] p-5 sm:p-8 shadow-2xl border border-black/10"
           >
             <button
               onClick={onClose}
               aria-label="Close modal"
-              className="absolute top-4 right-4 w-9 h-9 rounded-full border border-[#c7dfd0] bg-white flex items-center justify-center text-[#4e5852] hover:bg-[#2f6f46] hover:text-[#ffffff] transition-colors cursor-pointer"
+              className="absolute top-4 right-4 w-9 h-9 rounded-full border border-black/15 bg-white flex items-center justify-center text-[#111111] hover:bg-[#111111] hover:text-white transition-colors cursor-pointer"
             >
               <X className="w-4 h-4" />
             </button>
 
-            <div className="text-[10.5px] font-bold uppercase tracking-[0.22em] text-[#327a4d] mb-1">
+            <div className="text-[10.5px] font-bold uppercase tracking-[0.22em] text-[#111111] mb-1">
               Tharwani Parkglen Kalyan
             </div>
-            <h3 className="font-serif text-[26px] font-bold leading-tight text-[#2f6f46] pr-6">
+            <h3 className="font-serif text-[26px] font-bold leading-tight text-[#111111] pr-6">
               {context || 'Enquire Now'}
             </h3>
 
             {done ? (
-              <div className="mt-6 rounded-2xl bg-white border border-[#2f6f46]/20 p-6 text-center">
-                <CheckCircle2 className="w-11 h-11 text-[#2f6f46] mx-auto mb-3" />
-                <p className="font-serif text-2xl font-bold text-[#2f6f46]">Request Received</p>
-                <p className="mt-1.5 text-[13px] text-[#4e5852] leading-relaxed">
+              <div className="mt-6 rounded-2xl bg-[#f8f8f8] border border-black/10 p-6 text-center">
+                <CheckCircle2 className="w-11 h-11 text-[#111111] mx-auto mb-3" />
+                <p className="font-serif text-2xl font-bold text-[#111111]">Request Received</p>
+                <p className="mt-1.5 text-[13px] text-[#333333] leading-relaxed">
                   Our sales desk will share the requested details on <strong>{mobile}</strong>{' '}
                   shortly.
                 </p>
                 {!emailConfigured && (
-                  <p className="mt-2 text-[11px] text-[#327a4d] bg-[#ffffff] border border-[#d5ebdd]/40 rounded-lg px-3 py-1.5">
+                  <p className="mt-2 text-[11px] text-[#111111] bg-white border border-black/15 rounded-lg px-3 py-1.5">
                     Demo mode: add <code>VITE_WEB3FORMS_ACCESS_KEY</code> in <code>.env</code> for
                     live email delivery.
                   </p>
@@ -119,7 +119,7 @@ export function EnquiryModal({ open, context, onClose, onSubmitted }: EnquiryMod
                   )}`}
                   target="_blank"
                   rel="noreferrer"
-                  className="mt-5 inline-flex items-center justify-center gap-2 rounded-full bg-[#2f6f46] text-[#ffffff] px-6 py-3 text-xs font-bold uppercase tracking-[0.12em]"
+                  className="mt-5 inline-flex items-center justify-center gap-2 rounded-full bg-[#111111] hover:bg-[#2a2a2a] text-white px-6 py-3 text-xs font-bold uppercase tracking-[0.12em] transition-colors"
                 >
                   <MessageCircle className="w-4 h-4" />
                   Connect on WhatsApp
@@ -147,7 +147,7 @@ export function EnquiryModal({ open, context, onClose, onSubmitted }: EnquiryMod
                   value={fullName}
                   onChange={(e) => setFullName(e.target.value)}
                   placeholder="Full Name *"
-                  className="w-full rounded-xl border-2 border-[#c7dfd0] bg-white px-4 py-3 text-base sm:text-sm focus:outline-none focus:border-[#2f6f46]"
+                  className="w-full rounded-xl border-2 border-black/15 bg-white text-[#111111] placeholder:text-[#555555] px-4 py-3 text-base sm:text-sm focus:outline-none focus:border-[#111111]"
                 />
                 <input
                   id="modal-phone"
@@ -159,7 +159,7 @@ export function EnquiryModal({ open, context, onClose, onSubmitted }: EnquiryMod
                   value={mobile}
                   onChange={(e) => setMobile(e.target.value)}
                   placeholder="Mobile Number *"
-                  className="w-full rounded-xl border-2 border-[#c7dfd0] bg-white px-4 py-3 text-base sm:text-sm focus:outline-none focus:border-[#2f6f46]"
+                  className="w-full rounded-xl border-2 border-black/15 bg-white text-[#111111] placeholder:text-[#555555] px-4 py-3 text-base sm:text-sm focus:outline-none focus:border-[#111111]"
                 />
                 <input
                   id="modal-email"
@@ -170,7 +170,7 @@ export function EnquiryModal({ open, context, onClose, onSubmitted }: EnquiryMod
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="Email Address (Optional)"
-                  className="w-full rounded-xl border-2 border-[#c7dfd0] bg-white px-4 py-3 text-base sm:text-sm focus:outline-none focus:border-[#2f6f46]"
+                  className="w-full rounded-xl border-2 border-black/15 bg-white text-[#111111] placeholder:text-[#555555] px-4 py-3 text-base sm:text-sm focus:outline-none focus:border-[#111111]"
                 />
                 {error && (
                   <p className="text-[12px] text-red-700 bg-red-50 border border-red-200 rounded-lg px-3 py-2">
@@ -180,14 +180,14 @@ export function EnquiryModal({ open, context, onClose, onSubmitted }: EnquiryMod
                 <button
                   type="submit"
                   disabled={submitting}
-                  className="btn-sheen w-full inline-flex items-center justify-center gap-2 rounded-full bg-[#2f6f46] hover:bg-[#3e8a59] text-white border border-[#2f6f46] py-3.5 text-xs font-bold uppercase tracking-[0.14em] shadow-[0_6px_18px_rgba(0,0,0,0.12)] cursor-pointer mt-2 disabled:opacity-70 disabled:cursor-not-allowed"
+                  className="btn-sheen w-full inline-flex items-center justify-center gap-2 rounded-full bg-[#111111] hover:bg-[#2a2a2a] text-white border border-[#111111] py-3.5 text-xs font-bold uppercase tracking-[0.14em] cursor-pointer mt-2 transition-colors disabled:opacity-70 disabled:cursor-not-allowed"
                 >
                   {submitting && <Loader2 className="w-4 h-4 animate-spin" />}
                   {submitting ? 'Sending...' : 'Request Instant Details'}
                 </button>
-                <p className="text-center text-[11px] text-[#4e5852]">
+                <p className="text-center text-[11px] text-[#333333]">
                   For Site Visit, Appointment Compulsory ·{' '}
-                  <a href={BRAND.phoneTel} className="font-bold text-[#2f6f46]">
+                  <a href={BRAND.phoneTel} className="font-bold text-[#111111]">
                     {BRAND.phoneDisplay}
                   </a>
                 </p>
