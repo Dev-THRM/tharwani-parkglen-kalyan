@@ -300,7 +300,7 @@ export function AdminBlogStudio({ onExit }: AdminBlogStudioProps) {
 
   if (authChecking) {
     return (
-      <div className="min-h-screen bg-[#143d25] text-[#d5ebdd] flex items-center justify-center">
+      <div className="min-h-screen bg-[#1e5c36] text-[#d5ebdd] flex items-center justify-center">
         <Loader2 className="w-7 h-7 animate-spin" />
       </div>
     );
@@ -309,7 +309,7 @@ export function AdminBlogStudio({ onExit }: AdminBlogStudioProps) {
   // Real Supabase Email + Password Login
   if (!authedEmail) {
     return (
-      <div className="min-h-screen bg-[#143d25] text-[#ffffff] flex flex-col items-center justify-center px-5 py-12 relative overflow-hidden">
+      <div className="min-h-screen bg-[#1e5c36] text-[#ffffff] flex flex-col items-center justify-center px-5 py-12 relative overflow-hidden">
         <div className="pointer-events-none absolute -top-32 -right-32 w-[420px] h-[420px] rounded-full bg-[#ffffff]/12 blur-[120px]" />
 
         <motion.div
@@ -320,7 +320,7 @@ export function AdminBlogStudio({ onExit }: AdminBlogStudioProps) {
         >
           <div className="flex items-center justify-between mb-8">
             <img src={BRAND.logo} alt="Tharwani Parkglen" className="h-8 w-auto" />
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-[#143d25] text-[#d5ebdd] px-3 py-1 text-[10px] font-bold uppercase tracking-[0.2em]">
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-[#1e5c36] text-[#d5ebdd] px-3 py-1 text-[10px] font-bold uppercase tracking-[0.2em]">
               <Lock className="w-3 h-3" />
               Admin
             </span>
@@ -328,7 +328,7 @@ export function AdminBlogStudio({ onExit }: AdminBlogStudioProps) {
 
           <form onSubmit={handleLogin} className="space-y-4">
             <div>
-              <label className="block text-[11px] uppercase tracking-[0.16em] font-bold text-[#143d25] mb-1.5">
+              <label className="block text-[11px] uppercase tracking-[0.16em] font-bold text-[#1e5c36] mb-1.5">
                 Admin Email
               </label>
               <input
@@ -338,12 +338,12 @@ export function AdminBlogStudio({ onExit }: AdminBlogStudioProps) {
                 value={emailInput}
                 onChange={(e) => setEmailInput(e.target.value)}
                 placeholder="admin@parkglenkalyan.com"
-                className="w-full rounded-xl border-2 border-[#c7dfd0] bg-white px-4 py-3.5 text-base sm:text-sm focus:outline-none focus:border-[#143d25]"
+                className="w-full rounded-xl border-2 border-[#c7dfd0] bg-white px-4 py-3.5 text-base sm:text-sm focus:outline-none focus:border-[#1e5c36]"
               />
             </div>
 
             <div>
-              <label className="block text-[11px] uppercase tracking-[0.16em] font-bold text-[#143d25] mb-1.5">
+              <label className="block text-[11px] uppercase tracking-[0.16em] font-bold text-[#1e5c36] mb-1.5">
                 Password
               </label>
               <div className="relative">
@@ -353,13 +353,13 @@ export function AdminBlogStudio({ onExit }: AdminBlogStudioProps) {
                   value={passInput}
                   onChange={(e) => setPassInput(e.target.value)}
                   placeholder="Enter password"
-                  className="w-full rounded-xl border-2 border-[#c7dfd0] bg-white pl-4 pr-12 py-3.5 text-base sm:text-sm focus:outline-none focus:border-[#143d25]"
+                  className="w-full rounded-xl border-2 border-[#c7dfd0] bg-white pl-4 pr-12 py-3.5 text-base sm:text-sm focus:outline-none focus:border-[#1e5c36]"
                 />
                 <button
                   type="button"
                   onClick={() => setShowPass((v) => !v)}
                   aria-label={showPass ? 'Hide password' : 'Show password'}
-                  className="absolute right-3 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full flex items-center justify-center text-[#5b635d] hover:text-[#143d25] hover:bg-[#ffffff] transition-colors cursor-pointer"
+                  className="absolute right-3 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full flex items-center justify-center text-[#5b635d] hover:text-[#1e5c36] hover:bg-[#ffffff] transition-colors cursor-pointer"
                 >
                   {showPass ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
                 </button>
@@ -375,7 +375,7 @@ export function AdminBlogStudio({ onExit }: AdminBlogStudioProps) {
             <button
               type="submit"
               disabled={signingIn}
-              className="btn-sheen w-full inline-flex items-center justify-center gap-2 rounded-full bg-[#143d25] hover:bg-[#1f5c39] text-white border border-[#143d25] py-3.5 text-xs font-bold uppercase tracking-[0.15em] transition-colors cursor-pointer disabled:opacity-70"
+              className="btn-sheen w-full inline-flex items-center justify-center gap-2 rounded-full bg-[#1e5c36] hover:bg-[#297a49] text-white border border-[#1e5c36] py-3.5 text-xs font-bold uppercase tracking-[0.15em] transition-colors cursor-pointer disabled:opacity-70"
             >
               {signingIn && <Loader2 className="w-4 h-4 animate-spin" />}
               {signingIn ? 'Signing In...' : 'Sign In'}
@@ -385,7 +385,7 @@ export function AdminBlogStudio({ onExit }: AdminBlogStudioProps) {
           <button
             type="button"
             onClick={onExit}
-            className="mt-6 w-full inline-flex items-center justify-center gap-2 text-xs font-bold text-[#143d25] hover:text-[#236b3e] transition-colors cursor-pointer"
+            className="mt-6 w-full inline-flex items-center justify-center gap-2 text-xs font-bold text-[#1e5c36] hover:text-[#2c824e] transition-colors cursor-pointer"
           >
             <ArrowLeft className="w-3.5 h-3.5" />
             Back to Website
@@ -398,7 +398,7 @@ export function AdminBlogStudio({ onExit }: AdminBlogStudioProps) {
   return (
     <div className="min-h-screen bg-[#ffffff] text-[#1b221e]">
       {/* Top Studio Header */}
-      <header className="sticky top-0 z-40 bg-[#143d25] text-[#ffffff] border-b border-[#d5ebdd]/30">
+      <header className="sticky top-0 z-40 bg-[#1e5c36] text-[#ffffff] border-b border-[#d5ebdd]/30">
         <div className="max-w-[1400px] mx-auto px-5 sm:px-8 py-3.5 flex items-center justify-between gap-4">
           <div className="flex items-center gap-4">
             <div className="bg-[#ffffff] rounded-full px-3 py-1.5">
@@ -424,7 +424,7 @@ export function AdminBlogStudio({ onExit }: AdminBlogStudioProps) {
             <button
               type="button"
               onClick={handleLogout}
-              className="inline-flex items-center gap-1.5 rounded-full bg-[#1b4f31] border border-[#d5ebdd]/35 px-4 py-2 text-xs font-semibold text-[#d5ebdd] hover:bg-[#ffffff] hover:text-[#143d25] transition-colors cursor-pointer"
+              className="inline-flex items-center gap-1.5 rounded-full bg-[#267244] border border-[#d5ebdd]/35 px-4 py-2 text-xs font-semibold text-[#d5ebdd] hover:bg-[#ffffff] hover:text-[#1e5c36] transition-colors cursor-pointer"
             >
               <LogOut className="w-3.5 h-3.5" />
               <span className="hidden sm:inline">Sign Out</span>
@@ -437,10 +437,10 @@ export function AdminBlogStudio({ onExit }: AdminBlogStudioProps) {
         {/* Heading + Primary CTA */}
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
           <div>
-            <p className="text-[11px] font-bold uppercase tracking-[0.22em] text-[#236b3e]">
+            <p className="text-[11px] font-bold uppercase tracking-[0.22em] text-[#2c824e]">
               Live Database · Supabase
             </p>
-            <h1 className="font-serif text-3xl sm:text-4xl font-bold text-[#143d25] mt-1">
+            <h1 className="font-serif text-3xl sm:text-4xl font-bold text-[#1e5c36] mt-1">
               Manage Blog Articles
             </h1>
             <p className="text-[13.5px] text-[#4e5852] mt-1">
@@ -452,7 +452,7 @@ export function AdminBlogStudio({ onExit }: AdminBlogStudioProps) {
             <button
               type="button"
               onClick={loadPosts}
-              className="inline-flex items-center gap-1.5 rounded-full border border-[#c7dfd0] bg-white px-4 py-2.5 text-xs font-semibold text-[#4e5852] hover:border-[#143d25] hover:text-[#143d25] transition-colors cursor-pointer"
+              className="inline-flex items-center gap-1.5 rounded-full border border-[#c7dfd0] bg-white px-4 py-2.5 text-xs font-semibold text-[#4e5852] hover:border-[#1e5c36] hover:text-[#1e5c36] transition-colors cursor-pointer"
             >
               <RefreshCw className={`w-3.5 h-3.5 ${loadingPosts ? 'animate-spin' : ''}`} />
               Refresh
@@ -460,7 +460,7 @@ export function AdminBlogStudio({ onExit }: AdminBlogStudioProps) {
             <button
               type="button"
               onClick={openNew}
-              className="btn-sheen inline-flex items-center gap-2 rounded-full bg-[#143d25] hover:bg-[#1f5c39] text-white border border-[#143d25] px-6 py-3 text-xs font-bold uppercase tracking-[0.13em] shadow-[0_6px_16px_rgba(0,0,0,0.12)] cursor-pointer"
+              className="btn-sheen inline-flex items-center gap-2 rounded-full bg-[#1e5c36] hover:bg-[#297a49] text-white border border-[#1e5c36] px-6 py-3 text-xs font-bold uppercase tracking-[0.13em] shadow-[0_6px_16px_rgba(0,0,0,0.12)] cursor-pointer"
             >
               <Plus className="w-4 h-4" />
               Write New Blog
@@ -478,9 +478,9 @@ export function AdminBlogStudio({ onExit }: AdminBlogStudioProps) {
         {/* Stats Strip */}
         <div className="grid grid-cols-3 gap-2.5 sm:gap-4 mb-8">
           {[
-            { label: 'Total Articles', value: stats.total, accent: 'text-[#143d25]' },
+            { label: 'Total Articles', value: stats.total, accent: 'text-[#1e5c36]' },
             { label: 'Published Live', value: stats.published, accent: 'text-[#1e5c2b]' },
-            { label: 'Saved Drafts', value: stats.drafts, accent: 'text-[#236b3e]' },
+            { label: 'Saved Drafts', value: stats.drafts, accent: 'text-[#2c824e]' },
           ].map((st) => (
             <div
               key={st.label}
@@ -505,7 +505,7 @@ export function AdminBlogStudio({ onExit }: AdminBlogStudioProps) {
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               placeholder="Search title, category, or excerpt..."
-              className="w-full rounded-full border border-[#c7dfd0] bg-white pl-10 pr-4 py-2.5 text-sm focus:outline-none focus:border-[#143d25]"
+              className="w-full rounded-full border border-[#c7dfd0] bg-white pl-10 pr-4 py-2.5 text-sm focus:outline-none focus:border-[#1e5c36]"
             />
           </div>
 
@@ -517,8 +517,8 @@ export function AdminBlogStudio({ onExit }: AdminBlogStudioProps) {
                 onClick={() => setFilter(tab)}
                 className={`px-4 py-2 rounded-full text-xs font-bold uppercase tracking-[0.1em] transition-colors cursor-pointer ${
                   filter === tab
-                    ? 'bg-[#143d25] text-[#d5ebdd]'
-                    : 'bg-white text-[#4e5852] border border-[#c7dfd0] hover:border-[#143d25]/40'
+                    ? 'bg-[#1e5c36] text-[#d5ebdd]'
+                    : 'bg-white text-[#4e5852] border border-[#c7dfd0] hover:border-[#1e5c36]/40'
                 }`}
               >
                 {tab}
@@ -530,13 +530,13 @@ export function AdminBlogStudio({ onExit }: AdminBlogStudioProps) {
         {/* Blog List Cards */}
         {loadingPosts ? (
           <div className="rounded-3xl bg-white border border-[#c7dfd0] p-12 text-center text-[#5b635d]">
-            <Loader2 className="w-7 h-7 animate-spin mx-auto mb-2 text-[#143d25]" />
+            <Loader2 className="w-7 h-7 animate-spin mx-auto mb-2 text-[#1e5c36]" />
             Loading articles...
           </div>
         ) : filteredPosts.length === 0 ? (
           <div className="rounded-3xl bg-white border border-[#c7dfd0] p-12 text-center">
-            <FileText className="w-10 h-10 text-[#236b3e] mx-auto mb-3" />
-            <h3 className="font-serif text-xl font-bold text-[#143d25]">No matching blogs</h3>
+            <FileText className="w-10 h-10 text-[#2c824e] mx-auto mb-3" />
+            <h3 className="font-serif text-xl font-bold text-[#1e5c36]">No matching blogs</h3>
             <p className="text-sm text-[#5b635d] mt-1">
               Click “Write New Blog” to publish your first article.
             </p>
@@ -554,7 +554,7 @@ export function AdminBlogStudio({ onExit }: AdminBlogStudioProps) {
                 <img
                   src={post.image}
                   alt={post.title}
-                  className="w-full md:w-44 aspect-[16/10] rounded-xl object-cover shrink-0 bg-[#143d25]"
+                  className="w-full md:w-44 aspect-[16/10] rounded-xl object-cover shrink-0 bg-[#1e5c36]"
                 />
 
                 <div className="flex-1 min-w-0">
@@ -563,30 +563,30 @@ export function AdminBlogStudio({ onExit }: AdminBlogStudioProps) {
                       className={`inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-[0.14em] ${
                         post.status === 'published'
                           ? 'bg-[#e6f3e8] text-[#1a5624] border border-[#b9dec0]'
-                          : 'bg-[#edf3ef] text-[#236b3e] border border-[#c5d9cc]'
+                          : 'bg-[#edf3ef] text-[#2c824e] border border-[#c5d9cc]'
                       }`}
                     >
                       <span
                         className={`w-1.5 h-1.5 rounded-full ${
-                          post.status === 'published' ? 'bg-[#1a5624]' : 'bg-[#236b3e]'
+                          post.status === 'published' ? 'bg-[#1a5624]' : 'bg-[#2c824e]'
                         }`}
                       />
                       {post.status}
                     </span>
-                    <span className="rounded-full bg-[#ffffff] text-[#143d25] px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-[0.12em]">
+                    <span className="rounded-full bg-[#ffffff] text-[#1e5c36] px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-[0.12em]">
                       {post.category}
                     </span>
                     <span className="text-[11.5px] text-[#5b635d] inline-flex items-center gap-1">
-                      <Calendar className="w-3 h-3 text-[#236b3e]" />
+                      <Calendar className="w-3 h-3 text-[#2c824e]" />
                       {post.date}
                     </span>
                     <span className="text-[11.5px] text-[#5b635d] inline-flex items-center gap-1">
-                      <Clock className="w-3 h-3 text-[#236b3e]" />
+                      <Clock className="w-3 h-3 text-[#2c824e]" />
                       {post.readTime}
                     </span>
                   </div>
 
-                  <h3 className="font-serif text-[18px] sm:text-[19px] font-bold text-[#143d25] leading-snug break-words sm:truncate">
+                  <h3 className="font-serif text-[18px] sm:text-[19px] font-bold text-[#1e5c36] leading-snug break-words sm:truncate">
                     {post.title}
                   </h3>
                   <p className="text-[13px] text-[#4e5852] line-clamp-2 mt-1">{post.excerpt}</p>
@@ -596,14 +596,14 @@ export function AdminBlogStudio({ onExit }: AdminBlogStudioProps) {
                   <button
                     type="button"
                     onClick={() => handleToggleStatus(post)}
-                    className="rounded-full border border-[#c7dfd0] bg-[#f3f8f4] px-3.5 py-2 text-[11.5px] font-bold text-[#143d25] hover:border-[#143d25] transition-colors cursor-pointer"
+                    className="rounded-full border border-[#c7dfd0] bg-[#f3f8f4] px-3.5 py-2 text-[11.5px] font-bold text-[#1e5c36] hover:border-[#1e5c36] transition-colors cursor-pointer"
                   >
                     {post.status === 'published' ? 'Unpublish' : 'Publish'}
                   </button>
                   <button
                     type="button"
                     onClick={() => openEdit(post)}
-                    className="inline-flex items-center gap-1.5 rounded-full bg-[#143d25] text-[#d5ebdd] px-4 py-2 text-[11.5px] font-bold hover:bg-[#1b4f31] transition-colors cursor-pointer"
+                    className="inline-flex items-center gap-1.5 rounded-full bg-[#1e5c36] text-[#d5ebdd] px-4 py-2 text-[11.5px] font-bold hover:bg-[#267244] transition-colors cursor-pointer"
                   >
                     <Edit3 className="w-3.5 h-3.5" />
                     Edit
@@ -642,7 +642,7 @@ export function AdminBlogStudio({ onExit }: AdminBlogStudioProps) {
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
               onClick={() => setEditing(null)}
-              className="absolute inset-0 bg-[#0e2b1a]/75 backdrop-blur-sm"
+              className="absolute inset-0 bg-[#154227]/75 backdrop-blur-sm"
             />
             <motion.div
               initial={{ x: '100%' }}
@@ -653,7 +653,7 @@ export function AdminBlogStudio({ onExit }: AdminBlogStudioProps) {
               className="relative w-full max-w-4xl bg-[#f3f8f4] h-full flex flex-col shadow-2xl border-l-2 border-[#d5ebdd]/40"
             >
               {/* Editor Top Bar */}
-              <div className="px-3.5 sm:px-6 py-3 sm:py-4 bg-[#143d25] text-[#ffffff] flex items-center justify-between gap-2.5 sm:gap-4 shrink-0">
+              <div className="px-3.5 sm:px-6 py-3 sm:py-4 bg-[#1e5c36] text-[#ffffff] flex items-center justify-between gap-2.5 sm:gap-4 shrink-0">
                 <div className="flex items-center gap-2.5 sm:gap-3 min-w-0 flex-1">
                   <button
                     type="button"
@@ -673,13 +673,13 @@ export function AdminBlogStudio({ onExit }: AdminBlogStudioProps) {
                 </div>
 
                 {/* Write / Preview Tabs */}
-                <div className="flex items-center gap-1 rounded-full bg-[#1b4f31] p-1 border border-[#ffffff]/15 shrink-0">
+                <div className="flex items-center gap-1 rounded-full bg-[#267244] p-1 border border-[#ffffff]/15 shrink-0">
                   <button
                     type="button"
                     onClick={() => setEditorTab('write')}
                     className={`px-2.5 sm:px-3.5 py-1.5 rounded-full text-[11px] sm:text-xs font-bold transition-colors cursor-pointer flex items-center gap-1 sm:gap-1.5 ${
                       editorTab === 'write'
-                        ? 'bg-[#ffffff] text-[#143d25]'
+                        ? 'bg-[#ffffff] text-[#1e5c36]'
                         : 'text-[#ffffff]/80 hover:text-[#d5ebdd]'
                     }`}
                   >
@@ -691,7 +691,7 @@ export function AdminBlogStudio({ onExit }: AdminBlogStudioProps) {
                     onClick={() => setEditorTab('preview')}
                     className={`px-2.5 sm:px-3.5 py-1.5 rounded-full text-[11px] sm:text-xs font-bold transition-colors cursor-pointer flex items-center gap-1 sm:gap-1.5 ${
                       editorTab === 'preview'
-                        ? 'bg-[#ffffff] text-[#143d25]'
+                        ? 'bg-[#ffffff] text-[#1e5c36]'
                         : 'text-[#ffffff]/80 hover:text-[#d5ebdd]'
                     }`}
                   >
@@ -707,7 +707,7 @@ export function AdminBlogStudio({ onExit }: AdminBlogStudioProps) {
                   <>
                     <div className="grid sm:grid-cols-2 gap-4">
                       <div className="sm:col-span-2">
-                        <label className="block text-[11px] uppercase tracking-[0.16em] font-bold text-[#143d25] mb-1.5">
+                        <label className="block text-[11px] uppercase tracking-[0.16em] font-bold text-[#1e5c36] mb-1.5">
                           Blog Title *
                         </label>
                         <input
@@ -718,12 +718,12 @@ export function AdminBlogStudio({ onExit }: AdminBlogStudioProps) {
                             setEditing({ ...editing, title, slug: slugify(title) });
                           }}
                           placeholder="e.g. Top 5 Reasons Families Prefer Khadakpada, Kalyan West"
-                          className="w-full rounded-xl border-2 border-[#c7dfd0] bg-white px-4 py-3 text-[15px] font-semibold focus:outline-none focus:border-[#143d25]"
+                          className="w-full rounded-xl border-2 border-[#c7dfd0] bg-white px-4 py-3 text-[15px] font-semibold focus:outline-none focus:border-[#1e5c36]"
                         />
                       </div>
 
                       <div>
-                        <label className="block text-[11px] uppercase tracking-[0.16em] font-bold text-[#143d25] mb-1.5">
+                        <label className="block text-[11px] uppercase tracking-[0.16em] font-bold text-[#1e5c36] mb-1.5">
                           URL Slug
                         </label>
                         <input
@@ -731,19 +731,19 @@ export function AdminBlogStudio({ onExit }: AdminBlogStudioProps) {
                           value={editing.slug}
                           onChange={(e) => setEditing({ ...editing, slug: slugify(e.target.value) })}
                           placeholder="auto-generated-from-title"
-                          className="w-full rounded-xl border border-[#c7dfd0] bg-white px-4 py-2.5 text-sm font-mono focus:outline-none focus:border-[#143d25]"
+                          className="w-full rounded-xl border border-[#c7dfd0] bg-white px-4 py-2.5 text-sm font-mono focus:outline-none focus:border-[#1e5c36]"
                         />
                       </div>
 
                       <div className="grid grid-cols-2 gap-3">
                         <div>
-                          <label className="block text-[11px] uppercase tracking-[0.16em] font-bold text-[#143d25] mb-1.5">
+                          <label className="block text-[11px] uppercase tracking-[0.16em] font-bold text-[#1e5c36] mb-1.5">
                             Category
                           </label>
                           <select
                             value={editing.category}
                             onChange={(e) => setEditing({ ...editing, category: e.target.value })}
-                            className="w-full rounded-xl border border-[#c7dfd0] bg-white px-3 py-2.5 text-sm focus:outline-none focus:border-[#143d25]"
+                            className="w-full rounded-xl border border-[#c7dfd0] bg-white px-3 py-2.5 text-sm focus:outline-none focus:border-[#1e5c36]"
                           >
                             {BLOG_CATEGORIES.map((c) => (
                               <option key={c} value={c}>
@@ -753,14 +753,14 @@ export function AdminBlogStudio({ onExit }: AdminBlogStudioProps) {
                           </select>
                         </div>
                         <div>
-                          <label className="block text-[11px] uppercase tracking-[0.16em] font-bold text-[#143d25] mb-1.5">
+                          <label className="block text-[11px] uppercase tracking-[0.16em] font-bold text-[#1e5c36] mb-1.5">
                             Date
                           </label>
                           <input
                             type="text"
                             value={editing.date}
                             onChange={(e) => setEditing({ ...editing, date: e.target.value })}
-                            className="w-full rounded-xl border border-[#c7dfd0] bg-white px-3 py-2.5 text-sm focus:outline-none focus:border-[#143d25]"
+                            className="w-full rounded-xl border border-[#c7dfd0] bg-white px-3 py-2.5 text-sm focus:outline-none focus:border-[#1e5c36]"
                           />
                         </div>
                       </div>
@@ -768,11 +768,11 @@ export function AdminBlogStudio({ onExit }: AdminBlogStudioProps) {
 
                     {/* Cover Image Picker */}
                     <div className="rounded-2xl bg-white border border-[#c7dfd0] p-5">
-                      <label className="block text-[11px] uppercase tracking-[0.16em] font-bold text-[#143d25] mb-3">
+                      <label className="block text-[11px] uppercase tracking-[0.16em] font-bold text-[#1e5c36] mb-3">
                         Cover Image
                       </label>
                       <div className="grid sm:grid-cols-12 gap-4 items-start">
-                        <div className="sm:col-span-5 aspect-[16/10] rounded-xl overflow-hidden bg-[#143d25] border border-[#c7dfd0]">
+                        <div className="sm:col-span-5 aspect-[16/10] rounded-xl overflow-hidden bg-[#1e5c36] border border-[#c7dfd0]">
                           <img
                             src={editing.image}
                             alt="Cover preview"
@@ -781,7 +781,7 @@ export function AdminBlogStudio({ onExit }: AdminBlogStudioProps) {
                         </div>
                         <div className="sm:col-span-7 space-y-3">
                           <div className="flex flex-wrap gap-2">
-                            <label className="inline-flex items-center gap-1.5 rounded-full bg-[#143d25] text-[#d5ebdd] px-4 py-2 text-xs font-bold cursor-pointer hover:bg-[#1b4f31]">
+                            <label className="inline-flex items-center gap-1.5 rounded-full bg-[#1e5c36] text-[#d5ebdd] px-4 py-2 text-xs font-bold cursor-pointer hover:bg-[#267244]">
                               {uploadingImage ? (
                                 <Loader2 className="w-3.5 h-3.5 animate-spin" />
                               ) : (
@@ -801,7 +801,7 @@ export function AdminBlogStudio({ onExit }: AdminBlogStudioProps) {
                               value={editing.image}
                               onChange={(e) => setEditing({ ...editing, image: e.target.value })}
                               placeholder="Or paste image URL..."
-                              className="flex-1 min-w-[180px] rounded-full border border-[#c7dfd0] bg-[#f3f8f4] px-4 py-1.5 text-xs focus:outline-none focus:border-[#143d25]"
+                              className="flex-1 min-w-[180px] rounded-full border border-[#c7dfd0] bg-[#f3f8f4] px-4 py-1.5 text-xs focus:outline-none focus:border-[#1e5c36]"
                             />
                           </div>
                           <div>
@@ -816,8 +816,8 @@ export function AdminBlogStudio({ onExit }: AdminBlogStudioProps) {
                                   onClick={() => setEditing({ ...editing, image: pr.src })}
                                   className={`relative aspect-[16/10] rounded-lg overflow-hidden border-2 cursor-pointer transition-all ${
                                     editing.image === pr.src
-                                      ? 'border-[#143d25] ring-2 ring-[#143d25]/30'
-                                      : 'border-transparent hover:border-[#143d25]/30'
+                                      ? 'border-[#1e5c36] ring-2 ring-[#1e5c36]/30'
+                                      : 'border-transparent hover:border-[#1e5c36]/30'
                                   }`}
                                   title={pr.label}
                                 >
@@ -836,7 +836,7 @@ export function AdminBlogStudio({ onExit }: AdminBlogStudioProps) {
 
                     {/* Excerpt */}
                     <div>
-                      <label className="block text-[11px] uppercase tracking-[0.16em] font-bold text-[#143d25] mb-1.5">
+                      <label className="block text-[11px] uppercase tracking-[0.16em] font-bold text-[#1e5c36] mb-1.5">
                         Short Excerpt (shown on blog card)
                       </label>
                       <textarea
@@ -844,20 +844,20 @@ export function AdminBlogStudio({ onExit }: AdminBlogStudioProps) {
                         value={editing.excerpt}
                         onChange={(e) => setEditing({ ...editing, excerpt: e.target.value })}
                         placeholder="A compelling 1–2 sentence summary..."
-                        className="w-full rounded-xl border border-[#c7dfd0] bg-white px-4 py-3 text-sm leading-relaxed focus:outline-none focus:border-[#143d25]"
+                        className="w-full rounded-xl border border-[#c7dfd0] bg-white px-4 py-3 text-sm leading-relaxed focus:outline-none focus:border-[#1e5c36]"
                       />
                     </div>
 
                     {/* Content Blocks */}
                     <div className="space-y-4">
                       <div className="flex items-center justify-between">
-                        <label className="text-[11px] uppercase tracking-[0.16em] font-bold text-[#143d25]">
+                        <label className="text-[11px] uppercase tracking-[0.16em] font-bold text-[#1e5c36]">
                           Article Content Blocks
                         </label>
                         <button
                           type="button"
                           onClick={addSection}
-                          className="inline-flex items-center gap-1 rounded-full bg-[#e6f2ea] text-[#143d25] px-3.5 py-1.5 text-xs font-bold hover:bg-[#143d25] hover:text-white transition-colors cursor-pointer"
+                          className="inline-flex items-center gap-1 rounded-full bg-[#e6f2ea] text-[#1e5c36] px-3.5 py-1.5 text-xs font-bold hover:bg-[#1e5c36] hover:text-white transition-colors cursor-pointer"
                         >
                           <Plus className="w-3.5 h-3.5" />
                           Add Section
@@ -870,7 +870,7 @@ export function AdminBlogStudio({ onExit }: AdminBlogStudioProps) {
                           className="rounded-2xl bg-white border border-[#c7dfd0] p-5 space-y-3"
                         >
                           <div className="flex items-center justify-between gap-2">
-                            <span className="text-[10.5px] font-bold uppercase tracking-[0.18em] text-[#236b3e]">
+                            <span className="text-[10.5px] font-bold uppercase tracking-[0.18em] text-[#2c824e]">
                               Section 0{sIdx + 1}
                             </span>
                             {editing.sections.length > 1 && (
@@ -889,7 +889,7 @@ export function AdminBlogStudio({ onExit }: AdminBlogStudioProps) {
                             value={sec.heading || ''}
                             onChange={(e) => updateSection(sIdx, { heading: e.target.value })}
                             placeholder="Subheading (optional)"
-                            className="w-full rounded-xl border border-[#c7dfd0] bg-[#f3f8f4] px-3.5 py-2.5 text-sm font-semibold focus:outline-none focus:border-[#143d25]"
+                            className="w-full rounded-xl border border-[#c7dfd0] bg-[#f3f8f4] px-3.5 py-2.5 text-sm font-semibold focus:outline-none focus:border-[#1e5c36]"
                           />
 
                           <textarea
@@ -901,7 +901,7 @@ export function AdminBlogStudio({ onExit }: AdminBlogStudioProps) {
                               })
                             }
                             placeholder="Write paragraph(s) here. Press Enter twice for a new paragraph..."
-                            className="w-full rounded-xl border border-[#c7dfd0] bg-[#f3f8f4] px-3.5 py-2.5 text-sm leading-relaxed focus:outline-none focus:border-[#143d25]"
+                            className="w-full rounded-xl border border-[#c7dfd0] bg-[#f3f8f4] px-3.5 py-2.5 text-sm leading-relaxed focus:outline-none focus:border-[#1e5c36]"
                           />
 
                           <textarea
@@ -913,7 +913,7 @@ export function AdminBlogStudio({ onExit }: AdminBlogStudioProps) {
                               })
                             }
                             placeholder="Optional bullet points (one per line)..."
-                            className="w-full rounded-xl border border-[#c7dfd0] bg-[#f3f8f4] px-3.5 py-2.5 text-sm leading-relaxed focus:outline-none focus:border-[#143d25]"
+                            className="w-full rounded-xl border border-[#c7dfd0] bg-[#f3f8f4] px-3.5 py-2.5 text-sm leading-relaxed focus:outline-none focus:border-[#1e5c36]"
                           />
                         </div>
                       ))}
@@ -921,15 +921,15 @@ export function AdminBlogStudio({ onExit }: AdminBlogStudioProps) {
                   </>
                 ) : (
                   <div className="rounded-3xl overflow-hidden bg-white border border-[#c7dfd0] shadow-md">
-                    <div className="relative aspect-[21/9] min-h-[180px] bg-[#143d25]">
+                    <div className="relative aspect-[21/9] min-h-[180px] bg-[#1e5c36]">
                       <img
                         src={editing.image}
                         alt={editing.title}
                         className="w-full h-full object-cover"
                       />
-                      <div className="absolute inset-0 bg-gradient-to-t from-[#0e2b1a]/85 via-[#0e2b1a]/20 to-transparent" />
+                      <div className="absolute inset-0 bg-gradient-to-t from-[#154227]/85 via-[#154227]/20 to-transparent" />
                       <div className="absolute bottom-5 left-6 right-6">
-                        <span className="inline-block rounded-full bg-[#ffffff] text-[#143d25] px-3 py-0.5 text-[10px] font-bold uppercase tracking-[0.2em] mb-2">
+                        <span className="inline-block rounded-full bg-[#ffffff] text-[#1e5c36] px-3 py-0.5 text-[10px] font-bold uppercase tracking-[0.2em] mb-2">
                           {editing.category}
                         </span>
                         <h3 className="font-serif text-2xl sm:text-3xl font-bold text-[#ffffff]">
@@ -940,18 +940,18 @@ export function AdminBlogStudio({ onExit }: AdminBlogStudioProps) {
                     <div className="p-6 sm:p-8 space-y-5 text-[15px] leading-[1.78] text-[#4e5852]">
                       <div className="flex items-center gap-4 text-xs font-semibold text-[#5b635d] pb-4 border-b border-[#c7dfd0]">
                         <span className="inline-flex items-center gap-1.5">
-                          <Calendar className="w-3.5 h-3.5 text-[#236b3e]" />
+                          <Calendar className="w-3.5 h-3.5 text-[#2c824e]" />
                           {editing.date}
                         </span>
                         <span className="inline-flex items-center gap-1.5">
-                          <Clock className="w-3.5 h-3.5 text-[#236b3e]" />
+                          <Clock className="w-3.5 h-3.5 text-[#2c824e]" />
                           {estimateReadTime(editing)}
                         </span>
                       </div>
                       {editing.sections.map((s, i) => (
                         <div key={i} className="space-y-2.5">
                           {s.heading && (
-                            <h4 className="font-serif text-xl font-bold text-[#143d25]">
+                            <h4 className="font-serif text-xl font-bold text-[#1e5c36]">
                               {s.heading}
                             </h4>
                           )}
@@ -962,7 +962,7 @@ export function AdminBlogStudio({ onExit }: AdminBlogStudioProps) {
                             <ul className="space-y-1.5 pl-1">
                               {(s.bullets || []).filter(Boolean).map((b, bi) => (
                                 <li key={bi} className="flex items-start gap-2.5">
-                                  <span className="w-1.5 h-1.5 rounded-full bg-[#143d25] mt-2.5 shrink-0" />
+                                  <span className="w-1.5 h-1.5 rounded-full bg-[#1e5c36] mt-2.5 shrink-0" />
                                   <span>{b}</span>
                                 </li>
                               ))}
@@ -985,7 +985,7 @@ export function AdminBlogStudio({ onExit }: AdminBlogStudioProps) {
                     type="button"
                     disabled={saving}
                     onClick={() => persistPost('draft')}
-                    className="inline-flex items-center justify-center gap-1.5 rounded-full border border-[#143d25]/25 bg-[#f3f8f4] px-4 sm:px-5 py-2.5 text-[11px] sm:text-xs font-bold uppercase tracking-[0.11em] sm:tracking-[0.12em] text-[#143d25] hover:bg-[#e6f2ea] transition-colors cursor-pointer disabled:opacity-60"
+                    className="inline-flex items-center justify-center gap-1.5 rounded-full border border-[#1e5c36]/25 bg-[#f3f8f4] px-4 sm:px-5 py-2.5 text-[11px] sm:text-xs font-bold uppercase tracking-[0.11em] sm:tracking-[0.12em] text-[#1e5c36] hover:bg-[#e6f2ea] transition-colors cursor-pointer disabled:opacity-60"
                   >
                     <Save className="w-3.5 h-3.5" />
                     Save Draft
@@ -994,7 +994,7 @@ export function AdminBlogStudio({ onExit }: AdminBlogStudioProps) {
                     type="button"
                     disabled={saving}
                     onClick={() => persistPost('published')}
-                    className="btn-sheen inline-flex items-center justify-center gap-1.5 rounded-full bg-[#143d25] hover:bg-[#1f5c39] text-white border border-[#143d25] px-4 sm:px-6 py-2.5 text-[11px] sm:text-xs font-bold uppercase tracking-[0.11em] sm:tracking-[0.13em] transition-colors cursor-pointer disabled:opacity-60"
+                    className="btn-sheen inline-flex items-center justify-center gap-1.5 rounded-full bg-[#1e5c36] hover:bg-[#297a49] text-white border border-[#1e5c36] px-4 sm:px-6 py-2.5 text-[11px] sm:text-xs font-bold uppercase tracking-[0.11em] sm:tracking-[0.13em] transition-colors cursor-pointer disabled:opacity-60"
                   >
                     {saving ? (
                       <Loader2 className="w-3.5 h-3.5 animate-spin" />
@@ -1017,7 +1017,7 @@ export function AdminBlogStudio({ onExit }: AdminBlogStudioProps) {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: 12 }}
-            className="fixed bottom-6 left-1/2 -translate-x-1/2 z-[100] rounded-full bg-[#143d25] text-[#ffffff] border border-[#d5ebdd]/50 px-5 py-2.5 text-xs font-bold shadow-2xl flex items-center gap-2"
+            className="fixed bottom-6 left-1/2 -translate-x-1/2 z-[100] rounded-full bg-[#1e5c36] text-[#ffffff] border border-[#d5ebdd]/50 px-5 py-2.5 text-xs font-bold shadow-2xl flex items-center gap-2"
           >
             <CheckCircle2 className="w-4 h-4 text-[#d5ebdd]" />
             {toast}

@@ -7,13 +7,13 @@
   --color-cream-soft: #f8fbf9;
   --color-cream-border: #c7dfd0;
 
-  --color-royal: #143d25;
-  --color-royal-deep: #1b4f31;
-  --color-royal-dark: #0e2b1a;
-  --color-royal-light: #2a6f45;
+  --color-royal: #1e5c36;
+  --color-royal-deep: #267244;
+  --color-royal-dark: #154227;
+  --color-royal-light: #358955;
   --color-royal-tint: #e6f2ea;
 
-  --color-gold: #236b3e;
+  --color-gold: #2c824e;
   --color-gold-light: #d5ebdd;
   --color-slate-ink: #1b221e;
   --color-slate-body: #4e5852;
@@ -50,8 +50,8 @@
   }
 
   ::selection {
-    background-color: rgba(20,61,37, 0.2);
-    color: #0e2b1a;
+    background-color: rgba(30,92,54, 0.2);
+    color: #154227;
   }
 
   /* Deter casual image saving, dragging & mobile long-press downloads */
@@ -85,7 +85,7 @@ html.lenis body {
 .cream-pattern {
   position: relative;
   background-image:
-    radial-gradient(rgba(20,61,37, 0.04) 0.8px, transparent 0.8px);
+    radial-gradient(rgba(30,92,54, 0.04) 0.8px, transparent 0.8px);
   background-size: 24px 24px;
 }
 
@@ -127,12 +127,12 @@ html.lenis body {
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #143d25;
+  background: #1e5c36;
   border-radius: 999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #1b4f31;
+  background: #267244;
 }
 
 /* Ken Burns gentle zoom */
@@ -323,12 +323,12 @@ html.lenis body {
    ===================================================================== */
 html[data-time-theme="night"],
 html[data-time-theme="night"] body {
-  background-color: #0e2b1a;
+  background-color: #154227;
   color: #edf4ef;
 }
 
 html[data-time-theme="night"] section.cream-pattern {
-  background-color: #113420 !important;
+  background-color: #1a5030 !important;
   background-image: radial-gradient(rgba(217, 235, 224, 0.05) 0.8px, transparent 0.8px) !important;
 }
 
@@ -340,12 +340,12 @@ html[data-time-theme="night"] section.cream-pattern [class*="bg-[#f3f8f4]"] {
   color: #eef5f0 !important;
 }
 
-html[data-time-theme="night"] section.cream-pattern [class*="text-[#143d25]"],
+html[data-time-theme="night"] section.cream-pattern [class*="text-[#1e5c36]"],
 html[data-time-theme="night"] section.cream-pattern [class*="text-[#1b221e]"] {
   color: #f3f8f5 !important;
 }
 
-html[data-time-theme="night"] section.cream-pattern [class*="text-[#236b3e]"] {
+html[data-time-theme="night"] section.cream-pattern [class*="text-[#2c824e]"] {
   color: #9ed4b3 !important;
 }
 
@@ -363,13 +363,13 @@ html[data-time-theme="night"] section.cream-pattern [class*="bg-[#e6f2ea]"] {
   background-color: #173424 !important;
 }
 
-html[data-time-theme="night"] section.cream-pattern .btn-sheen[class*="bg-[#143d25]"] {
+html[data-time-theme="night"] section.cream-pattern .btn-sheen[class*="bg-[#1e5c36]"] {
   background-color: #ffffff !important;
-  color: #143d25 !important;
+  color: #1e5c36 !important;
   border-color: #ffffff !important;
 }
 
-html[data-time-theme="night"] section.cream-pattern [class*="bg-[#143d25]"]:not(.btn-sheen):not([class*="rounded-full"]) {
+html[data-time-theme="night"] section.cream-pattern [class*="bg-[#1e5c36]"]:not(.btn-sheen):not([class*="rounded-full"]) {
   background-color: #163624 !important;
 }
 

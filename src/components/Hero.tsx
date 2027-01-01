@@ -131,7 +131,7 @@ export function Hero({
 
   // Crisp localized left fade so headline pops clearly across EVERY sliding render while keeping right side vivid
   const scrimMain = isNight
-    ? 'from-[#0b2214]/92 via-[#10311d]/62 sm:via-[#10311d]/46 sm:via-[48%] to-transparent'
+    ? 'from-[#123821]/92 via-[#194c2d]/62 sm:via-[#194c2d]/46 sm:via-[48%] to-transparent'
     : isEvening
       ? 'from-[#fff6ee]/94 via-[#fff1e2]/68 sm:via-[#fff1e2]/48 sm:via-[46%] to-transparent'
       : isMorning
@@ -139,10 +139,10 @@ export function Hero({
         : 'from-[#ffffff]/94 via-[#ffffff]/68 sm:via-[#ffffff]/48 sm:via-[46%] to-transparent';
 
   const scrimVertical = isNight
-    ? 'from-[#0e2b1a]/82 via-transparent via-[28%] to-[#0b2214]/34'
+    ? 'from-[#154227]/82 via-transparent via-[28%] to-[#123821]/34'
     : 'from-[#ffffff]/52 via-transparent via-[20%] to-transparent';
 
-  const sectionBg = isNight ? 'bg-[#0e2b1a]' : 'bg-[#ffffff]';
+  const sectionBg = isNight ? 'bg-[#154227]' : 'bg-[#ffffff]';
 
   return (
     <section
@@ -208,13 +208,13 @@ export function Hero({
               animate={{ y: '0%', opacity: 1 }}
               transition={{ duration: 0.65, delay: 0.18, ease: EASE_LUXURY }}
               className={`font-serif text-[2.35rem] min-[400px]:text-[2.75rem] sm:text-[4rem] lg:text-[4.85rem] leading-[1.14] font-bold tracking-[-0.015em] transition-colors duration-500 ${
-                isNight ? 'text-[#ffffff]' : 'text-[#143d25]'
+                isNight ? 'text-[#ffffff]' : 'text-[#1e5c36]'
               }`}
             >
               Tharwani{' '}
               <span
                 className={`italic font-semibold transition-colors duration-500 ${
-                  isNight ? 'text-[#d5ebdd]' : 'text-[#236b3e]'
+                  isNight ? 'text-[#d5ebdd]' : 'text-[#2c824e]'
                 }`}
               >
                 Parkglen
@@ -235,12 +235,12 @@ export function Hero({
               transition={{ duration: 0.6, delay: 0.34, ease: EASE_LUXURY }}
               style={{ transformOrigin: '0% 50%' }}
               className={`h-[2px] w-8 sm:w-12 shrink-0 transition-colors duration-500 ${
-                isNight ? 'bg-[#d5ebdd]' : 'bg-[#143d25]'
+                isNight ? 'bg-[#d5ebdd]' : 'bg-[#1e5c36]'
               }`}
             />
             <p
               className={`font-serif italic text-[1.18rem] min-[400px]:text-[1.35rem] sm:text-[1.95rem] lg:text-[2.25rem] font-semibold leading-snug transition-colors duration-500 ${
-                isNight ? 'text-[#d5ebdd]' : 'text-[#236b3e]'
+                isNight ? 'text-[#d5ebdd]' : 'text-[#2c824e]'
               }`}
             >
               Where Family Moments Begin
@@ -263,8 +263,8 @@ export function Hero({
                 }}
                 className={`group btn-sheen w-full sm:w-auto inline-flex items-center justify-center gap-2.5 h-12 sm:h-[52px] rounded-full px-6 sm:px-7 text-[14px] font-semibold tracking-[0.01em] transition-all duration-300 ease-out hover:-translate-y-0.5 cursor-pointer ${
                   isNight
-                    ? 'bg-[#ffffff] hover:bg-[#edf4ef] text-[#143d25] shadow-[0_10px_28px_rgba(0,0,0,0.3)]'
-                    : 'bg-[#143d25] hover:bg-[#1f5c39] text-[#ffffff] shadow-[0_10px_28px_rgba(20,61,37,0.2)] hover:shadow-[0_14px_34px_rgba(20,61,37,0.28)]'
+                    ? 'bg-[#ffffff] hover:bg-[#edf4ef] text-[#1e5c36] shadow-[0_10px_28px_rgba(0,0,0,0.3)]'
+                    : 'bg-[#1e5c36] hover:bg-[#297a49] text-[#ffffff] shadow-[0_10px_28px_rgba(30,92,54,0.2)] hover:shadow-[0_14px_34px_rgba(30,92,54,0.28)]'
                 }`}
               >
                 <span>Explore Master Plan</span>
@@ -277,13 +277,13 @@ export function Hero({
                 onClick={() => onEnquire('Schedule Site Visit Appointment')}
                 className={`group w-full sm:w-auto inline-flex items-center justify-center gap-2.5 h-12 sm:h-[52px] rounded-full px-6 sm:px-7 border backdrop-blur-md text-[14px] font-semibold tracking-[0.01em] transition-all duration-300 ease-out hover:-translate-y-0.5 cursor-pointer ${
                   isNight
-                    ? 'border-[#ffffff]/35 bg-[#0e2b1a]/55 text-[#ffffff] hover:bg-[#ffffff]/12 hover:border-[#ffffff]/70 shadow-[0_8px_24px_rgba(0,0,0,0.22)]'
-                    : 'border-[#143d25]/25 bg-[#ffffff]/88 text-[#143d25] hover:bg-[#f2f7f4] hover:border-[#143d25]/60 shadow-[0_8px_24px_rgba(20,61,37,0.08)]'
+                    ? 'border-[#ffffff]/35 bg-[#154227]/55 text-[#ffffff] hover:bg-[#ffffff]/12 hover:border-[#ffffff]/70 shadow-[0_8px_24px_rgba(0,0,0,0.22)]'
+                    : 'border-[#1e5c36]/25 bg-[#ffffff]/88 text-[#1e5c36] hover:bg-[#f2f7f4] hover:border-[#1e5c36]/60 shadow-[0_8px_24px_rgba(30,92,54,0.08)]'
                 }`}
               >
                 <CalendarCheck
                   className={`w-4 h-4 transition-transform duration-300 group-hover:scale-110 ${
-                    isNight ? 'text-[#d5ebdd]' : 'text-[#236b3e]'
+                    isNight ? 'text-[#d5ebdd]' : 'text-[#2c824e]'
                   }`}
                   strokeWidth={1.9}
                 />
@@ -306,8 +306,8 @@ export function Hero({
           aria-label="Scroll down"
           className={`hidden lg:flex flex-col items-center gap-2 absolute right-8 bottom-12 rounded-full py-2.5 px-1.5 backdrop-blur-md border transition-colors shadow-sm ${
             isNight
-              ? 'text-[#d5ebdd] bg-[#0e2b1a]/55 border-[#d5ebdd]/30 hover:border-[#ffffff]'
-              : 'text-[#143d25] bg-[#ffffff]/80 border-[#c7dfd0] hover:text-[#236b3e]'
+              ? 'text-[#d5ebdd] bg-[#154227]/55 border-[#d5ebdd]/30 hover:border-[#ffffff]'
+              : 'text-[#1e5c36] bg-[#ffffff]/80 border-[#c7dfd0] hover:text-[#2c824e]'
           }`}
         >
           <span className="text-[10px] font-bold uppercase tracking-[0.26em] [writing-mode:vertical-rl]">
@@ -315,12 +315,12 @@ export function Hero({
           </span>
           <div
             className={`w-6 h-10 rounded-full border-2 flex justify-center pt-2 ${
-              isNight ? 'border-[#d5ebdd]/65' : 'border-[#143d25]/65'
+              isNight ? 'border-[#d5ebdd]/65' : 'border-[#1e5c36]/65'
             }`}
           >
             <span
               className={`w-1.5 h-1.5 rounded-full animate-scroll-dot ${
-                isNight ? 'bg-[#d5ebdd]' : 'bg-[#143d25]'
+                isNight ? 'bg-[#d5ebdd]' : 'bg-[#1e5c36]'
               }`}
             />
           </div>
@@ -335,8 +335,8 @@ export function Hero({
           <div
             className={`inline-flex items-center gap-1.5 rounded-full px-2 py-1 backdrop-blur-xl border transition-colors duration-500 shadow-sm ${
               isNight
-                ? 'bg-[#0e2b1a]/80 border-[#d5ebdd]/25 text-[#d5ebdd]'
-                : 'bg-[#ffffff]/88 border-[#c7dfd0] text-[#143d25]'
+                ? 'bg-[#154227]/80 border-[#d5ebdd]/25 text-[#d5ebdd]'
+                : 'bg-[#ffffff]/88 border-[#c7dfd0] text-[#1e5c36]'
             }`}
           >
             <button
@@ -362,10 +362,10 @@ export function Hero({
                       isCurr
                         ? isNight
                           ? 'w-6 bg-[#ffffff]'
-                          : 'w-6 bg-[#143d25]'
+                          : 'w-6 bg-[#1e5c36]'
                         : isNight
                           ? 'w-1.5 bg-[#d5ebdd]/40 hover:bg-[#d5ebdd]/80'
-                          : 'w-1.5 bg-[#143d25]/30 hover:bg-[#143d25]/70'
+                          : 'w-1.5 bg-[#1e5c36]/30 hover:bg-[#1e5c36]/70'
                     }`}
                   />
                 );
@@ -392,8 +392,8 @@ export function Hero({
             aria-label="Time of day theme"
             className={`inline-flex items-center gap-0.5 rounded-full p-1 backdrop-blur-xl border transition-colors duration-500 shadow-sm ${
               isNight
-                ? 'bg-[#0e2b1a]/80 border-[#d5ebdd]/25 text-[#d5ebdd]'
-                : 'bg-[#ffffff]/88 border-[#c7dfd0] text-[#143d25]'
+                ? 'bg-[#154227]/80 border-[#d5ebdd]/25 text-[#d5ebdd]'
+                : 'bg-[#ffffff]/88 border-[#c7dfd0] text-[#1e5c36]'
             }`}
           >
             <button
@@ -403,8 +403,8 @@ export function Hero({
               className={`px-2.5 py-1 rounded-full text-[10px] font-bold uppercase tracking-[0.1em] transition-colors cursor-pointer ${
                 timePref === 'auto'
                   ? isNight
-                    ? 'bg-[#ffffff] text-[#143d25]'
-                    : 'bg-[#143d25] text-[#ffffff]'
+                    ? 'bg-[#ffffff] text-[#1e5c36]'
+                    : 'bg-[#1e5c36] text-[#ffffff]'
                   : 'opacity-70 hover:opacity-100'
               }`}
             >
@@ -423,12 +423,12 @@ export function Hero({
                   className={`w-7 h-7 rounded-full flex items-center justify-center transition-colors cursor-pointer ${
                     active
                       ? isNight
-                        ? 'bg-[#ffffff] text-[#143d25]'
-                        : 'bg-[#143d25] text-[#ffffff]'
+                        ? 'bg-[#ffffff] text-[#1e5c36]'
+                        : 'bg-[#1e5c36] text-[#ffffff]'
                       : isCurrentAuto
                         ? isNight
                           ? 'bg-[#1a3d29] text-[#ffffff]'
-                          : 'bg-[#e6f2ea] text-[#143d25]'
+                          : 'bg-[#e6f2ea] text-[#1e5c36]'
                         : 'opacity-65 hover:opacity-100'
                   }`}
                 >
@@ -445,10 +445,10 @@ export function Hero({
           transition={{ duration: 0.6, delay: 0.45, ease: EASE_LUXURY }}
           className={`grid grid-cols-2 lg:grid-cols-4 rounded-2xl backdrop-blur-xl divide-y lg:divide-y-0 lg:divide-x overflow-hidden border transition-colors duration-500 ${
             isNight
-              ? 'bg-[#0e2b1a]/82 text-[#ffffff] divide-[#d5ebdd]/18 border-[#d5ebdd]/25 shadow-[0_24px_60px_rgba(0,0,0,0.42)]'
+              ? 'bg-[#154227]/82 text-[#ffffff] divide-[#d5ebdd]/18 border-[#d5ebdd]/25 shadow-[0_24px_60px_rgba(0,0,0,0.42)]'
               : isEvening
-                ? 'bg-[#fffaf4]/90 text-[#143d25] divide-[#e4cfc0] border-[#e4cfc0] shadow-[0_20px_50px_rgba(92,46,24,0.12)]'
-                : 'bg-[#ffffff]/92 text-[#143d25] divide-[#c7dfd0] border-[#c7dfd0] shadow-[0_20px_50px_rgba(20,61,37,0.12)]'
+                ? 'bg-[#fffaf4]/90 text-[#1e5c36] divide-[#e4cfc0] border-[#e4cfc0] shadow-[0_20px_50px_rgba(92,46,24,0.12)]'
+                : 'bg-[#ffffff]/92 text-[#1e5c36] divide-[#c7dfd0] border-[#c7dfd0] shadow-[0_20px_50px_rgba(30,92,54,0.12)]'
           }`}
         >
           {HERO_STATS.map((stat, i) => (
@@ -459,7 +459,7 @@ export function Hero({
               transition={{ duration: 0.45, delay: 0.5 + i * 0.05, ease: EASE_LUXURY }}
               whileHover={{
                 backgroundColor: isNight
-                  ? 'rgba(27,79,49,0.78)'
+                  ? 'rgba(38,114,68,0.78)'
                   : 'rgba(232,241,235,0.72)',
                 y: -2,
               }}
@@ -475,7 +475,7 @@ export function Hero({
             >
               <div
                 className={`font-serif text-[1.5rem] min-[400px]:text-[1.8rem] sm:text-[2.3rem] leading-none font-bold tabular-nums transition-colors duration-500 ${
-                  isNight ? 'text-[#d5ebdd]' : 'text-[#143d25]'
+                  isNight ? 'text-[#d5ebdd]' : 'text-[#1e5c36]'
                 }`}
               >
                 <AnimatedCounter

@@ -85,7 +85,7 @@ export function AboutAndHighlights({ onEnquire }: AboutAndHighlightsProps) {
   return (
     <>
       {/* Royal Green Marquee Ticker */}
-      <div className="bg-[#143d25] border-y border-[#d5ebdd]/40 py-2.5 sm:py-3.5 overflow-hidden select-none shadow-sm">
+      <div className="bg-[#1e5c36] border-y border-[#d5ebdd]/40 py-2.5 sm:py-3.5 overflow-hidden select-none shadow-sm">
         <div className="animate-marquee flex items-center gap-6 sm:gap-10">
           {[...MARQUEE_WORDS, ...MARQUEE_WORDS].map((item, idx) => (
             <div key={idx} className="flex items-center gap-6 sm:gap-10 shrink-0">
@@ -112,7 +112,7 @@ export function AboutAndHighlights({ onEnquire }: AboutAndHighlightsProps) {
               <ParallaxImage
                 src="/images/project/real-dropoff-fountain.jpg"
                 alt="Grand arrival drop-off and cascading water fountain at Tharwani Parkglen"
-                className="aspect-[16/10] rounded-3xl shadow-[0_30px_70px_rgba(20,61,37,0.16)] border-4 border-white"
+                className="aspect-[16/10] rounded-3xl shadow-[0_30px_70px_rgba(30,92,54,0.16)] border-4 border-white"
                 depth={26}
               />
 
@@ -122,7 +122,7 @@ export function AboutAndHighlights({ onEnquire }: AboutAndHighlightsProps) {
                 whileInView={{ opacity: 1, y: 0, scale: 1 }}
                 viewport={{ once: true, amount: 'some' }}
                 transition={{ duration: 0.75, delay: 0.25, ease: EASE_LUXURY }}
-                className="animate-float mt-4 sm:mt-0 sm:absolute sm:-bottom-8 sm:-right-6 bg-[#143d25] text-[#ffffff] rounded-2xl p-5 sm:p-6 shadow-2xl border border-[#d5ebdd]/45 w-full sm:max-w-xs"
+                className="animate-float mt-4 sm:mt-0 sm:absolute sm:-bottom-8 sm:-right-6 bg-[#1e5c36] text-[#ffffff] rounded-2xl p-5 sm:p-6 shadow-2xl border border-[#d5ebdd]/45 w-full sm:max-w-xs"
               >
                 <div className="flex items-center gap-2 text-[#d5ebdd] text-[10.5px] uppercase tracking-[0.2em] font-bold mb-2">
                   <Compass className="w-3.5 h-3.5" />
@@ -157,14 +157,14 @@ export function AboutAndHighlights({ onEnquire }: AboutAndHighlightsProps) {
               </div>
 
               <Reveal delay={0.28}>
-                <div className="mt-7 rounded-2xl border border-[#143d25]/20 bg-white p-5 flex flex-col sm:flex-row sm:items-center gap-4 shadow-sm">
+                <div className="mt-7 rounded-2xl border border-[#1e5c36]/20 bg-white p-5 flex flex-col sm:flex-row sm:items-center gap-4 shadow-sm">
                   <p className="text-[13px] leading-[1.6] text-[#4e5852] flex-1">
                     {CONTACT_CALLOUT}
                   </p>
                   <MagneticWrap className="shrink-0">
                     <a
                       href={BRAND.phoneTel}
-                      className="btn-sheen inline-flex items-center justify-center gap-2 rounded-full bg-[#143d25] text-[#ffffff] px-5 py-3 text-xs font-bold uppercase tracking-[0.12em] hover:bg-[#1b4f31] transition-colors shadow-md"
+                      className="btn-sheen inline-flex items-center justify-center gap-2 rounded-full bg-[#1e5c36] text-[#ffffff] px-5 py-3 text-xs font-bold uppercase tracking-[0.12em] hover:bg-[#267244] transition-colors shadow-md"
                     >
                       <Phone className="w-3.5 h-3.5" />
                       Call Now
@@ -184,7 +184,7 @@ export function AboutAndHighlights({ onEnquire }: AboutAndHighlightsProps) {
       {/* Project Highlights Royal Green Band */}
       <section
         id="highlights"
-        className="relative py-16 sm:py-24 lg:py-32 bg-[#143d25] text-[#ffffff] overflow-hidden"
+        className="relative py-16 sm:py-24 lg:py-32 bg-[#1e5c36] text-[#ffffff] overflow-hidden"
       >
         <div className="hidden sm:block pointer-events-none absolute -top-20 right-0 w-[460px] h-[460px] rounded-full bg-[#d5ebdd]/15 blur-[120px] animate-orb" />
         <RoyalCrest light className="absolute -left-16 bottom-12 hidden md:block" />
@@ -203,7 +203,7 @@ export function AboutAndHighlights({ onEnquire }: AboutAndHighlightsProps) {
               <MagneticWrap>
                 <button
                   onClick={() => onEnquire('Request Complete Cost Sheet & Payment Plan')}
-                  className="btn-sheen shrink-0 inline-flex items-center gap-2 rounded-full px-7 py-4 bg-[#ffffff] hover:bg-[#e4efe8] text-[#143d25] border border-[#d4e4da]/35 text-xs font-bold uppercase tracking-[0.14em] transition-all shadow-[0_8px_22px_rgba(0,0,0,0.22)] cursor-pointer"
+                  className="btn-sheen shrink-0 inline-flex items-center gap-2 rounded-full px-7 py-4 bg-[#ffffff] hover:bg-[#e4efe8] text-[#1e5c36] border border-[#d4e4da]/35 text-xs font-bold uppercase tracking-[0.14em] transition-all shadow-[0_8px_22px_rgba(0,0,0,0.22)] cursor-pointer"
                 >
                   Schedule Appointment
                   <ArrowUpRight className="w-4 h-4" />
@@ -225,9 +225,9 @@ export function AboutAndHighlights({ onEnquire }: AboutAndHighlightsProps) {
                 >
                   <TiltCard
                     dark
-                    className="group rounded-2xl border border-[#ffffff]/22 bg-[#1b4f31]/75 backdrop-blur-sm p-4 sm:p-6 hover:border-[#d5ebdd] transition-all duration-300 shadow-lg"
+                    className="group rounded-2xl border border-[#ffffff]/22 bg-[#267244]/75 backdrop-blur-sm p-4 sm:p-6 hover:border-[#d5ebdd] transition-all duration-300 shadow-lg"
                   >
-                    <div className="w-9 h-9 sm:w-11 sm:h-11 rounded-xl bg-[#ffffff]/12 border border-[#d5ebdd]/40 flex items-center justify-center text-[#d5ebdd] group-hover:bg-[#d5ebdd] group-hover:text-[#0e2b1a] group-hover:rotate-6 transition-all duration-300 mb-3 sm:mb-4">
+                    <div className="w-9 h-9 sm:w-11 sm:h-11 rounded-xl bg-[#ffffff]/12 border border-[#d5ebdd]/40 flex items-center justify-center text-[#d5ebdd] group-hover:bg-[#d5ebdd] group-hover:text-[#154227] group-hover:rotate-6 transition-all duration-300 mb-3 sm:mb-4">
                       <Icon className="w-4.5 h-4.5 sm:w-5 sm:h-5" strokeWidth={1.7} />
                     </div>
                     <div className="text-[9.5px] sm:text-[11px] uppercase tracking-[0.14em] sm:tracking-[0.18em] text-[#ffffff]/72 font-semibold">
@@ -264,7 +264,7 @@ export function AboutAndHighlights({ onEnquire }: AboutAndHighlightsProps) {
                 <MagneticWrap className="mt-7 sm:mt-8 w-full sm:w-auto">
                   <button
                     onClick={() => onEnquire('Get Latest Payment Plan')}
-                    className="btn-sheen w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-full bg-[#143d25] px-7 py-3.5 text-xs font-bold uppercase tracking-[0.14em] text-[#ffffff] hover:bg-[#1b4f31] shadow-lg transition-all duration-300 cursor-pointer"
+                    className="btn-sheen w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-full bg-[#1e5c36] px-7 py-3.5 text-xs font-bold uppercase tracking-[0.14em] text-[#ffffff] hover:bg-[#267244] shadow-lg transition-all duration-300 cursor-pointer"
                   >
                     Request Payment Plan
                     <ArrowUpRight className="w-4 h-4" />
@@ -279,7 +279,7 @@ export function AboutAndHighlights({ onEnquire }: AboutAndHighlightsProps) {
               {/* Scroll-drawn royal green & gold progress line */}
               <motion.div
                 style={{ scaleY: lineScale, transformOrigin: '50% 0%' }}
-                className="absolute left-2.5 sm:left-3.5 top-3 bottom-3 w-[2px] bg-gradient-to-b from-[#143d25] via-[#236b3e] to-[#143d25]"
+                className="absolute left-2.5 sm:left-3.5 top-3 bottom-3 w-[2px] bg-gradient-to-b from-[#1e5c36] via-[#2c824e] to-[#1e5c36]"
               />
 
               <div className="space-y-4 sm:space-y-6">
@@ -293,21 +293,21 @@ export function AboutAndHighlights({ onEnquire }: AboutAndHighlightsProps) {
                     transition={{ duration: 0.5, delay: 0.04, ease: EASE_LUXURY }}
                     className={`relative lg:sticky ${
                       STACK_TOP_CLASSES[idx] ?? 'lg:top-[182px]'
-                    } rounded-2xl bg-white border border-[#c7dfd0] p-5 sm:p-8 shadow-[0_12px_32px_rgba(20,61,37,0.08)] hover:border-[#8ab398] transition-colors group`}
+                    } rounded-2xl bg-white border border-[#c7dfd0] p-5 sm:p-8 shadow-[0_12px_32px_rgba(30,92,54,0.08)] hover:border-[#8ab398] transition-colors group`}
                   >
                     <motion.span
                       initial={{ scale: 0.6 }}
                       whileInView={{ scale: 1 }}
                       viewport={{ once: true, amount: 'some' }}
                       transition={{ duration: 0.45, delay: idx * 0.08, ease: EASE_LUXURY }}
-                      className="absolute -left-[25px] sm:-left-[34px] top-7 sm:top-8 w-3.5 h-3.5 sm:w-4 sm:h-4 rounded-full bg-[#f3f8f4] border-[3px] border-[#143d25] shadow-[0_0_0_4px_rgba(20,61,37,0.14)] sm:shadow-[0_0_0_5px_rgba(20,61,37,0.14)] group-hover:bg-[#d5ebdd] group-hover:shadow-[0_0_0_7px_rgba(217,235,224,0.42)] transition-all"
+                      className="absolute -left-[25px] sm:-left-[34px] top-7 sm:top-8 w-3.5 h-3.5 sm:w-4 sm:h-4 rounded-full bg-[#f3f8f4] border-[3px] border-[#1e5c36] shadow-[0_0_0_4px_rgba(30,92,54,0.14)] sm:shadow-[0_0_0_5px_rgba(30,92,54,0.14)] group-hover:bg-[#d5ebdd] group-hover:shadow-[0_0_0_7px_rgba(217,235,224,0.42)] transition-all"
                     />
                     <div className="flex items-start gap-3.5 sm:gap-5">
-                      <span className="font-serif italic text-2xl sm:text-3xl text-[#236b3e] font-bold leading-none pt-0.5 shrink-0">
+                      <span className="font-serif italic text-2xl sm:text-3xl text-[#2c824e] font-bold leading-none pt-0.5 shrink-0">
                         {pt.num}
                       </span>
                       <div className="min-w-0">
-                        <h4 className="font-serif text-[19px] sm:text-[25px] text-[#143d25] font-semibold leading-snug">
+                        <h4 className="font-serif text-[19px] sm:text-[25px] text-[#1e5c36] font-semibold leading-snug">
                           {pt.title}
                         </h4>
                         <p className="mt-1.5 sm:mt-2 text-[13.5px] sm:text-[14.5px] leading-[1.68] text-[#4e5852]">{pt.desc}</p>
