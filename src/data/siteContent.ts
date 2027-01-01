@@ -8,7 +8,6 @@ export const BRAND = {
   address: 'Near Khadakpada, Kalyan West, Thane, Maharashtra – 421301',
   phoneDisplay: '+91 8369309759',
   phoneTel: 'tel:+918369309759',
-  email: 'info@parkglenkalyan.com',
   reraNumber: 'PM1331012601760',
   reraPortalUrl: 'https://maharera.maharashtra.gov.in/',
   partnerName: 'The Big Carpet',

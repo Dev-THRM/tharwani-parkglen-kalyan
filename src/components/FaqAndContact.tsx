@@ -4,7 +4,6 @@ import {
   CheckCircle2,
   ExternalLink,
   Loader2,
-  Mail,
   MapPin,
   Minus,
   Phone,
@@ -211,23 +210,6 @@ export function FaqAndContact({ onEnquire, onOpenLegal, onNavigate }: FaqAndCont
                     </div>
                     <div className="text-[15.5px] sm:text-[16px] text-[#1b221e] font-bold mt-0.5">
                       {BRAND.phoneDisplay}
-                    </div>
-                  </div>
-                </a>
-
-                <a
-                  href={`mailto:${BRAND.email}`}
-                  className="rounded-2xl bg-white border border-white/90 hover:border-[#c7dfd0] hover:-translate-y-0.5 p-5 flex items-center gap-4 transition-all shadow-[0_14px_34px_rgba(35,85,53,0.2)]"
-                >
-                  <div className="w-12 h-12 rounded-xl bg-[#e6f2ea] border border-[#c7dfd0] flex items-center justify-center text-[#2f6f46] shrink-0">
-                    <Mail className="w-5 h-5" />
-                  </div>
-                  <div className="min-w-0">
-                    <div className="text-[10.5px] uppercase tracking-[0.2em] text-[#327a4d] font-bold">
-                      Email
-                    </div>
-                    <div className="text-[14px] sm:text-[15.5px] text-[#1b221e] font-semibold mt-0.5 break-all">
-                      {BRAND.email}
                     </div>
                   </div>
                 </a>
