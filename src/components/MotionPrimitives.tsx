@@ -552,7 +552,7 @@ export function Preloader() {
               />
             </div>
             <p className="text-[11px] font-semibold tracking-[0.34em] uppercase text-[#d5ebdd]">
-              Where Family Moments Begin
+              Where Family Luxury Moments Begin
             </p>
             <div className="w-44 h-[2px] mx-auto mt-4 bg-[#ffffff]/15 rounded-full overflow-hidden">
               <motion.div

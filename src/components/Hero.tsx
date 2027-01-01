@@ -126,19 +126,8 @@ export function Hero({
 
   const activeSlide = HERO_SLIDES[slideIdx];
   const isNight = timeTheme === 'night' || Boolean(activeSlide.isDark);
-  const isEvening = !isNight && timeTheme === 'evening';
-  const isMorning = !isNight && timeTheme === 'morning';
 
-  // Even, crisp Nature Green cinematic glaze — 100% of every building render stays vivid edge-to-edge (ZERO uneven white wash on left!)
-  const scrimMain = isNight
-    ? 'from-[#1d472c]/68 via-[#235535]/32 to-[#1d472c]/26'
-    : 'from-[#235535]/56 via-[#28613d]/22 to-[#235535]/12';
-
-  const scrimVertical = isNight
-    ? 'from-[#235535]/82 via-[#235535]/20 to-[#1d472c]/42'
-    : 'from-[#235535]/68 via-[#235535]/10 to-[#235535]/24';
-
-  const sectionBg = 'bg-[#235535]';
+  const sectionBg = 'bg-[#f7faf7]';
 
   return (
     <section
@@ -169,44 +158,36 @@ export function Hero({
             className="absolute inset-0 w-full h-full object-cover object-center animate-kenburns"
           />
         </AnimatePresence>
-        {/* Dynamic Time-of-Day Architectural Scrim */}
-        <div
-          className={`absolute inset-0 bg-gradient-to-r transition-all duration-700 ${scrimMain}`}
-        />
-        <div
-          className={`absolute inset-0 bg-gradient-to-t transition-all duration-700 ${scrimVertical}`}
-        />
       </motion.div>
-
-      {/* Minimal subtle ambient edge tint — keeps real photography authentic */}
-      <div
-        className={`pointer-events-none absolute inset-0 z-[1] transition-opacity duration-700 ${
-          isNight
-            ? 'opacity-0'
-            : isEvening
-              ? 'opacity-100 bg-gradient-to-tr from-transparent via-transparent to-[#e06534]/16'
-              : isMorning
-                ? 'opacity-100 bg-gradient-to-tr from-transparent via-transparent to-[#ffd08f]/14'
-                : 'opacity-0'
-        }`}
-      />
 
       {/* Main Hero Copy */}
       <motion.div
         style={{ y: contentY, opacity: contentOpacity }}
         className="relative z-10 flex-1 max-w-[1380px] w-full mx-auto px-4 sm:px-8 pt-24 sm:pt-36 pb-6 sm:pb-10 flex flex-col justify-center"
       >
-        <div className="max-w-3xl">
+        <div
+          className={`w-full sm:w-fit max-w-2xl rounded-3xl px-5 py-6 sm:px-9 sm:py-8 backdrop-blur-md border transition-colors duration-500 ${
+            isNight
+              ? 'bg-[#1d472c]/72 border-[#d5ebdd]/25'
+              : 'bg-[#f7faf7]/76 border-[#ffffff]/80'
+          }`}
+        >
           {/* Main Project Title */}
           <div className="overflow-hidden pb-3 -mb-3 pr-2">
             <motion.h1
               initial={{ y: '100%', opacity: 0 }}
               animate={{ y: '0%', opacity: 1 }}
               transition={{ duration: 0.65, delay: 0.18, ease: EASE_LUXURY }}
-              className="font-serif text-[2.35rem] min-[400px]:text-[2.75rem] sm:text-[4rem] lg:text-[4.85rem] leading-[1.14] font-bold tracking-[-0.015em] text-[#ffffff] drop-shadow-[0_4px_24px_rgba(29,71,44,0.65)]"
+              className={`font-serif text-[2.2rem] min-[400px]:text-[2.65rem] sm:text-[3.75rem] lg:text-[4.5rem] leading-[1.12] font-bold tracking-[-0.015em] transition-colors duration-500 ${
+                isNight ? 'text-[#ffffff]' : 'text-[#1d472c]'
+              }`}
             >
               Tharwani{' '}
-              <span className="italic font-semibold text-[#d5ebdd]">
+              <span
+                className={`italic font-semibold transition-colors duration-500 ${
+                  isNight ? 'text-[#d5ebdd]' : 'text-[#2f6f46]'
+                }`}
+              >
                 Parkglen
               </span>
             </motion.h1>
@@ -217,17 +198,14 @@ export function Hero({
             initial={{ opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.28, ease: EASE_LUXURY }}
-            className="mt-3 sm:mt-4 flex items-center gap-2.5 sm:gap-3.5"
+            className="mt-2.5 sm:mt-3.5"
           >
-            <motion.span
-              initial={{ scaleX: 0 }}
-              animate={{ scaleX: 1 }}
-              transition={{ duration: 0.6, delay: 0.34, ease: EASE_LUXURY }}
-              style={{ transformOrigin: '0% 50%' }}
-              className="h-[2px] w-8 sm:w-12 shrink-0 bg-[#d5ebdd] shadow-sm"
-            />
-            <p className="font-serif italic text-[1.18rem] min-[400px]:text-[1.35rem] sm:text-[1.95rem] lg:text-[2.25rem] font-semibold leading-snug text-[#ffffff] drop-shadow-[0_2px_16px_rgba(29,71,44,0.7)]">
-              Where Family Moments Begin
+            <p
+              className={`font-serif italic text-[1.12rem] min-[400px]:text-[1.28rem] sm:text-[1.75rem] lg:text-[2rem] font-semibold leading-snug transition-colors duration-500 ${
+                isNight ? 'text-[#eef4ef]' : 'text-[#28613d]'
+              }`}
+            >
+              Where Family Luxury Moments Begin
             </p>
           </motion.div>
 
@@ -236,7 +214,7 @@ export function Hero({
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.38, ease: EASE_LUXURY }}
-            className="mt-7 sm:mt-10 flex flex-col sm:flex-row sm:flex-wrap sm:items-center gap-3 sm:gap-4"
+            className="mt-6 sm:mt-8 flex flex-col sm:flex-row sm:flex-wrap sm:items-center gap-3 sm:gap-3.5"
           >
             <MagneticWrap className="w-full sm:w-auto">
               <a
@@ -245,7 +223,7 @@ export function Hero({
                   e.preventDefault();
                   onNavigate('#master-layout');
                 }}
-                className="group btn-sheen w-full sm:w-auto inline-flex items-center justify-center gap-2.5 h-12 sm:h-[52px] rounded-full px-6 sm:px-7 text-[14px] font-semibold tracking-[0.01em] transition-all duration-300 ease-out hover:-translate-y-0.5 cursor-pointer bg-[#2f6f46] hover:bg-[#3e8a59] text-[#ffffff] border border-[#d5ebdd]/25 shadow-[0_12px_28px_rgba(29,71,44,0.38)]"
+                className="group btn-sheen w-full sm:w-auto inline-flex items-center justify-center gap-2.5 h-12 sm:h-[52px] rounded-full px-6 sm:px-7 text-[14px] font-semibold tracking-[0.01em] transition-all duration-300 ease-out hover:-translate-y-0.5 cursor-pointer bg-[#2f6f46] hover:bg-[#3e8a59] text-[#ffffff] border border-[#2f6f46]"
               >
                 <span>Explore Master Plan</span>
                 <ArrowRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1" strokeWidth={2} />
@@ -255,7 +233,7 @@ export function Hero({
             <MagneticWrap className="w-full sm:w-auto">
               <button
                 onClick={() => onEnquire('Schedule Site Visit Appointment')}
-                className="group w-full sm:w-auto inline-flex items-center justify-center gap-2.5 h-12 sm:h-[52px] rounded-full px-6 sm:px-7 border border-[#ffffff]/70 bg-[#ffffff]/94 hover:bg-[#f3f8f4] text-[#2f6f46] backdrop-blur-md text-[14px] font-semibold tracking-[0.01em] transition-all duration-300 ease-out hover:-translate-y-0.5 cursor-pointer shadow-[0_10px_26px_rgba(29,71,44,0.22)]"
+                className="group w-full sm:w-auto inline-flex items-center justify-center gap-2.5 h-12 sm:h-[52px] rounded-full px-6 sm:px-7 border border-[#c6dacb] bg-[#ffffff] hover:bg-[#eef4ef] text-[#2f6f46] text-[14px] font-semibold tracking-[0.01em] transition-all duration-300 ease-out hover:-translate-y-0.5 cursor-pointer"
               >
                 <CalendarCheck
                   className="w-4 h-4 text-[#327a4d] transition-transform duration-300 group-hover:scale-110"
@@ -278,10 +256,10 @@ export function Hero({
           animate={{ opacity: 1 }}
           transition={{ delay: 1.7, duration: 0.7 }}
           aria-label="Scroll down"
-          className={`hidden lg:flex flex-col items-center gap-2 absolute right-8 bottom-12 rounded-full py-2.5 px-1.5 backdrop-blur-md border transition-colors shadow-sm ${
+          className={`hidden lg:flex flex-col items-center gap-2 absolute right-8 bottom-12 rounded-full py-2.5 px-1.5 backdrop-blur-md border transition-colors ${
             isNight
-              ? 'text-[#d5ebdd] bg-[#235535]/55 border-[#d5ebdd]/30 hover:border-[#ffffff]'
-              : 'text-[#2f6f46] bg-[#ffffff]/80 border-[#c7dfd0] hover:text-[#327a4d]'
+              ? 'text-[#d5ebdd] bg-[#235535]/70 border-[#d5ebdd]/30 hover:border-[#ffffff]'
+              : 'text-[#2f6f46] bg-[#f7faf7]/84 border-[#c6dacb] hover:text-[#327a4d]'
           }`}
         >
           <span className="text-[10px] font-bold uppercase tracking-[0.26em] [writing-mode:vertical-rl]">
@@ -307,10 +285,10 @@ export function Hero({
         <div className="mb-3 flex flex-wrap items-center justify-between gap-2.5">
           {/* Slider Prev / Progress Dots / Next */}
           <div
-            className={`inline-flex items-center gap-1.5 rounded-full px-2 py-1 backdrop-blur-xl border transition-colors duration-500 shadow-sm ${
+            className={`inline-flex items-center gap-1.5 rounded-full px-2 py-1 backdrop-blur-xl border transition-colors duration-500 ${
               isNight
                 ? 'bg-[#235535]/80 border-[#d5ebdd]/25 text-[#d5ebdd]'
-                : 'bg-[#ffffff]/88 border-[#c7dfd0] text-[#2f6f46]'
+                : 'bg-[#f7faf7]/90 border-[#c6dacb] text-[#2f6f46]'
             }`}
           >
             <button
@@ -364,10 +342,10 @@ export function Hero({
           <div
             role="group"
             aria-label="Time of day theme"
-            className={`inline-flex items-center gap-0.5 rounded-full p-1 backdrop-blur-xl border transition-colors duration-500 shadow-sm ${
+            className={`inline-flex items-center gap-0.5 rounded-full p-1 backdrop-blur-xl border transition-colors duration-500 ${
               isNight
                 ? 'bg-[#235535]/80 border-[#d5ebdd]/25 text-[#d5ebdd]'
-                : 'bg-[#ffffff]/88 border-[#c7dfd0] text-[#2f6f46]'
+                : 'bg-[#f7faf7]/90 border-[#c6dacb] text-[#2f6f46]'
             }`}
           >
             <button
@@ -419,10 +397,8 @@ export function Hero({
           transition={{ duration: 0.6, delay: 0.45, ease: EASE_LUXURY }}
           className={`grid grid-cols-2 lg:grid-cols-4 rounded-2xl backdrop-blur-xl divide-y lg:divide-y-0 lg:divide-x overflow-hidden border transition-colors duration-500 ${
             isNight
-              ? 'bg-[#235535]/82 text-[#ffffff] divide-[#d5ebdd]/18 border-[#d5ebdd]/25 shadow-[0_24px_60px_rgba(0,0,0,0.42)]'
-              : isEvening
-                ? 'bg-[#fffaf4]/90 text-[#2f6f46] divide-[#e4cfc0] border-[#e4cfc0] shadow-[0_20px_50px_rgba(92,46,24,0.12)]'
-                : 'bg-[#ffffff]/92 text-[#2f6f46] divide-[#c7dfd0] border-[#c7dfd0] shadow-[0_20px_50px_rgba(47,111,70,0.12)]'
+              ? 'bg-[#235535]/82 text-[#ffffff] divide-[#d5ebdd]/18 border-[#d5ebdd]/25'
+              : 'bg-[#f7faf7]/92 text-[#2f6f46] divide-[#c6dacb] border-[#c6dacb]'
           }`}
         >
           {HERO_STATS.map((stat, i) => (
@@ -441,9 +417,7 @@ export function Hero({
                 i % 2 === 1
                   ? isNight
                     ? 'border-l border-[#d5ebdd]/18 lg:border-l-0'
-                    : isEvening
-                      ? 'border-l border-[#e4cfc0] lg:border-l-0'
-                      : 'border-l border-[#c7dfd0] lg:border-l-0'
+                    : 'border-l border-[#c6dacb] lg:border-l-0'
                   : ''
               }`}
             >
