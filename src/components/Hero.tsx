@@ -184,6 +184,16 @@ export function Hero({
             className="absolute inset-0 w-full h-full object-cover object-center animate-kenburns"
           />
         </AnimatePresence>
+
+        {/* Seamless feathered sunlit-white left fade matching the reference look (dark fade on Night view) */}
+        <div
+          style={{
+            background: isNight
+              ? 'linear-gradient(90deg, rgba(20,53,32,0.86) 0%, rgba(20,53,32,0.62) 32%, rgba(20,53,32,0.28) 54%, rgba(20,53,32,0) 76%)'
+              : 'linear-gradient(90deg, rgba(248,250,247,0.92) 0%, rgba(248,250,247,0.78) 28%, rgba(248,250,247,0.44) 48%, rgba(248,250,247,0) 72%)',
+          }}
+          className="pointer-events-none absolute inset-0 transition-opacity duration-700"
+        />
       </motion.div>
 
       {/* Main Hero Copy */}
@@ -193,19 +203,21 @@ export function Hero({
       >
         <div className="max-w-3xl">
           {/* Main Project Title */}
-          <div className="overflow-hidden py-4 -my-4 px-4 -mx-4">
+          <div className="overflow-hidden pb-3 -mb-3 pr-2">
             <motion.h1
               initial={{ y: '100%', opacity: 0 }}
               animate={{ y: '0%', opacity: 1 }}
               transition={{ duration: 0.65, delay: 0.18, ease: EASE_LUXURY }}
-              style={{
-                textShadow:
-                  '0 1px 4px rgba(12,30,18,0.92), 0 3px 14px rgba(12,30,18,0.72), 0 8px 30px rgba(12,30,18,0.48)',
-              }}
-              className="font-serif text-[2.35rem] min-[400px]:text-[2.8rem] sm:text-[4rem] lg:text-[4.85rem] leading-[1.12] font-bold tracking-[-0.02em] text-[#ffffff]"
+              className={`font-serif text-[2.35rem] min-[400px]:text-[2.8rem] sm:text-[4rem] lg:text-[4.85rem] leading-[1.12] font-bold tracking-[-0.02em] transition-colors duration-500 ${
+                isNight ? 'text-[#ffffff]' : 'text-[#1d3d28]'
+              }`}
             >
               Tharwani{' '}
-              <span className="italic font-semibold text-[#ffffff]">
+              <span
+                className={`italic font-semibold transition-colors duration-500 ${
+                  isNight ? 'text-[#d5ebdd]' : 'text-[#2f6f46]'
+                }`}
+              >
                 Parkglen
               </span>
             </motion.h1>
@@ -219,11 +231,9 @@ export function Hero({
             className="mt-2.5 sm:mt-3.5"
           >
             <p
-              style={{
-                textShadow:
-                  '0 1px 3px rgba(12,30,18,0.95), 0 2px 12px rgba(12,30,18,0.78), 0 6px 24px rgba(12,30,18,0.52)',
-              }}
-              className="font-serif italic text-[1.2rem] min-[400px]:text-[1.35rem] sm:text-[1.9rem] lg:text-[2.2rem] font-semibold leading-snug text-[#ffffff]"
+              className={`font-serif italic text-[1.2rem] min-[400px]:text-[1.35rem] sm:text-[1.9rem] lg:text-[2.2rem] font-semibold leading-snug transition-colors duration-500 ${
+                isNight ? 'text-[#eef4ef]' : 'text-[#2f6f46]'
+              }`}
             >
               Where Family Luxury Moments Begin
             </p>
