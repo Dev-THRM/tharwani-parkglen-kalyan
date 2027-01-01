@@ -148,11 +148,11 @@ export function Navbar({ onEnquire, onNavigate, isNight = false }: NavbarProps) 
           className={`pointer-events-auto max-w-[1440px] mx-auto rounded-full px-3 sm:px-4 py-2 sm:py-2.5 flex items-center justify-between gap-3 transition-all duration-500 ${
             isNight
               ? scrolled
-                ? 'bg-[#08150e]/92 backdrop-blur-2xl border border-[#d9ebe0]/28 shadow-[0_14px_42px_rgba(0,0,0,0.45)]'
-                : 'bg-[#0b1b12]/70 backdrop-blur-xl border border-[#d9ebe0]/28 shadow-[0_12px_36px_rgba(0,0,0,0.3)]'
+                ? 'bg-[#0e2b1a]/92 backdrop-blur-2xl border border-[#d5ebdd]/28 shadow-[0_14px_42px_rgba(0,0,0,0.45)]'
+                : 'bg-[#113420]/70 backdrop-blur-xl border border-[#d5ebdd]/28 shadow-[0_12px_36px_rgba(0,0,0,0.3)]'
               : scrolled
-                ? 'bg-[#f4f8f5]/96 backdrop-blur-2xl border border-[#9ab8a6]/65 shadow-[0_14px_42px_rgba(8,21,14,0.14)]'
-                : 'bg-[#ffffff]/90 backdrop-blur-xl border border-[#cfe0d5] shadow-[0_10px_30px_rgba(13,32,22,0.09)]'
+                ? 'bg-[#f3f8f4]/96 backdrop-blur-2xl border border-[#8ab398]/65 shadow-[0_14px_42px_rgba(14,43,26,0.14)]'
+                : 'bg-[#ffffff]/90 backdrop-blur-xl border border-[#c7dfd0] shadow-[0_10px_30px_rgba(20,61,37,0.09)]'
           }`}
         >
           {/* Left Brand Emblem */}
@@ -163,7 +163,7 @@ export function Navbar({ onEnquire, onNavigate, isNight = false }: NavbarProps) 
           >
             <motion.div
               whileHover={{ scale: 1.03 }}
-              className="rounded-full px-2.5 sm:px-3.5 py-1.5 transition-all duration-300 border bg-white border-[#cfe0d5] shadow-sm"
+              className="rounded-full px-2.5 sm:px-3.5 py-1.5 transition-all duration-300 border bg-white border-[#c7dfd0] shadow-sm"
             >
               <img
                 src={BRAND.logo}
@@ -178,8 +178,8 @@ export function Navbar({ onEnquire, onNavigate, isNight = false }: NavbarProps) 
             aria-label="Primary navigation"
             className={`hidden xl:flex items-center gap-0.5 rounded-full p-1 border transition-colors duration-300 ${
               isNight
-                ? 'bg-[#08150e]/55 border-[#ffffff]/14'
-                : 'bg-[#f4f8f5]/95 border-[#cfe0d5]'
+                ? 'bg-[#0e2b1a]/55 border-[#ffffff]/14'
+                : 'bg-[#f3f8f4]/95 border-[#c7dfd0]'
             }`}
           >
             {NAV_LINKS.map((link) => {
@@ -192,11 +192,11 @@ export function Navbar({ onEnquire, onNavigate, isNight = false }: NavbarProps) 
                   className={`relative px-3.5 py-2 rounded-full text-[12px] font-semibold uppercase tracking-[0.06em] whitespace-nowrap transition-colors duration-150 ${
                     isActive
                       ? isNight
-                        ? 'text-[#0d2016]'
+                        ? 'text-[#143d25]'
                         : 'text-[#ffffff]'
                       : isNight
-                        ? 'text-[#ffffff]/90 hover:text-[#d9ebe0]'
-                        : 'text-[#1b221e]/90 hover:text-[#0d2016]'
+                        ? 'text-[#ffffff]/90 hover:text-[#d5ebdd]'
+                        : 'text-[#1b221e]/90 hover:text-[#143d25]'
                   }`}
                 >
                   {isActive && (
@@ -204,7 +204,7 @@ export function Navbar({ onEnquire, onNavigate, isNight = false }: NavbarProps) 
                       layoutId="navActivePill"
                       transition={{ type: 'spring', stiffness: 240, damping: 28 }}
                       className={`absolute inset-0 rounded-full ${
-                        isNight ? 'bg-[#ffffff]' : 'bg-[#0d2016]'
+                        isNight ? 'bg-[#ffffff]' : 'bg-[#143d25]'
                       }`}
                     />
                   )}
@@ -220,18 +220,18 @@ export function Navbar({ onEnquire, onNavigate, isNight = false }: NavbarProps) 
               href={BRAND.phoneTel}
               className={`hidden md:inline-flex items-center gap-2 rounded-full pl-2 pr-4 py-1.5 text-[13.5px] font-semibold tracking-wide transition-all duration-300 border ${
                 isNight
-                  ? 'border-[#d9ebe0]/38 text-[#ffffff] bg-[#143021]/70 hover:border-[#ffffff]'
-                  : 'border-[#0d2016]/20 text-[#0d2016] bg-white hover:border-[#1d5e39] hover:text-[#1d5e39]'
+                  ? 'border-[#d5ebdd]/38 text-[#ffffff] bg-[#1b4f31]/70 hover:border-[#ffffff]'
+                  : 'border-[#143d25]/20 text-[#143d25] bg-white hover:border-[#236b3e] hover:text-[#236b3e]'
               }`}
             >
               <span
                 className={`w-7 h-7 rounded-full flex items-center justify-center ${
-                  isNight ? 'bg-[#ffffff] text-[#0d2016]' : 'bg-[#0d2016] text-[#ffffff]'
+                  isNight ? 'bg-[#ffffff] text-[#143d25]' : 'bg-[#143d25] text-[#ffffff]'
                 }`}
               >
                 <Phone className="w-3.5 h-3.5" />
               </span>
-              <span className="tabular-nums">7888179243</span>
+              <span className="tabular-nums">8369309759</span>
             </a>
 
             <MagneticWrap className="hidden sm:inline-block">
@@ -239,8 +239,8 @@ export function Navbar({ onEnquire, onNavigate, isNight = false }: NavbarProps) 
                 onClick={() => onEnquire('General Project Enquiry')}
                 className={`btn-sheen inline-flex items-center gap-1.5 rounded-full px-5 py-2.5 text-[12.5px] font-bold uppercase tracking-[0.11em] transition-all duration-300 cursor-pointer border ${
                   isNight
-                    ? 'bg-[#ffffff] hover:bg-[#e4efe8] text-[#0d2016] border-[#d4e4da]/40'
-                    : 'bg-[#0d2016] hover:bg-[#1a4d30] text-[#ffffff] border-[#0d2016] shadow-[0_4px_14px_rgba(13,32,22,0.18)]'
+                    ? 'bg-[#ffffff] hover:bg-[#e4efe8] text-[#143d25] border-[#d4e4da]/40'
+                    : 'bg-[#143d25] hover:bg-[#1f5c39] text-[#ffffff] border-[#143d25] shadow-[0_4px_14px_rgba(20,61,37,0.18)]'
                 }`}
               >
                 <span>Enquire</span>
@@ -253,8 +253,8 @@ export function Navbar({ onEnquire, onNavigate, isNight = false }: NavbarProps) 
               aria-label="Open menu"
               className={`xl:hidden inline-flex items-center justify-center w-10 h-10 rounded-full border transition-colors cursor-pointer ${
                 isNight
-                  ? 'border-[#d9ebe0]/40 text-[#d9ebe0] bg-[#08150e]/55 hover:bg-[#ffffff] hover:text-[#0d2016]'
-                  : 'border-[#0d2016]/22 text-[#0d2016] bg-white hover:bg-[#0d2016] hover:text-[#ffffff]'
+                  ? 'border-[#d5ebdd]/40 text-[#d5ebdd] bg-[#0e2b1a]/55 hover:bg-[#ffffff] hover:text-[#143d25]'
+                  : 'border-[#143d25]/22 text-[#143d25] bg-white hover:bg-[#143d25] hover:text-[#ffffff]'
               }`}
             >
               <Menu className="w-5 h-5" />
@@ -272,7 +272,7 @@ export function Navbar({ onEnquire, onNavigate, isNight = false }: NavbarProps) 
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
               onClick={() => setMobileOpen(false)}
-              className="fixed inset-0 z-[80] bg-[#08150e]/75 backdrop-blur-sm"
+              className="fixed inset-0 z-[80] bg-[#0e2b1a]/75 backdrop-blur-sm"
             />
             <motion.aside
               initial={{ x: '100%' }}
@@ -280,7 +280,7 @@ export function Navbar({ onEnquire, onNavigate, isNight = false }: NavbarProps) 
               exit={{ x: '100%' }}
               transition={{ duration: 0.38, ease: EASE_LUXURY }}
               data-lenis-prevent
-              className="font-nav fixed top-0 right-0 bottom-0 z-[85] w-[86vw] max-w-sm bg-[#0d2016] text-[#ffffff] px-6 pt-6 pb-[max(1.5rem,env(safe-area-inset-bottom))] sm:p-7 flex flex-col justify-between overflow-y-auto shadow-2xl border-l border-[#d9ebe0]/30"
+              className="font-nav fixed top-0 right-0 bottom-0 z-[85] w-[86vw] max-w-sm bg-[#143d25] text-[#ffffff] px-6 pt-6 pb-[max(1.5rem,env(safe-area-inset-bottom))] sm:p-7 flex flex-col justify-between overflow-y-auto shadow-2xl border-l border-[#d5ebdd]/30"
             >
               <div>
                 <div className="flex items-center justify-between pb-4 sm:pb-6 border-b border-[#ffffff]/15">
@@ -290,7 +290,7 @@ export function Navbar({ onEnquire, onNavigate, isNight = false }: NavbarProps) 
                   <button
                     onClick={() => setMobileOpen(false)}
                     aria-label="Close menu"
-                    className="w-10 h-10 rounded-full border border-[#d9ebe0]/35 flex items-center justify-center text-[#d9ebe0] hover:bg-[#d9ebe0] hover:text-[#0d2016] transition-colors cursor-pointer"
+                    className="w-10 h-10 rounded-full border border-[#d5ebdd]/35 flex items-center justify-center text-[#d5ebdd] hover:bg-[#d5ebdd] hover:text-[#143d25] transition-colors cursor-pointer"
                   >
                     <X className="w-5 h-5" />
                   </button>
@@ -308,18 +308,18 @@ export function Navbar({ onEnquire, onNavigate, isNight = false }: NavbarProps) 
                         animate={{ opacity: 1, x: 0 }}
                         transition={{ delay: 0.03 * idx, duration: 0.35, ease: EASE_LUXURY }}
                         className={`font-serif text-[18px] sm:text-[21px] font-semibold py-2.5 sm:py-3 border-b border-[#ffffff]/10 flex items-center justify-between transition-colors ${
-                          isActive ? 'text-[#d9ebe0]' : 'text-[#ffffff]/92 hover:text-[#d9ebe0]'
+                          isActive ? 'text-[#d5ebdd]' : 'text-[#ffffff]/92 hover:text-[#d5ebdd]'
                         }`}
                       >
                         <span className="flex items-center gap-3">
                           <span
                             className={`w-1.5 h-1.5 rounded-full transition-opacity ${
-                              isActive ? 'bg-[#d9ebe0] opacity-100' : 'bg-[#ffffff]/30 opacity-40'
+                              isActive ? 'bg-[#d5ebdd] opacity-100' : 'bg-[#ffffff]/30 opacity-40'
                             }`}
                           />
                           {link.label}
                         </span>
-                        <span className="text-[11px] font-sans tracking-widest text-[#d9ebe0]/65">
+                        <span className="text-[11px] font-sans tracking-widest text-[#d5ebdd]/65">
                           0{idx + 1}
                         </span>
                       </motion.a>
@@ -332,7 +332,7 @@ export function Navbar({ onEnquire, onNavigate, isNight = false }: NavbarProps) 
                 <div className="grid grid-cols-2 gap-2.5">
                   <a
                     href={BRAND.phoneTel}
-                    className="flex items-center justify-center gap-1.5 rounded-full py-3 border border-[#d9ebe0]/45 text-[#d9ebe0] text-xs font-semibold"
+                    className="flex items-center justify-center gap-1.5 rounded-full py-3 border border-[#d5ebdd]/45 text-[#d5ebdd] text-xs font-semibold"
                   >
                     <Phone className="w-3.5 h-3.5" />
                     Call Now
@@ -352,7 +352,7 @@ export function Navbar({ onEnquire, onNavigate, isNight = false }: NavbarProps) 
                     setMobileOpen(false);
                     onEnquire('Schedule a Site Visit');
                   }}
-                  className="btn-sheen w-full rounded-full py-3.5 bg-[#ffffff] hover:bg-[#e4efe8] text-[#0d2016] border border-[#d4e4da]/35 text-xs font-bold uppercase tracking-[0.14em] transition-colors cursor-pointer"
+                  className="btn-sheen w-full rounded-full py-3.5 bg-[#ffffff] hover:bg-[#e4efe8] text-[#143d25] border border-[#d4e4da]/35 text-xs font-bold uppercase tracking-[0.14em] transition-colors cursor-pointer"
                 >
                   Book Site Visit
                 </button>

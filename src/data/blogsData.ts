@@ -27,7 +27,7 @@ export const BLOG_POSTS: BlogPost[] = [
     title: 'Why Kalyan West Is Becoming a Preferred Residential Destination in MMR',
     date: 'September 29, 2026',
     readTime: '4 min read',
-    image: '/images/editorial/aerial-twilight.jpg',
+    image: '/images/project/real-elevation-7.jpg',
     excerpt:
       'Kalyan West blends suburban calm with urban accessibility—driven by Kalyan Junction, Metro Line 5, Ring Road expansion, and planned communities near Khadakpada.',
     sections: [
@@ -66,7 +66,7 @@ export const BLOG_POSTS: BlogPost[] = [
     title: 'Kalyan West Real Estate Investment Potential in 2026',
     date: 'September 29, 2026',
     readTime: '4 min read',
-    image: '/images/editorial/hero-estate.jpg',
+    image: '/images/project/real-elevation-1.jpg',
     excerpt:
       'Evaluating affordability, infrastructure upgrades, Ring Road expansion, and developer credibility behind Kalyan West’s rising long-term residential appeal.',
     sections: [
@@ -111,7 +111,7 @@ export const BLOG_POSTS: BlogPost[] = [
     title: '2 BHK vs 3 BHK Flats in Kalyan West: A Complete Buyer Guide',
     date: 'September 29, 2026',
     readTime: '5 min read',
-    image: '/images/editorial/interior-villa.jpg',
+    image: '/images/project/real-twilight-plaza.jpg',
     excerpt:
       'A practical breakdown comparing 2 BHK and 3 BHK villa homes across family needs, flexibility, maintenance, and long-term living comfort in Kalyan West.',
     sections: [

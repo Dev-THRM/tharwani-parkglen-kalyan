@@ -59,10 +59,10 @@ export function BlogsSection({ onEnquire }: BlogsSectionProps) {
             <Reveal key={post.id} delay={idx * 0.1} blur>
               <TiltCard
                 onClick={() => setActivePost(post)}
-                className="group rounded-3xl overflow-hidden bg-white border border-[#cfe0d5] hover:border-[#9ab8a6] shadow-[0_14px_38px_rgba(13,32,22,0.07)] hover:shadow-[0_24px_56px_rgba(13,32,22,0.14)] transition-all duration-300 cursor-pointer flex flex-col"
+                className="group rounded-3xl overflow-hidden bg-white border border-[#c7dfd0] hover:border-[#8ab398] shadow-[0_14px_38px_rgba(20,61,37,0.07)] hover:shadow-[0_24px_56px_rgba(20,61,37,0.14)] transition-all duration-300 cursor-pointer flex flex-col"
               >
                 {/* Cover Image */}
-                <div className="relative aspect-[16/10] overflow-hidden bg-[#0d2016]">
+                <div className="relative aspect-[16/10] overflow-hidden bg-[#143d25]">
                   <img
                     src={post.image}
                     alt={post.title}
@@ -72,8 +72,8 @@ export function BlogsSection({ onEnquire }: BlogsSectionProps) {
                     decoding="async"
                     className="w-full h-full object-cover group-hover:scale-108 transition-transform duration-700 ease-out"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#08150e]/60 via-transparent to-transparent" />
-                  <span className="absolute top-4 left-4 rounded-full bg-[#0d2016]/88 backdrop-blur-md border border-[#d9ebe0]/45 px-3.5 py-1 text-[10px] font-bold uppercase tracking-[0.2em] text-[#d9ebe0]">
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#0e2b1a]/60 via-transparent to-transparent" />
+                  <span className="absolute top-4 left-4 rounded-full bg-[#143d25]/88 backdrop-blur-md border border-[#d5ebdd]/45 px-3.5 py-1 text-[10px] font-bold uppercase tracking-[0.2em] text-[#d5ebdd]">
                     {post.category}
                   </span>
                 </div>
@@ -83,16 +83,16 @@ export function BlogsSection({ onEnquire }: BlogsSectionProps) {
                   <div>
                     <div className="flex items-center gap-4 text-[11.5px] font-semibold text-[#5b635d] mb-3">
                       <span className="inline-flex items-center gap-1.5">
-                        <Calendar className="w-3.5 h-3.5 text-[#1d5e39]" />
+                        <Calendar className="w-3.5 h-3.5 text-[#236b3e]" />
                         {post.date}
                       </span>
                       <span className="inline-flex items-center gap-1.5">
-                        <Clock className="w-3.5 h-3.5 text-[#1d5e39]" />
+                        <Clock className="w-3.5 h-3.5 text-[#236b3e]" />
                         {post.readTime}
                       </span>
                     </div>
 
-                    <h3 className="font-serif text-[20px] sm:text-[21px] font-bold text-[#0d2016] leading-snug group-hover:text-[#1d5e39] transition-colors">
+                    <h3 className="font-serif text-[20px] sm:text-[21px] font-bold text-[#143d25] leading-snug group-hover:text-[#236b3e] transition-colors">
                       {post.title}
                     </h3>
 
@@ -101,12 +101,12 @@ export function BlogsSection({ onEnquire }: BlogsSectionProps) {
                     </p>
                   </div>
 
-                  <div className="mt-6 pt-4 border-t border-[#e8f1eb] flex items-center justify-between">
-                    <span className="inline-flex items-center gap-2 text-[12px] font-bold uppercase tracking-[0.12em] text-[#0d2016] group-hover:text-[#1d5e39] transition-colors">
+                  <div className="mt-6 pt-4 border-t border-[#e6f2ea] flex items-center justify-between">
+                    <span className="inline-flex items-center gap-2 text-[12px] font-bold uppercase tracking-[0.12em] text-[#143d25] group-hover:text-[#236b3e] transition-colors">
                       Read Article
                       <ArrowRight className="w-4 h-4 group-hover:translate-x-1.5 transition-transform duration-300" />
                     </span>
-                    <span className="font-serif italic text-[13px] text-[#1d5e39]/75 font-semibold">
+                    <span className="font-serif italic text-[13px] text-[#236b3e]/75 font-semibold">
                       0{idx + 1}
                     </span>
                   </div>
@@ -126,7 +126,7 @@ export function BlogsSection({ onEnquire }: BlogsSectionProps) {
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
               onClick={() => setActivePost(null)}
-              className="absolute inset-0 bg-[#08150e]/82 backdrop-blur-sm"
+              className="absolute inset-0 bg-[#0e2b1a]/82 backdrop-blur-sm"
             />
             <motion.article
               initial={{ opacity: 0, y: 26, scale: 0.96 }}
@@ -134,26 +134,26 @@ export function BlogsSection({ onEnquire }: BlogsSectionProps) {
               exit={{ opacity: 0, y: 16, scale: 0.96 }}
               transition={{ duration: 0.36, ease: EASE_LUXURY }}
               data-lenis-prevent
-              className="relative max-w-3xl w-full max-h-[90svh] sm:max-h-[86vh] overflow-y-auto rounded-2xl sm:rounded-3xl bg-[#f4f8f5] text-[#1b221e] shadow-2xl border-2 border-[#d9ebe0]/45"
+              className="relative max-w-3xl w-full max-h-[90svh] sm:max-h-[86vh] overflow-y-auto rounded-2xl sm:rounded-3xl bg-[#f3f8f4] text-[#1b221e] shadow-2xl border-2 border-[#d5ebdd]/45"
             >
               {/* Modal Cover Image */}
-              <div className="relative aspect-[16/10] sm:aspect-[21/9] min-h-[170px] overflow-hidden bg-[#0d2016]">
+              <div className="relative aspect-[16/10] sm:aspect-[21/9] min-h-[170px] overflow-hidden bg-[#143d25]">
                 <img
                   src={activePost.image}
                   alt={activePost.title}
                   className="w-full h-full object-cover"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#08150e]/88 via-[#08150e]/30 to-transparent" />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#0e2b1a]/88 via-[#0e2b1a]/30 to-transparent" />
                 <button
                   type="button"
                   onClick={() => setActivePost(null)}
                   aria-label="Close article"
-                  className="absolute top-3 right-3 sm:top-4 sm:right-4 w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-[#f4f8f5] text-[#0d2016] flex items-center justify-center shadow-lg hover:bg-[#0d2016] hover:text-white transition-colors cursor-pointer"
+                  className="absolute top-3 right-3 sm:top-4 sm:right-4 w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-[#f3f8f4] text-[#143d25] flex items-center justify-center shadow-lg hover:bg-[#143d25] hover:text-white transition-colors cursor-pointer"
                 >
                   <X className="w-4.5 h-4.5" />
                 </button>
                 <div className="absolute bottom-4 left-4 right-4 sm:bottom-5 sm:left-6 sm:right-6">
-                  <span className="inline-block rounded-full bg-[#ffffff] text-[#0d2016] px-3 py-0.5 text-[9.5px] sm:text-[10px] font-bold uppercase tracking-[0.2em] mb-1.5 sm:mb-2">
+                  <span className="inline-block rounded-full bg-[#ffffff] text-[#143d25] px-3 py-0.5 text-[9.5px] sm:text-[10px] font-bold uppercase tracking-[0.2em] mb-1.5 sm:mb-2">
                     {activePost.category}
                   </span>
                   <h3 className="font-serif text-lg sm:text-3xl font-bold text-[#ffffff] leading-snug">
@@ -164,13 +164,13 @@ export function BlogsSection({ onEnquire }: BlogsSectionProps) {
 
               {/* Article Body */}
               <div className="p-5 sm:p-9">
-                <div className="flex flex-wrap items-center gap-5 pb-5 mb-6 border-b border-[#cfe0d5] text-[12px] font-semibold text-[#5b635d]">
+                <div className="flex flex-wrap items-center gap-5 pb-5 mb-6 border-b border-[#c7dfd0] text-[12px] font-semibold text-[#5b635d]">
                   <span className="inline-flex items-center gap-1.5">
-                    <Calendar className="w-3.5 h-3.5 text-[#1d5e39]" />
+                    <Calendar className="w-3.5 h-3.5 text-[#236b3e]" />
                     {activePost.date}
                   </span>
                   <span className="inline-flex items-center gap-1.5">
-                    <Clock className="w-3.5 h-3.5 text-[#1d5e39]" />
+                    <Clock className="w-3.5 h-3.5 text-[#236b3e]" />
                     {activePost.readTime}
                   </span>
                 </div>
@@ -179,7 +179,7 @@ export function BlogsSection({ onEnquire }: BlogsSectionProps) {
                   {activePost.sections.map((sec, i) => (
                     <div key={i} className="space-y-3">
                       {sec.heading && (
-                        <h4 className="font-serif text-[21px] font-bold text-[#0d2016] pt-1">
+                        <h4 className="font-serif text-[21px] font-bold text-[#143d25] pt-1">
                           {sec.heading}
                         </h4>
                       )}
@@ -190,7 +190,7 @@ export function BlogsSection({ onEnquire }: BlogsSectionProps) {
                         <ul className="space-y-2 pl-1">
                           {sec.bullets.map((b) => (
                             <li key={b} className="flex items-start gap-2.5">
-                              <span className="w-1.5 h-1.5 rounded-full bg-[#0d2016] mt-2.5 shrink-0" />
+                              <span className="w-1.5 h-1.5 rounded-full bg-[#143d25] mt-2.5 shrink-0" />
                               <span>{b}</span>
                             </li>
                           ))}
@@ -201,9 +201,9 @@ export function BlogsSection({ onEnquire }: BlogsSectionProps) {
                 </div>
 
                 {/* Bottom CTA inside Reader */}
-                <div className="mt-9 pt-6 border-t border-[#cfe0d5] flex flex-col sm:flex-row sm:items-center justify-between gap-4 rounded-2xl bg-[#ffffff] p-5 border border-[#9ab8a6]/30">
+                <div className="mt-9 pt-6 border-t border-[#c7dfd0] flex flex-col sm:flex-row sm:items-center justify-between gap-4 rounded-2xl bg-[#ffffff] p-5 border border-[#8ab398]/30">
                   <div>
-                    <p className="font-serif text-lg font-bold text-[#0d2016]">
+                    <p className="font-serif text-lg font-bold text-[#143d25]">
                       Interested in Tharwani Parkglen?
                     </p>
                     <p className="text-[12.5px] text-[#4e5852]">
@@ -217,7 +217,7 @@ export function BlogsSection({ onEnquire }: BlogsSectionProps) {
                       setActivePost(null);
                       onEnquire(`Blog Enquiry: ${title}`);
                     }}
-                    className="btn-sheen shrink-0 rounded-full bg-[#0d2016] hover:bg-[#1a4d30] text-white border border-[#0d2016] px-6 py-3 text-xs font-bold uppercase tracking-[0.13em] transition-colors cursor-pointer"
+                    className="btn-sheen shrink-0 rounded-full bg-[#143d25] hover:bg-[#1f5c39] text-white border border-[#143d25] px-6 py-3 text-xs font-bold uppercase tracking-[0.13em] transition-colors cursor-pointer"
                   >
                     Enquire Now
                   </button>

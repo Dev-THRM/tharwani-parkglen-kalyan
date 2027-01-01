@@ -3,18 +3,18 @@
 @theme {
   /* Royal Green & Pure White Palette */
   --color-cream: #ffffff;
-  --color-cream-warm: #f4f8f5;
+  --color-cream-warm: #f3f8f4;
   --color-cream-soft: #f8fbf9;
-  --color-cream-border: #cfe0d5;
+  --color-cream-border: #c7dfd0;
 
-  --color-royal: #0d2016;
-  --color-royal-deep: #143021;
-  --color-royal-dark: #08150e;
-  --color-royal-light: #2d5a34;
-  --color-royal-tint: #e8f1eb;
+  --color-royal: #143d25;
+  --color-royal-deep: #1b4f31;
+  --color-royal-dark: #0e2b1a;
+  --color-royal-light: #2a6f45;
+  --color-royal-tint: #e6f2ea;
 
-  --color-gold: #1d5e39;
-  --color-gold-light: #d9ebe0;
+  --color-gold: #236b3e;
+  --color-gold-light: #d5ebdd;
   --color-slate-ink: #1b221e;
   --color-slate-body: #4e5852;
   --color-slate-muted: #5b635d;
@@ -50,8 +50,8 @@
   }
 
   ::selection {
-    background-color: rgba(13,32,22, 0.2);
-    color: #08150e;
+    background-color: rgba(20,61,37, 0.2);
+    color: #0e2b1a;
   }
 }
 
@@ -73,7 +73,7 @@ html.lenis body {
 .cream-pattern {
   position: relative;
   background-image:
-    radial-gradient(rgba(13,32,22, 0.04) 0.8px, transparent 0.8px);
+    radial-gradient(rgba(20,61,37, 0.04) 0.8px, transparent 0.8px);
   background-size: 24px 24px;
 }
 
@@ -115,12 +115,12 @@ html.lenis body {
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #0d2016;
+  background: #143d25;
   border-radius: 999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #143021;
+  background: #1b4f31;
 }
 
 /* Ken Burns gentle zoom */
@@ -161,7 +161,7 @@ html.lenis body {
   position: absolute;
   inset: -4px;
   border-radius: 9999px;
-  border: 2px solid #d9ebe0;
+  border: 2px solid #d5ebdd;
   animation: pulse-ring 2.1s cubic-bezier(0.22, 1, 0.36, 1) infinite;
 }
 
@@ -311,29 +311,29 @@ html.lenis body {
    ===================================================================== */
 html[data-time-theme="night"],
 html[data-time-theme="night"] body {
-  background-color: #08150e;
+  background-color: #0e2b1a;
   color: #edf4ef;
 }
 
 html[data-time-theme="night"] section.cream-pattern {
-  background-color: #0b1b12 !important;
+  background-color: #113420 !important;
   background-image: radial-gradient(rgba(217, 235, 224, 0.05) 0.8px, transparent 0.8px) !important;
 }
 
 html[data-time-theme="night"] section.cream-pattern .bg-white,
 html[data-time-theme="night"] section.cream-pattern [class*="bg-[#ffffff]"],
-html[data-time-theme="night"] section.cream-pattern [class*="bg-[#f4f8f5]"] {
+html[data-time-theme="night"] section.cream-pattern [class*="bg-[#f3f8f4]"] {
   background-color: #11261a !important;
   border-color: rgba(217, 235, 224, 0.16) !important;
   color: #eef5f0 !important;
 }
 
-html[data-time-theme="night"] section.cream-pattern [class*="text-[#0d2016]"],
+html[data-time-theme="night"] section.cream-pattern [class*="text-[#143d25]"],
 html[data-time-theme="night"] section.cream-pattern [class*="text-[#1b221e]"] {
   color: #f3f8f5 !important;
 }
 
-html[data-time-theme="night"] section.cream-pattern [class*="text-[#1d5e39]"] {
+html[data-time-theme="night"] section.cream-pattern [class*="text-[#236b3e]"] {
   color: #9ed4b3 !important;
 }
 
@@ -342,22 +342,22 @@ html[data-time-theme="night"] section.cream-pattern [class*="text-[#5b635d]"] {
   color: #b7c8be !important;
 }
 
-html[data-time-theme="night"] section.cream-pattern [class*="border-[#cfe0d5]"],
-html[data-time-theme="night"] section.cream-pattern [class*="border-[#e8f1eb]"] {
+html[data-time-theme="night"] section.cream-pattern [class*="border-[#c7dfd0]"],
+html[data-time-theme="night"] section.cream-pattern [class*="border-[#e6f2ea]"] {
   border-color: rgba(217, 235, 224, 0.16) !important;
 }
 
-html[data-time-theme="night"] section.cream-pattern [class*="bg-[#e8f1eb]"] {
+html[data-time-theme="night"] section.cream-pattern [class*="bg-[#e6f2ea]"] {
   background-color: #173424 !important;
 }
 
-html[data-time-theme="night"] section.cream-pattern .btn-sheen[class*="bg-[#0d2016]"] {
+html[data-time-theme="night"] section.cream-pattern .btn-sheen[class*="bg-[#143d25]"] {
   background-color: #ffffff !important;
-  color: #0d2016 !important;
+  color: #143d25 !important;
   border-color: #ffffff !important;
 }
 
-html[data-time-theme="night"] section.cream-pattern [class*="bg-[#0d2016]"]:not(.btn-sheen):not([class*="rounded-full"]) {
+html[data-time-theme="night"] section.cream-pattern [class*="bg-[#143d25]"]:not(.btn-sheen):not([class*="rounded-full"]) {
   background-color: #163624 !important;
 }
 
