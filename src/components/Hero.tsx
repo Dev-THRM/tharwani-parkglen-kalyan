@@ -145,11 +145,15 @@ export function Hero({
     offset: ['start start', 'end start'],
   });
 
-  const bgY = useTransform(scrollYProgress, [0, 1], ['0%', '14%']);
-  const bgScale = useTransform(scrollYProgress, [0, 1], [1.01, 1.06]);
+  const bgY = useTransform(scrollYProgress, [0, 1], ['0%', '18%']);
+  const bgScale = useTransform(scrollYProgress, [0, 1], [1.02, 1.08]);
+  const contentY = useTransform(scrollYProgress, [0, 1], ['0%', '22%']);
+  const contentOpacity = useTransform(scrollYProgress, [0, 0.72], [1, 0]);
 
   const activeSlide = HERO_SLIDES[slideIdx];
   const isNight = Boolean(activeSlide.isDark);
+
+  const sectionBg = 'bg-[#f7faf7]';
 
   return (
     <section
@@ -157,42 +161,160 @@ export function Hero({
       ref={sectionRef}
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
-      className={`relative min-h-[100svh] flex flex-col overflow-hidden transition-colors duration-700 ${
-        isNight ? 'bg-[#1d472c]' : 'bg-[#f7faf7]'
-      }`}
+      className={`relative min-h-[100svh] flex flex-col justify-between overflow-hidden transition-colors duration-700 ${sectionBg}`}
     >
-      {/* Pure, 100% Unobstructed Real Architectural Photography — Zero Box, Zero Scrim, Zero Shadow */}
-      <div className="relative flex-1 min-h-[46svh] sm:min-h-[54svh] lg:min-h-[64svh] w-full overflow-hidden">
-        <motion.div
-          style={{ y: bgY, scale: bgScale }}
-          className="absolute inset-0 will-change-transform"
-        >
-          <AnimatePresence mode="sync">
-            <motion.img
-              key={activeSlide.src}
-              src={activeSlide.src}
-              alt={activeSlide.alt}
-              width={1440}
-              height={810}
-              fetchPriority={slideIdx === 0 ? 'high' : 'auto'}
-              decoding="async"
-              initial={{ opacity: 0, scale: 1.03 }}
-              animate={{ opacity: 1, scale: 1 }}
-              exit={{ opacity: 0 }}
-              transition={{ duration: 0.65, ease: EASE_LUXURY }}
-              className="absolute inset-0 w-full h-full object-cover object-center animate-kenburns"
-            />
-          </AnimatePresence>
-        </motion.div>
+      {/* Parallax Real Architectural Slider — smoothly cycles all 5 Google Drive elevation renders */}
+      <motion.div
+        style={{ y: bgY, scale: bgScale }}
+        className="absolute inset-0 z-0 will-change-transform"
+      >
+        <AnimatePresence mode="sync">
+          <motion.img
+            key={activeSlide.src}
+            src={activeSlide.src}
+            alt={activeSlide.alt}
+            width={1440}
+            height={810}
+            fetchPriority={slideIdx === 0 ? 'high' : 'auto'}
+            decoding="async"
+            initial={{ opacity: 0, scale: 1.04 }}
+            animate={{ opacity: 1, scale: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.65, ease: EASE_LUXURY }}
+            className="absolute inset-0 w-full h-full object-cover object-center animate-kenburns"
+          />
+        </AnimatePresence>
+      </motion.div>
 
-        {/* Minimal corner controls pinned cleanly at bottom edge of the photo */}
-        <div className="absolute inset-x-0 bottom-3.5 sm:bottom-5 z-10 max-w-[1380px] mx-auto px-4 sm:px-8 flex flex-wrap items-center justify-between gap-2">
+      {/* Main Hero Copy */}
+      <motion.div
+        style={{ y: contentY, opacity: contentOpacity }}
+        className="relative z-10 flex-1 max-w-[1380px] w-full mx-auto px-4 sm:px-8 pt-24 sm:pt-36 pb-6 sm:pb-10 flex flex-col justify-center"
+      >
+        <div
+          className={`w-full sm:w-fit max-w-2xl rounded-3xl px-5 py-6 sm:px-9 sm:py-8 backdrop-blur-md border transition-colors duration-500 ${
+            isNight
+              ? 'bg-[#1d472c]/72 border-[#d5ebdd]/25'
+              : 'bg-[#f7faf7]/76 border-[#ffffff]/80'
+          }`}
+        >
+          {/* Main Project Title */}
+          <div className="overflow-hidden pb-3 -mb-3 pr-2">
+            <motion.h1
+              initial={{ y: '100%', opacity: 0 }}
+              animate={{ y: '0%', opacity: 1 }}
+              transition={{ duration: 0.65, delay: 0.18, ease: EASE_LUXURY }}
+              className={`font-serif text-[2.2rem] min-[400px]:text-[2.65rem] sm:text-[3.75rem] lg:text-[4.5rem] leading-[1.12] font-bold tracking-[-0.015em] transition-colors duration-500 ${
+                isNight ? 'text-[#ffffff]' : 'text-[#1d472c]'
+              }`}
+            >
+              Tharwani{' '}
+              <span
+                className={`italic font-semibold transition-colors duration-500 ${
+                  isNight ? 'text-[#d5ebdd]' : 'text-[#2f6f46]'
+                }`}
+              >
+                Parkglen
+              </span>
+            </motion.h1>
+          </div>
+
+          {/* Quote Directly Below Name */}
+          <motion.div
+            initial={{ opacity: 0, y: 18 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, delay: 0.28, ease: EASE_LUXURY }}
+            className="mt-2.5 sm:mt-3.5"
+          >
+            <p
+              className={`font-serif italic text-[1.12rem] min-[400px]:text-[1.28rem] sm:text-[1.75rem] lg:text-[2rem] font-semibold leading-snug transition-colors duration-500 ${
+                isNight ? 'text-[#eef4ef]' : 'text-[#28613d]'
+              }`}
+            >
+              Where Family Luxury Moments Begin
+            </p>
+          </motion.div>
+
+          {/* Sleek Luxury CTAs */}
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, delay: 0.38, ease: EASE_LUXURY }}
+            className="mt-6 sm:mt-8 flex flex-col sm:flex-row sm:flex-wrap sm:items-center gap-3 sm:gap-3.5"
+          >
+            <MagneticWrap className="w-full sm:w-auto">
+              <a
+                href="/master-layout"
+                onClick={(e) => {
+                  e.preventDefault();
+                  onNavigate('#master-layout');
+                }}
+                className="group btn-sheen w-full sm:w-auto inline-flex items-center justify-center gap-2.5 h-12 sm:h-[52px] rounded-full px-6 sm:px-7 text-[14px] font-semibold tracking-[0.01em] transition-all duration-300 ease-out hover:-translate-y-0.5 cursor-pointer bg-[#2f6f46] hover:bg-[#3e8a59] text-[#ffffff] border border-[#2f6f46]"
+              >
+                <span>Explore Master Plan</span>
+                <ArrowRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1" strokeWidth={2} />
+              </a>
+            </MagneticWrap>
+
+            <MagneticWrap className="w-full sm:w-auto">
+              <button
+                onClick={() => onEnquire('Schedule Site Visit Appointment')}
+                className="group w-full sm:w-auto inline-flex items-center justify-center gap-2.5 h-12 sm:h-[52px] rounded-full px-6 sm:px-7 border border-[#c6dacb] bg-[#ffffff] hover:bg-[#eef4ef] text-[#2f6f46] text-[14px] font-semibold tracking-[0.01em] transition-all duration-300 ease-out hover:-translate-y-0.5 cursor-pointer"
+              >
+                <CalendarCheck
+                  className="w-4 h-4 text-[#327a4d] transition-transform duration-300 group-hover:scale-110"
+                  strokeWidth={1.9}
+                />
+                <span>Schedule Appointment</span>
+              </button>
+            </MagneticWrap>
+          </motion.div>
+        </div>
+
+        {/* Floating Scroll Mouse Indicator */}
+        <motion.a
+          href="/about"
+          onClick={(e) => {
+            e.preventDefault();
+            onNavigate('#about');
+          }}
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ delay: 1.7, duration: 0.7 }}
+          aria-label="Scroll down"
+          className={`hidden lg:flex flex-col items-center gap-2 absolute right-8 bottom-12 rounded-full py-2.5 px-1.5 backdrop-blur-md border transition-colors ${
+            isNight
+              ? 'text-[#d5ebdd] bg-[#235535]/70 border-[#d5ebdd]/30 hover:border-[#ffffff]'
+              : 'text-[#2f6f46] bg-[#f7faf7]/84 border-[#c6dacb] hover:text-[#327a4d]'
+          }`}
+        >
+          <span className="text-[10px] font-bold uppercase tracking-[0.26em] [writing-mode:vertical-rl]">
+            Scroll
+          </span>
+          <div
+            className={`w-6 h-10 rounded-full border-2 flex justify-center pt-2 ${
+              isNight ? 'border-[#d5ebdd]/65' : 'border-[#2f6f46]/65'
+            }`}
+          >
+            <span
+              className={`w-1.5 h-1.5 rounded-full animate-scroll-dot ${
+                isNight ? 'bg-[#d5ebdd]' : 'bg-[#2f6f46]'
+              }`}
+            />
+          </div>
+        </motion.a>
+      </motion.div>
+
+      {/* Bottom Stats Dock + Slider Controls & Time-of-Day Switcher */}
+      <div className="relative z-10 max-w-[1380px] w-full mx-auto px-4 sm:px-8 pb-[calc(5.25rem+env(safe-area-inset-bottom))] lg:pb-10">
+        {/* Compact Controls Row: Elevation Slide Dots (left) + Time-of-Day Pill (right) */}
+        <div className="mb-3 flex flex-wrap items-center justify-between gap-2.5">
           {/* Slider Prev / Progress Dots / Next */}
           <div
-            className={`inline-flex items-center gap-1 rounded-full px-2 py-1 backdrop-blur-md border transition-colors duration-500 ${
+            className={`inline-flex items-center gap-1.5 rounded-full px-2 py-1 backdrop-blur-xl border transition-colors duration-500 ${
               isNight
-                ? 'bg-[#1d472c]/78 border-[#d5ebdd]/25 text-[#d5ebdd]'
-                : 'bg-[#f7faf7]/88 border-[#c6dacb] text-[#2f6f46]'
+                ? 'bg-[#235535]/80 border-[#d5ebdd]/25 text-[#d5ebdd]'
+                : 'bg-[#f7faf7]/90 border-[#c6dacb] text-[#2f6f46]'
             }`}
           >
             <button
@@ -237,7 +359,7 @@ export function Hero({
               <ChevronRight className="w-3.5 h-3.5" />
             </button>
 
-            <span className="hidden sm:inline-block text-[10px] font-bold uppercase tracking-[0.12em] pr-2 pl-1.5 border-l border-current/20 opacity-85">
+            <span className="hidden sm:inline-block text-[10px] font-bold uppercase tracking-[0.1em] pr-2 pl-1 border-l border-current/20 opacity-80">
               {activeSlide.label}
             </span>
           </div>
@@ -246,10 +368,10 @@ export function Hero({
           <div
             role="group"
             aria-label="Time of day theme"
-            className={`inline-flex items-center gap-0.5 rounded-full p-1 backdrop-blur-md border transition-colors duration-500 ${
+            className={`inline-flex items-center gap-0.5 rounded-full p-1 backdrop-blur-xl border transition-colors duration-500 ${
               isNight
-                ? 'bg-[#1d472c]/78 border-[#d5ebdd]/25 text-[#d5ebdd]'
-                : 'bg-[#f7faf7]/88 border-[#c6dacb] text-[#2f6f46]'
+                ? 'bg-[#235535]/80 border-[#d5ebdd]/25 text-[#d5ebdd]'
+                : 'bg-[#f7faf7]/90 border-[#c6dacb] text-[#2f6f46]'
             }`}
           >
             <button
@@ -283,7 +405,7 @@ export function Hero({
                         : 'bg-[#2f6f46] text-[#ffffff]'
                       : isCurrentAuto
                         ? isNight
-                          ? 'bg-[#2f6f46] text-[#ffffff]'
+                          ? 'bg-[#1a3d29] text-[#ffffff]'
                           : 'bg-[#e6f2ea] text-[#2f6f46]'
                         : 'opacity-65 hover:opacity-100'
                   }`}
@@ -294,143 +416,59 @@ export function Hero({
             })}
           </div>
         </div>
-      </div>
 
-      {/* Crisp Editorial Bottom Dock — Zero Floating Box, Zero Shadows */}
-      <div
-        className={`relative z-10 w-full border-t transition-colors duration-500 pb-[calc(4.75rem+env(safe-area-inset-bottom))] lg:pb-0 ${
-          isNight
-            ? 'bg-[#1d472c] border-[#d5ebdd]/20 text-[#ffffff]'
-            : 'bg-[#f7faf7] border-[#c6dacb] text-[#1d472c]'
-        }`}
-      >
-        <div className="max-w-[1380px] mx-auto px-4 sm:px-8">
-          {/* Identity + Actions Row */}
-          <div className="py-5 sm:py-7 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4 sm:gap-6">
+        <motion.div
+          initial={{ opacity: 0, y: 28 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6, delay: 0.45, ease: EASE_LUXURY }}
+          className={`grid grid-cols-2 lg:grid-cols-4 rounded-2xl backdrop-blur-xl divide-y lg:divide-y-0 lg:divide-x overflow-hidden border transition-colors duration-500 ${
+            isNight
+              ? 'bg-[#235535]/82 text-[#ffffff] divide-[#d5ebdd]/18 border-[#d5ebdd]/25'
+              : 'bg-[#f7faf7]/92 text-[#2f6f46] divide-[#c6dacb] border-[#c6dacb]'
+          }`}
+        >
+          {HERO_STATS.map((stat, i) => (
             <motion.div
-              initial={{ opacity: 0, y: 14 }}
+              key={stat.label}
+              initial={{ opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.55, delay: 0.12, ease: EASE_LUXURY }}
-              className="min-w-0"
+              transition={{ duration: 0.45, delay: 0.5 + i * 0.05, ease: EASE_LUXURY }}
+              whileHover={{
+                backgroundColor: isNight
+                  ? 'rgba(59,130,84,0.78)'
+                  : 'rgba(232,241,235,0.72)',
+                y: -2,
+              }}
+              className={`px-4 py-4 sm:px-7 sm:py-6 flex flex-col justify-center transition-colors ${
+                i % 2 === 1
+                  ? isNight
+                    ? 'border-l border-[#d5ebdd]/18 lg:border-l-0'
+                    : 'border-l border-[#c6dacb] lg:border-l-0'
+                  : ''
+              }`}
             >
-              <div className="overflow-hidden pb-1 -mb-1">
-                <h1
-                  className={`font-serif text-[2.1rem] min-[400px]:text-[2.45rem] sm:text-[3rem] lg:text-[3.45rem] leading-[1.08] font-bold tracking-[-0.02em] transition-colors duration-500 ${
-                    isNight ? 'text-[#ffffff]' : 'text-[#1d472c]'
-                  }`}
-                >
-                  Tharwani{' '}
-                  <span
-                    className={`italic font-semibold transition-colors duration-500 ${
-                      isNight ? 'text-[#d5ebdd]' : 'text-[#2f6f46]'
-                    }`}
-                  >
-                    Parkglen
-                  </span>
-                </h1>
-              </div>
-              <p
-                className={`mt-1.5 font-serif italic text-[1.05rem] sm:text-[1.28rem] lg:text-[1.42rem] font-medium leading-snug transition-colors duration-500 ${
-                  isNight ? 'text-[#d5ebdd]' : 'text-[#28613d]'
-                }`}
-              >
-                Where Family Luxury Moments Begin
-              </p>
-            </motion.div>
-
-            {/* Sleek Action Buttons */}
-            <motion.div
-              initial={{ opacity: 0, y: 14 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.55, delay: 0.22, ease: EASE_LUXURY }}
-              className="flex flex-col sm:flex-row sm:items-center gap-2.5 sm:gap-3 shrink-0"
-            >
-              <MagneticWrap className="w-full sm:w-auto">
-                <a
-                  href="/master-layout"
-                  onClick={(e) => {
-                    e.preventDefault();
-                    onNavigate('#master-layout');
-                  }}
-                  className={`group btn-sheen w-full sm:w-auto inline-flex items-center justify-center gap-2.5 h-12 sm:h-[50px] rounded-full px-6 sm:px-7 text-[14px] font-semibold tracking-[0.01em] transition-all duration-300 ease-out hover:-translate-y-0.5 cursor-pointer border ${
-                    isNight
-                      ? 'bg-[#ffffff] hover:bg-[#e6f2ea] text-[#1d472c] border-[#ffffff]'
-                      : 'bg-[#2f6f46] hover:bg-[#3e8a59] text-[#ffffff] border-[#2f6f46]'
-                  }`}
-                >
-                  <span>Explore Master Plan</span>
-                  <ArrowRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1" strokeWidth={2} />
-                </a>
-              </MagneticWrap>
-
-              <MagneticWrap className="w-full sm:w-auto">
-                <button
-                  onClick={() => onEnquire('Schedule Site Visit Appointment')}
-                  className={`group w-full sm:w-auto inline-flex items-center justify-center gap-2.5 h-12 sm:h-[50px] rounded-full px-6 sm:px-7 text-[14px] font-semibold tracking-[0.01em] transition-all duration-300 ease-out hover:-translate-y-0.5 cursor-pointer border ${
-                    isNight
-                      ? 'border-[#d5ebdd]/40 bg-transparent hover:bg-[#2f6f46] text-[#ffffff]'
-                      : 'border-[#c6dacb] bg-[#ffffff] hover:bg-[#eef4ef] text-[#2f6f46]'
-                  }`}
-                >
-                  <CalendarCheck
-                    className={`w-4 h-4 transition-transform duration-300 group-hover:scale-110 ${
-                      isNight ? 'text-[#d5ebdd]' : 'text-[#327a4d]'
-                    }`}
-                    strokeWidth={1.9}
-                  />
-                  <span>Schedule Appointment</span>
-                </button>
-              </MagneticWrap>
-            </motion.div>
-          </div>
-
-          {/* Crisp Hairline-Separated Metrics Strip */}
-          <motion.div
-            initial={{ opacity: 0, y: 12 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: 0.3, ease: EASE_LUXURY }}
-            className={`grid grid-cols-2 lg:grid-cols-4 border-t divide-y lg:divide-y-0 lg:divide-x transition-colors duration-500 ${
-              isNight
-                ? 'border-[#d5ebdd]/18 divide-[#d5ebdd]/18'
-                : 'border-[#c6dacb] divide-[#c6dacb]'
-            }`}
-          >
-            {HERO_STATS.map((stat, i) => (
               <div
-                key={stat.label}
-                className={`py-4 sm:py-5 flex flex-col justify-center ${
-                  i % 2 === 1 ? 'pl-4 sm:pl-7 border-l lg:border-l-0' : 'pr-4 sm:pr-7'
-                } ${i >= 1 ? 'lg:pl-7' : ''} ${
-                  i % 2 === 1
-                    ? isNight
-                      ? 'border-l-[#d5ebdd]/18'
-                      : 'border-l-[#c6dacb]'
-                    : ''
+                className={`font-serif text-[1.5rem] min-[400px]:text-[1.8rem] sm:text-[2.3rem] leading-none font-bold tabular-nums transition-colors duration-500 ${
+                  isNight ? 'text-[#d5ebdd]' : 'text-[#2f6f46]'
                 }`}
               >
-                <div
-                  className={`font-serif text-[1.45rem] min-[400px]:text-[1.65rem] sm:text-[1.95rem] leading-none font-bold tabular-nums transition-colors duration-500 ${
-                    isNight ? 'text-[#d5ebdd]' : 'text-[#2f6f46]'
-                  }`}
-                >
-                  <AnimatedCounter
-                    value={stat.value}
-                    decimals={stat.decimals}
-                    suffix={stat.suffix}
-                    noComma={stat.noComma}
-                  />
-                </div>
-                <div
-                  className={`mt-1.5 text-[10px] sm:text-[10.5px] uppercase tracking-[0.16em] font-bold transition-colors duration-500 ${
-                    isNight ? 'text-[#dce8e0]/78' : 'text-[#4e5852]'
-                  }`}
-                >
-                  {stat.label}
-                </div>
+                <AnimatedCounter
+                  value={stat.value}
+                  decimals={stat.decimals}
+                  suffix={stat.suffix}
+                  noComma={stat.noComma}
+                />
               </div>
-            ))}
-          </motion.div>
-        </div>
+              <div
+                className={`mt-1.5 sm:mt-2 text-[10px] sm:text-[11px] uppercase tracking-[0.15em] sm:tracking-[0.18em] font-bold transition-colors duration-500 ${
+                  isNight ? 'text-[#dce8e0]/78' : 'text-[#4e5852]'
+                }`}
+              >
+                {stat.label}
+              </div>
+            </motion.div>
+          ))}
+        </motion.div>
       </div>
     </section>
   );
