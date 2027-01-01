@@ -18,6 +18,13 @@ import {
 } from './components/ModalsAndDock';
 import { Preloader, ScrollProgressBar } from './components/MotionPrimitives';
 import { NAV_LINKS } from './data/siteContent';
+import {
+  detectTimeOfDay,
+  loadTimeThemePref,
+  saveTimeThemePref,
+  type TimeOfDay,
+  type TimeThemePref,
+} from './lib/timeOfDay';
 
 const AdminBlogStudio = lazy(() =>
   import('./components/AdminBlogStudio').then((m) => ({ default: m.AdminBlogStudio }))
@@ -42,7 +49,34 @@ export default function App() {
   const [enquiryContext, setEnquiryContext] = useState<string | null>(null);
   const [lightbox, setLightbox] = useState<{ src: string; title: string } | null>(null);
   const [legalKey, setLegalKey] = useState<'disclaimer' | 'privacy' | 'terms' | null>(null);
+  const [timePref, setTimePref] = useState<TimeThemePref>(() => loadTimeThemePref());
+  const [clockTheme, setClockTheme] = useState<TimeOfDay>(() => detectTimeOfDay());
   const lenisRef = useRef<Lenis | null>(null);
+
+  const activeTimeTheme: TimeOfDay = timePref === 'auto' ? clockTheme : timePref;
+
+  useEffect(() => {
+    document.documentElement.dataset.timeTheme = activeTimeTheme;
+    const metaTheme = document.querySelector('meta[name="theme-color"]');
+    if (metaTheme) {
+      metaTheme.setAttribute('content', activeTimeTheme === 'night' ? '#08150e' : '#ffffff');
+    }
+  }, [activeTimeTheme]);
+
+  useEffect(() => {
+    if (timePref !== 'auto') return;
+    setClockTheme(detectTimeOfDay());
+    const id = window.setInterval(() => {
+      setClockTheme(detectTimeOfDay());
+    }, 60_000);
+    return () => window.clearInterval(id);
+  }, [timePref]);
+
+  const handleSelectTimePref = useCallback((pref: TimeThemePref) => {
+    setTimePref(pref);
+    saveTimeThemePref(pref);
+    if (pref === 'auto') setClockTheme(detectTimeOfDay());
+  }, []);
 
   useEffect(() => {
     if (isAdminRoute) {
@@ -208,10 +242,20 @@ export default function App() {
       <div className="min-h-screen bg-[#ffffff] text-[#1b221e]">
         <Preloader />
         <ScrollProgressBar />
-        <Navbar onEnquire={openEnquire} onNavigate={scrollToSection} />
+        <Navbar
+          onEnquire={openEnquire}
+          onNavigate={scrollToSection}
+          isNight={activeTimeTheme === 'night'}
+        />
 
         <main>
-          <Hero onEnquire={openEnquire} onNavigate={scrollToSection} />
+          <Hero
+            onEnquire={openEnquire}
+            onNavigate={scrollToSection}
+            timeTheme={activeTimeTheme}
+            timePref={timePref}
+            onSelectTimePref={handleSelectTimePref}
+          />
           <AboutAndHighlights onEnquire={openEnquire} />
           <MasterLayout onOpenLightbox={openLightbox} />
           <AmenitiesSection onOpenLightbox={openLightbox} onEnquire={openEnquire} />

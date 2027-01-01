@@ -7,9 +7,10 @@ import { EASE_LUXURY, MagneticWrap } from './MotionPrimitives';
 interface NavbarProps {
   onEnquire: (context: string) => void;
   onNavigate: (href: string, onDone?: () => void) => void;
+  isNight?: boolean;
 }
 
-export function Navbar({ onEnquire, onNavigate }: NavbarProps) {
+export function Navbar({ onEnquire, onNavigate, isNight = false }: NavbarProps) {
   const [scrolled, setScrolled] = useState(false);
   const [activeHref, setActiveHref] = useState('');
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -144,10 +145,14 @@ export function Navbar({ onEnquire, onNavigate }: NavbarProps) {
           initial={{ y: -24, opacity: 0 }}
           animate={{ y: 0, opacity: 1 }}
           transition={{ duration: 0.5, delay: 0.15, ease: EASE_LUXURY }}
-          className={`pointer-events-auto max-w-[1440px] mx-auto rounded-full px-3 sm:px-4 py-2 sm:py-2.5 flex items-center justify-between gap-3 transition-all duration-400 ${
-            scrolled
-              ? 'bg-[#f4f8f5]/96 backdrop-blur-2xl border border-[#9ab8a6]/65 shadow-[0_14px_42px_rgba(8,21,14,0.14)]'
-              : 'bg-[#ffffff]/90 backdrop-blur-xl border border-[#cfe0d5] shadow-[0_10px_30px_rgba(13,32,22,0.09)]'
+          className={`pointer-events-auto max-w-[1440px] mx-auto rounded-full px-3 sm:px-4 py-2 sm:py-2.5 flex items-center justify-between gap-3 transition-all duration-500 ${
+            isNight
+              ? scrolled
+                ? 'bg-[#08150e]/92 backdrop-blur-2xl border border-[#d9ebe0]/28 shadow-[0_14px_42px_rgba(0,0,0,0.45)]'
+                : 'bg-[#0b1b12]/70 backdrop-blur-xl border border-[#d9ebe0]/28 shadow-[0_12px_36px_rgba(0,0,0,0.3)]'
+              : scrolled
+                ? 'bg-[#f4f8f5]/96 backdrop-blur-2xl border border-[#9ab8a6]/65 shadow-[0_14px_42px_rgba(8,21,14,0.14)]'
+                : 'bg-[#ffffff]/90 backdrop-blur-xl border border-[#cfe0d5] shadow-[0_10px_30px_rgba(13,32,22,0.09)]'
           }`}
         >
           {/* Left Brand Emblem */}
@@ -158,11 +163,7 @@ export function Navbar({ onEnquire, onNavigate }: NavbarProps) {
           >
             <motion.div
               whileHover={{ scale: 1.03 }}
-              className={`rounded-full px-2.5 sm:px-3.5 py-1.5 transition-all duration-300 border ${
-                scrolled
-                  ? 'bg-white border-[#cfe0d5]/90 shadow-sm'
-                  : 'bg-white border-[#cfe0d5] shadow-sm'
-              }`}
+              className="rounded-full px-2.5 sm:px-3.5 py-1.5 transition-all duration-300 border bg-white border-[#cfe0d5] shadow-sm"
             >
               <img
                 src={BRAND.logo}
@@ -176,8 +177,8 @@ export function Navbar({ onEnquire, onNavigate }: NavbarProps) {
           <nav
             aria-label="Primary navigation"
             className={`hidden xl:flex items-center gap-0.5 rounded-full p-1 border transition-colors duration-300 ${
-              scrolled
-                ? 'bg-[#e8f1eb]/85 border-[#cfe0d5]'
+              isNight
+                ? 'bg-[#08150e]/55 border-[#ffffff]/14'
                 : 'bg-[#f4f8f5]/95 border-[#cfe0d5]'
             }`}
           >
@@ -190,15 +191,21 @@ export function Navbar({ onEnquire, onNavigate }: NavbarProps) {
                   onClick={(e) => handleLinkClick(e, link.href)}
                   className={`relative px-3.5 py-2 rounded-full text-[12px] font-semibold uppercase tracking-[0.06em] whitespace-nowrap transition-colors duration-150 ${
                     isActive
-                      ? 'text-[#ffffff]'
-                      : 'text-[#1b221e]/90 hover:text-[#0d2016]'
+                      ? isNight
+                        ? 'text-[#0d2016]'
+                        : 'text-[#ffffff]'
+                      : isNight
+                        ? 'text-[#ffffff]/90 hover:text-[#d9ebe0]'
+                        : 'text-[#1b221e]/90 hover:text-[#0d2016]'
                   }`}
                 >
                   {isActive && (
                     <motion.span
                       layoutId="navActivePill"
                       transition={{ type: 'spring', stiffness: 240, damping: 28 }}
-                      className="absolute inset-0 rounded-full bg-[#0d2016]"
+                      className={`absolute inset-0 rounded-full ${
+                        isNight ? 'bg-[#ffffff]' : 'bg-[#0d2016]'
+                      }`}
                     />
                   )}
                   <span className="relative z-10">{link.label}</span>
@@ -211,9 +218,17 @@ export function Navbar({ onEnquire, onNavigate }: NavbarProps) {
           <div className="flex items-center gap-2 shrink-0">
             <a
               href={BRAND.phoneTel}
-              className="hidden md:inline-flex items-center gap-2 rounded-full pl-2 pr-4 py-1.5 text-[13.5px] font-semibold tracking-wide transition-all duration-300 border border-[#0d2016]/20 text-[#0d2016] bg-white hover:border-[#1d5e39] hover:text-[#1d5e39]"
+              className={`hidden md:inline-flex items-center gap-2 rounded-full pl-2 pr-4 py-1.5 text-[13.5px] font-semibold tracking-wide transition-all duration-300 border ${
+                isNight
+                  ? 'border-[#d9ebe0]/38 text-[#ffffff] bg-[#143021]/70 hover:border-[#ffffff]'
+                  : 'border-[#0d2016]/20 text-[#0d2016] bg-white hover:border-[#1d5e39] hover:text-[#1d5e39]'
+              }`}
             >
-              <span className="w-7 h-7 rounded-full flex items-center justify-center bg-[#0d2016] text-[#ffffff]">
+              <span
+                className={`w-7 h-7 rounded-full flex items-center justify-center ${
+                  isNight ? 'bg-[#ffffff] text-[#0d2016]' : 'bg-[#0d2016] text-[#ffffff]'
+                }`}
+              >
                 <Phone className="w-3.5 h-3.5" />
               </span>
               <span className="tabular-nums">7888179243</span>
@@ -222,7 +237,11 @@ export function Navbar({ onEnquire, onNavigate }: NavbarProps) {
             <MagneticWrap className="hidden sm:inline-block">
               <button
                 onClick={() => onEnquire('General Project Enquiry')}
-                className="btn-sheen inline-flex items-center gap-1.5 rounded-full px-5 py-2.5 text-[12.5px] font-bold uppercase tracking-[0.11em] bg-[#0d2016] hover:bg-[#1a4d30] text-[#ffffff] border border-[#0d2016] shadow-[0_4px_14px_rgba(13,32,22,0.18)] transition-all duration-300 cursor-pointer"
+                className={`btn-sheen inline-flex items-center gap-1.5 rounded-full px-5 py-2.5 text-[12.5px] font-bold uppercase tracking-[0.11em] transition-all duration-300 cursor-pointer border ${
+                  isNight
+                    ? 'bg-[#ffffff] hover:bg-[#e4efe8] text-[#0d2016] border-[#d4e4da]/40'
+                    : 'bg-[#0d2016] hover:bg-[#1a4d30] text-[#ffffff] border-[#0d2016] shadow-[0_4px_14px_rgba(13,32,22,0.18)]'
+                }`}
               >
                 <span>Enquire</span>
                 <ArrowUpRight className="w-4 h-4" />
@@ -232,7 +251,11 @@ export function Navbar({ onEnquire, onNavigate }: NavbarProps) {
             <button
               onClick={() => setMobileOpen(true)}
               aria-label="Open menu"
-              className="xl:hidden inline-flex items-center justify-center w-10 h-10 rounded-full border border-[#0d2016]/22 text-[#0d2016] bg-white hover:bg-[#0d2016] hover:text-[#ffffff] transition-colors cursor-pointer"
+              className={`xl:hidden inline-flex items-center justify-center w-10 h-10 rounded-full border transition-colors cursor-pointer ${
+                isNight
+                  ? 'border-[#d9ebe0]/40 text-[#d9ebe0] bg-[#08150e]/55 hover:bg-[#ffffff] hover:text-[#0d2016]'
+                  : 'border-[#0d2016]/22 text-[#0d2016] bg-white hover:bg-[#0d2016] hover:text-[#ffffff]'
+              }`}
             >
               <Menu className="w-5 h-5" />
             </button>

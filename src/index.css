@@ -305,6 +305,71 @@ html.lenis body {
   perspective: 900px;
 }
 
+/* =====================================================================
+   Time-of-Day Night Dark Theme (applies cleanly when hour >= 20 or < 5,
+   or when visitor picks Night in the Hero atmosphere switcher)
+   ===================================================================== */
+html[data-time-theme="night"],
+html[data-time-theme="night"] body {
+  background-color: #08150e;
+  color: #edf4ef;
+}
+
+html[data-time-theme="night"] section.cream-pattern {
+  background-color: #0b1b12 !important;
+  background-image: radial-gradient(rgba(217, 235, 224, 0.05) 0.8px, transparent 0.8px) !important;
+}
+
+html[data-time-theme="night"] section.cream-pattern .bg-white,
+html[data-time-theme="night"] section.cream-pattern [class*="bg-[#ffffff]"],
+html[data-time-theme="night"] section.cream-pattern [class*="bg-[#f4f8f5]"] {
+  background-color: #11261a !important;
+  border-color: rgba(217, 235, 224, 0.16) !important;
+  color: #eef5f0 !important;
+}
+
+html[data-time-theme="night"] section.cream-pattern [class*="text-[#0d2016]"],
+html[data-time-theme="night"] section.cream-pattern [class*="text-[#1b221e]"] {
+  color: #f3f8f5 !important;
+}
+
+html[data-time-theme="night"] section.cream-pattern [class*="text-[#1d5e39]"] {
+  color: #9ed4b3 !important;
+}
+
+html[data-time-theme="night"] section.cream-pattern [class*="text-[#4e5852]"],
+html[data-time-theme="night"] section.cream-pattern [class*="text-[#5b635d]"] {
+  color: #b7c8be !important;
+}
+
+html[data-time-theme="night"] section.cream-pattern [class*="border-[#cfe0d5]"],
+html[data-time-theme="night"] section.cream-pattern [class*="border-[#e8f1eb]"] {
+  border-color: rgba(217, 235, 224, 0.16) !important;
+}
+
+html[data-time-theme="night"] section.cream-pattern [class*="bg-[#e8f1eb]"] {
+  background-color: #173424 !important;
+}
+
+html[data-time-theme="night"] section.cream-pattern .btn-sheen[class*="bg-[#0d2016]"] {
+  background-color: #ffffff !important;
+  color: #0d2016 !important;
+  border-color: #ffffff !important;
+}
+
+html[data-time-theme="night"] section.cream-pattern [class*="bg-[#0d2016]"]:not(.btn-sheen):not([class*="rounded-full"]) {
+  background-color: #163624 !important;
+}
+
+@keyframes star-twinkle {
+  0%, 100% { opacity: 0.25; transform: scale(0.85); }
+  50% { opacity: 0.95; transform: scale(1.15); }
+}
+
+.animate-twinkle {
+  animation: star-twinkle 3.2s ease-in-out infinite;
+}
+
 @media (max-width: 767px) {
   .animate-float {
     animation: none;
