@@ -198,16 +198,10 @@ export function Hero({
               initial={{ y: '100%', opacity: 0 }}
               animate={{ y: '0%', opacity: 1 }}
               transition={{ duration: 0.65, delay: 0.18, ease: EASE_LUXURY }}
-              className={`font-serif text-[2.35rem] min-[400px]:text-[2.8rem] sm:text-[4rem] lg:text-[4.85rem] leading-[1.12] font-bold tracking-[-0.02em] transition-colors duration-500 ${
-                isNight ? 'text-[#ffffff]' : 'text-[#143520]'
-              }`}
+              className="font-serif text-[2.35rem] min-[400px]:text-[2.8rem] sm:text-[4rem] lg:text-[4.85rem] leading-[1.12] font-bold tracking-[-0.02em] text-[#ffffff]"
             >
               Tharwani{' '}
-              <span
-                className={`italic font-semibold transition-colors duration-500 ${
-                  isNight ? 'text-[#d5ebdd]' : 'text-[#235535]'
-                }`}
-              >
+              <span className="italic font-semibold text-[#ffffff]">
                 Parkglen
               </span>
             </motion.h1>
@@ -220,11 +214,7 @@ export function Hero({
             transition={{ duration: 0.6, delay: 0.28, ease: EASE_LUXURY }}
             className="mt-2.5 sm:mt-3.5"
           >
-            <p
-              className={`font-serif italic text-[1.2rem] min-[400px]:text-[1.35rem] sm:text-[1.9rem] lg:text-[2.2rem] font-semibold leading-snug transition-colors duration-500 ${
-                isNight ? 'text-[#f7faf7]' : 'text-[#143520]'
-              }`}
-            >
+            <p className="font-serif italic text-[1.2rem] min-[400px]:text-[1.35rem] sm:text-[1.9rem] lg:text-[2.2rem] font-semibold leading-snug text-[#ffffff]">
               Where Family Luxury Moments Begin
             </p>
           </motion.div>
