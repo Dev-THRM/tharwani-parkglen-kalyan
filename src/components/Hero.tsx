@@ -193,11 +193,15 @@ export function Hero({
       >
         <div className="max-w-3xl">
           {/* Main Project Title */}
-          <div className="overflow-hidden pb-3 -mb-3 pr-2">
+          <div className="overflow-hidden py-4 -my-4 px-4 -mx-4">
             <motion.h1
               initial={{ y: '100%', opacity: 0 }}
               animate={{ y: '0%', opacity: 1 }}
               transition={{ duration: 0.65, delay: 0.18, ease: EASE_LUXURY }}
+              style={{
+                textShadow:
+                  '0 1px 4px rgba(12,30,18,0.92), 0 3px 14px rgba(12,30,18,0.72), 0 8px 30px rgba(12,30,18,0.48)',
+              }}
               className="font-serif text-[2.35rem] min-[400px]:text-[2.8rem] sm:text-[4rem] lg:text-[4.85rem] leading-[1.12] font-bold tracking-[-0.02em] text-[#ffffff]"
             >
               Tharwani{' '}
@@ -214,7 +218,13 @@ export function Hero({
             transition={{ duration: 0.6, delay: 0.28, ease: EASE_LUXURY }}
             className="mt-2.5 sm:mt-3.5"
           >
-            <p className="font-serif italic text-[1.2rem] min-[400px]:text-[1.35rem] sm:text-[1.9rem] lg:text-[2.2rem] font-semibold leading-snug text-[#ffffff]">
+            <p
+              style={{
+                textShadow:
+                  '0 1px 3px rgba(12,30,18,0.95), 0 2px 12px rgba(12,30,18,0.78), 0 6px 24px rgba(12,30,18,0.52)',
+              }}
+              className="font-serif italic text-[1.2rem] min-[400px]:text-[1.35rem] sm:text-[1.9rem] lg:text-[2.2rem] font-semibold leading-snug text-[#ffffff]"
+            >
               Where Family Luxury Moments Begin
             </p>
           </motion.div>
