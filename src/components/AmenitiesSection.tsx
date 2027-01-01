@@ -98,7 +98,7 @@ export function AmenitiesSection({ onOpenLightbox, onEnquire }: AmenitiesSection
       ? AMENITIES_LIST
       : AMENITIES_LIST.filter((a) => a.category === activeTab);
 
-  const visibleItems = activeTab === 'all' && !showAll ? filtered.slice(0, 12) : filtered;
+  const visibleItems = activeTab === 'all' && !showAll ? filtered.slice(0, 8) : filtered;
 
   return (
     <section
@@ -109,46 +109,48 @@ export function AmenitiesSection({ onOpenLightbox, onEnquire }: AmenitiesSection
       <RoyalCrest light className="absolute -right-12 top-20 hidden lg:block" />
 
       <div className="max-w-[1380px] mx-auto px-4 sm:px-8 relative z-10">
-        {/* Animated layoutId Category Tabs — Single swipeable row on mobile */}
-        <div className="flex flex-nowrap overflow-x-auto no-scrollbar justify-start sm:flex-wrap sm:justify-center gap-2 sm:gap-2.5 -mx-4 px-4 sm:mx-0 sm:px-0 pb-1">
-          {TABS.map((tab) => {
-            const isActive = activeTab === tab.id;
-            return (
-              <button
-                key={tab.id}
-                onClick={() => {
-                  setActiveTab(tab.id);
-                  setShowAll(false);
-                }}
-                className={`relative shrink-0 whitespace-nowrap px-4 sm:px-5 py-2.5 rounded-full text-[11.5px] sm:text-[12px] font-bold tracking-wide transition-colors cursor-pointer ${
-                  isActive
-                    ? 'text-[#2f6f46]'
-                    : 'text-[#ffffff]/88 hover:text-[#d5ebdd] border border-[#ffffff]/25'
-                }`}
-              >
-                {isActive && (
-                  <motion.span
-                    layoutId="amenityTabPill"
-                    transition={{ type: 'spring', stiffness: 360, damping: 32 }}
-                    className="absolute inset-0 rounded-full bg-[#ffffff] border border-[#d4e4da]/35"
-                  />
-                )}
-                <span className="relative z-10 flex items-center gap-2">
-                  {tab.label}
-                  <span
-                    className={`text-[10.5px] px-1.5 py-0.5 rounded-full ${
-                      isActive ? 'bg-[#2f6f46]/12 text-[#2f6f46]' : 'bg-[#ffffff]/15 text-[#d5ebdd]'
-                    }`}
-                  >
-                    {tab.count}
+        {/* Animated layoutId Category Tabs inside sleek recessed pill track — Single swipeable row on mobile */}
+        <div className="flex justify-start sm:justify-center -mx-4 px-4 sm:mx-0 sm:px-0">
+          <div className="inline-flex flex-nowrap sm:flex-wrap overflow-x-auto no-scrollbar gap-1 sm:gap-1.5 rounded-full bg-[#235535]/55 border border-white/18 p-1.5 backdrop-blur-md max-w-full">
+            {TABS.map((tab) => {
+              const isActive = activeTab === tab.id;
+              return (
+                <button
+                  key={tab.id}
+                  onClick={() => {
+                    setActiveTab(tab.id);
+                    setShowAll(false);
+                  }}
+                  className={`relative shrink-0 whitespace-nowrap px-4 sm:px-5 py-2.5 rounded-full text-[11.5px] sm:text-[12px] font-bold tracking-wide transition-colors cursor-pointer ${
+                    isActive
+                      ? 'text-[#2f6f46]'
+                      : 'text-[#ffffff]/88 hover:text-[#d5ebdd]'
+                  }`}
+                >
+                  {isActive && (
+                    <motion.span
+                      layoutId="amenityTabPill"
+                      transition={{ type: 'spring', stiffness: 360, damping: 32 }}
+                      className="absolute inset-0 rounded-full bg-[#ffffff]"
+                    />
+                  )}
+                  <span className="relative z-10 flex items-center gap-2">
+                    {tab.label}
+                    <span
+                      className={`text-[10.5px] px-1.5 py-0.5 rounded-full tabular-nums ${
+                        isActive ? 'bg-[#e6f2ea] text-[#2f6f46]' : 'bg-[#ffffff]/15 text-[#d5ebdd]'
+                      }`}
+                    >
+                      {tab.count}
+                    </span>
                   </span>
-                </span>
-              </button>
-            );
-          })}
+                </button>
+              );
+            })}
+          </div>
         </div>
 
-        {/* Amenity 3D Tilt Cards on Cream White Surfaces */}
+        {/* Amenity 3D Tilt Cards — Clean White Editorial Surfaces */}
         <AnimatePresence mode="wait">
           <motion.div
             key={`${activeTab}-${showAll}`}
@@ -156,7 +158,7 @@ export function AmenitiesSection({ onOpenLightbox, onEnquire }: AmenitiesSection
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -12 }}
             transition={{ duration: 0.35, ease: EASE_LUXURY }}
-            className="mt-11 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5"
+            className="mt-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5"
           >
             {visibleItems.map((item, idx) => (
               <motion.div
@@ -165,7 +167,7 @@ export function AmenitiesSection({ onOpenLightbox, onEnquire }: AmenitiesSection
                 animate={{ opacity: 1, y: 0, scale: 1 }}
                 transition={{
                   duration: 0.4,
-                  delay: Math.min(idx * 0.03, 0.28),
+                  delay: Math.min(idx * 0.03, 0.24),
                   ease: EASE_LUXURY,
                 }}
               >
@@ -176,9 +178,9 @@ export function AmenitiesSection({ onOpenLightbox, onEnquire }: AmenitiesSection
                       `${item.number ? `${item.number} · ` : ''}${item.name} (${item.categoryLabel})`
                     )
                   }
-                  className="group rounded-2xl overflow-hidden bg-white text-[#1b221e] border border-white/90 hover:border-[#c7dfd0] transition-all duration-300 cursor-pointer flex flex-col shadow-[0_14px_34px_rgba(35,85,53,0.22)]"
+                  className="group rounded-2xl overflow-hidden bg-white text-[#1b221e] border border-white/95 hover:border-[#c6dacb] transition-all duration-300 cursor-pointer flex flex-col h-full shadow-[0_14px_34px_rgba(29,71,44,0.2)]"
                 >
-                  <div className="relative aspect-[16/10] overflow-hidden bg-[#255938]">
+                  <div className="relative aspect-[16/10] overflow-hidden bg-[#eef4ef]">
                     <img
                       src={item.image}
                       alt={item.name}
@@ -186,26 +188,25 @@ export function AmenitiesSection({ onOpenLightbox, onEnquire }: AmenitiesSection
                       height={250}
                       loading="lazy"
                       decoding="async"
-                      className="w-full h-full object-cover scale-[1.1] group-hover:scale-[1.19] transition-transform duration-700 ease-out"
+                      className="w-full h-full object-cover scale-[1.08] group-hover:scale-[1.14] transition-transform duration-700 ease-out"
                     />
-                    <div className="absolute inset-0 bg-gradient-to-t from-[#235535]/55 via-transparent to-transparent opacity-50 group-hover:opacity-25 transition-opacity" />
-
-                    {item.number && (
-                      <span className="absolute top-3 left-3 w-8 h-8 rounded-full bg-white/95 border border-[#c7dfd0] text-[#2f6f46] text-[11px] font-bold flex items-center justify-center shadow-md backdrop-blur-sm">
-                        {item.number}
-                      </span>
-                    )}
-
-                    <span className="absolute top-3 right-3 w-8 h-8 rounded-full bg-[#2f6f46]/80 text-white flex items-center justify-center opacity-90 sm:opacity-0 sm:group-hover:opacity-100 transition-opacity shadow-md backdrop-blur-sm">
+                    <span className="absolute top-3 right-3 w-8 h-8 rounded-full bg-white/92 text-[#2f6f46] flex items-center justify-center opacity-90 sm:opacity-0 sm:group-hover:opacity-100 transition-opacity backdrop-blur-sm">
                       <Expand className="w-3.5 h-3.5" />
                     </span>
                   </div>
 
                   <div className="p-4 sm:p-5 flex-1 flex flex-col bg-white">
-                    <span className="text-[10px] uppercase tracking-[0.18em] text-[#327a4d] font-bold">
-                      {item.categoryLabel}
-                    </span>
-                    <h3 className="mt-1 font-serif text-[20px] leading-snug text-[#1b221e] font-semibold group-hover:text-[#2f6f46] transition-colors">
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="text-[10px] uppercase tracking-[0.16em] text-[#327a4d] font-bold">
+                        {item.categoryLabel}
+                      </span>
+                      {item.number && (
+                        <span className="inline-flex items-center justify-center rounded-md bg-[#e6f2ea] text-[#2f6f46] text-[10.5px] font-bold px-2 py-0.5 tabular-nums">
+                          {item.number}
+                        </span>
+                      )}
+                    </div>
+                    <h3 className="mt-2 font-serif text-[19px] leading-snug text-[#1b221e] font-bold group-hover:text-[#2f6f46] transition-colors">
                       {item.name}
                     </h3>
                     <p className="mt-1.5 text-[12.8px] leading-[1.6] text-[#4e5852]">
@@ -222,10 +223,10 @@ export function AmenitiesSection({ onOpenLightbox, onEnquire }: AmenitiesSection
         {activeTab === 'all' && !showAll && (
           <div className="mt-10 text-center">
             <motion.button
-              whileHover={{ scale: 1.04 }}
-              whileTap={{ scale: 0.96 }}
+              whileHover={{ scale: 1.03 }}
+              whileTap={{ scale: 0.97 }}
               onClick={() => setShowAll(true)}
-              className="btn-sheen inline-flex items-center gap-2 rounded-full bg-[#ffffff] text-[#2f6f46] px-7 py-3.5 text-xs font-bold uppercase tracking-[0.14em] hover:bg-[#d5ebdd] hover:text-[#235535] transition-colors cursor-pointer shadow-lg"
+              className="btn-sheen inline-flex items-center gap-2 rounded-full bg-[#ffffff] text-[#2f6f46] px-7 py-3.5 text-xs font-bold uppercase tracking-[0.14em] hover:bg-[#e6f2ea] transition-colors cursor-pointer"
             >
               <Sparkles className="w-3.5 h-3.5" />
               Show All {AMENITIES_LIST.length} Amenities
@@ -233,10 +234,10 @@ export function AmenitiesSection({ onOpenLightbox, onEnquire }: AmenitiesSection
           </div>
         )}
 
-        {/* Real Project Renders Showcase — Equal Symmetric Grid */}
+        {/* Real Project Renders Showcase — Equal Symmetric Crisp White Gallery Cards */}
         <Reveal delay={0.12}>
           <div className="mt-16 pt-12 border-t border-[#ffffff]/18">
-            <div className="mb-6">
+            <div className="mb-7">
               <p className="text-[10.5px] uppercase tracking-[0.22em] text-[#d5ebdd] font-bold flex items-center gap-2">
                 <Sparkles className="w-3.5 h-3.5" />
                 Actual Architectural Renders
@@ -253,9 +254,9 @@ export function AmenitiesSection({ onOpenLightbox, onEnquire }: AmenitiesSection
                   type="button"
                   whileHover={{ y: -4 }}
                   onClick={() => onOpenLightbox(render.src, render.title)}
-                  className="group block w-full text-left rounded-2xl overflow-hidden border border-[#d5ebdd]/22 bg-[#3b8254]/70 hover:border-[#d5ebdd]/65 transition-all cursor-pointer shadow-lg"
+                  className="group flex flex-col w-full text-left rounded-2xl overflow-hidden bg-white text-[#1b221e] border border-white/95 hover:border-[#c6dacb] transition-all cursor-pointer shadow-[0_14px_34px_rgba(29,71,44,0.2)]"
                 >
-                  <div className="relative aspect-[16/10] w-full overflow-hidden">
+                  <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#eef4ef]">
                     <img
                       src={render.src}
                       alt={render.title}
@@ -265,16 +266,20 @@ export function AmenitiesSection({ onOpenLightbox, onEnquire }: AmenitiesSection
                       decoding="async"
                       className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                     />
-                    <div className="absolute inset-0 bg-gradient-to-t from-[#235535]/82 via-transparent to-transparent" />
-                    <span className="absolute top-3 left-3 rounded-full bg-[#2f6f46]/88 backdrop-blur-sm border border-[#d5ebdd]/40 px-2.5 py-0.5 text-[9.5px] font-bold uppercase tracking-[0.14em] text-[#d5ebdd]">
-                      {render.tag}
-                    </span>
-                    <span className="absolute top-3 right-3 w-8 h-8 rounded-full bg-[#2f6f46]/75 text-[#ffffff] flex items-center justify-center opacity-90 sm:opacity-0 sm:group-hover:opacity-100 transition-opacity backdrop-blur-sm">
+                    <span className="absolute top-3 right-3 w-8 h-8 rounded-full bg-white/92 text-[#2f6f46] flex items-center justify-center opacity-90 sm:opacity-0 sm:group-hover:opacity-100 transition-opacity backdrop-blur-sm">
                       <Expand className="w-3.5 h-3.5" />
                     </span>
-                    <div className="absolute bottom-3 left-3.5 right-3.5 font-serif text-[15px] sm:text-base font-semibold text-[#ffffff] leading-snug">
-                      {render.title}
+                  </div>
+                  <div className="p-3.5 sm:p-4 flex items-center justify-between gap-2.5 flex-1 bg-white">
+                    <div className="min-w-0">
+                      <div className="text-[9.5px] font-bold uppercase tracking-[0.16em] text-[#327a4d]">
+                        {render.tag}
+                      </div>
+                      <div className="mt-0.5 font-serif text-[15px] font-bold text-[#1b221e] group-hover:text-[#2f6f46] transition-colors leading-snug">
+                        {render.title}
+                      </div>
                     </div>
+                    <Expand className="w-3.5 h-3.5 text-[#327a4d]/70 shrink-0 group-hover:text-[#2f6f46] transition-colors" />
                   </div>
                 </motion.button>
               ))}
@@ -354,16 +359,13 @@ export function AmenitiesSection({ onOpenLightbox, onEnquire }: AmenitiesSection
                   viewport={{ once: true, amount: 'some' }}
                   transition={{ delay: idx * 0.04, duration: 0.48, ease: EASE_LUXURY }}
                   whileHover={{ y: -4 }}
-                  className="rounded-xl bg-white border border-white/90 p-4 flex items-start gap-3 transition-all shadow-[0_10px_26px_rgba(35,85,53,0.2)] group"
+                  className="rounded-2xl bg-white border border-white/95 p-4 flex items-start gap-3.5 transition-all shadow-[0_10px_26px_rgba(29,71,44,0.18)] group"
                 >
-                  <motion.span
-                    whileHover={{ rotate: 12, scale: 1.15 }}
-                    className="shrink-0 mt-0.5"
-                  >
-                    <CheckCircle2 className="w-4.5 h-4.5 text-[#2f6f46]" />
-                  </motion.span>
-                  <div>
-                    <div className="text-[14px] font-bold text-[#1b221e]">{feat.title}</div>
+                  <div className="w-9 h-9 rounded-xl bg-[#e6f2ea] border border-[#c6dacb] flex items-center justify-center shrink-0 group-hover:bg-[#2f6f46] group-hover:text-white transition-colors text-[#2f6f46]">
+                    <CheckCircle2 className="w-4.5 h-4.5" strokeWidth={1.9} />
+                  </div>
+                  <div className="min-w-0">
+                    <div className="text-[14px] font-bold text-[#1b221e] leading-snug">{feat.title}</div>
                     <div className="text-[12.2px] leading-relaxed text-[#4e5852] mt-0.5">
                       {feat.desc}
                     </div>
