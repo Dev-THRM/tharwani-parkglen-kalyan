@@ -12,6 +12,7 @@ import {
 } from 'lucide-react';
 import { BRAND, FAQ_ITEMS } from '../data/siteContent';
 import { submitLead } from '../lib/submitLead';
+import { InstagramSection } from './InstagramSection';
 import { EASE_LUXURY, MagneticWrap, Reveal, SectionHeading } from './MotionPrimitives';
 
 interface FaqAndContactProps {
@@ -431,6 +432,9 @@ export function FaqAndContact({ onEnquire, onOpenLegal, onNavigate }: FaqAndCont
           </div>
         </div>
       </section>
+
+      {/* Instagram Reels & Posts — Infinite Left-Moving 9:16 Showcase */}
+      <InstagramSection />
 
       {/* Footer & Legal Disclaimer (Deep Royal Green) */}
       <footer className="bg-[#235535] text-[#ffffff]/80 border-t border-[#d5ebdd]/30 pt-12 pb-[calc(6.5rem+env(safe-area-inset-bottom))] lg:pb-12">

@@ -23,6 +23,7 @@ export const BRAND = {
   metroLine5Url:
     'https://mmrda.maharashtra.gov.in/en/projects/transport/metro-line-5/overview#gsc.tab=0',
   youtubeUrl: 'https://www.youtube.com/@salesteam',
+  instagramUrl: 'https://www.instagram.com/tharwaniparkglenkalyan.in/',
   whatsappUrl:
     'https://wa.me/918369309759?text=Hello..!!%20I%27m%20Interested.%20I%20Would%20Like%20To%20Know%20More%20About%20Tharwani%20Parkglen%20Kalyan%20West.',
   logo: '/images/brand/logo.webp',
