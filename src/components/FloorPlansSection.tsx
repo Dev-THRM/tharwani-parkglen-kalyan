@@ -145,7 +145,7 @@ export function FloorPlansSection({ onEnquire }: FloorPlansSectionProps) {
 
                   <p className="mt-3 text-[11.5px] text-[#5b635d]">
                     Note: Availability varies by tower and floor. Contact the sales office at +91
-                    8369309759 for the latest official floor plans and cost sheets.
+                    9987594226 for the latest official floor plans and cost sheets.
                   </p>
                 </div>
 

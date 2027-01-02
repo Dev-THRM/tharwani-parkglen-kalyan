@@ -2,14 +2,12 @@ import { useMemo, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
   CheckCircle2,
-  ExternalLink,
   Loader2,
   MapPin,
   Minus,
   Phone,
   Plus,
   RefreshCw,
-  ShieldCheck,
 } from 'lucide-react';
 import { BRAND, FAQ_ITEMS } from '../data/siteContent';
 import { submitLead } from '../lib/submitLead';
@@ -43,7 +41,7 @@ export function FaqAndContact({ onEnquire, onOpenLegal, onNavigate }: FaqAndCont
 
   const whatsappPrefill = useMemo(() => {
     const msg = `Hello! I'm ${name || 'interested'}. I would like to know more about Tharwani Parkglen Kalyan West.`;
-    return `https://wa.me/918369309759?text=${encodeURIComponent(msg)}`;
+    return `https://wa.me/919987594226?text=${encodeURIComponent(msg)}`;
   }, [name]);
 
   const handleSubmit = async (e: React.FormEvent) => {
@@ -214,39 +212,6 @@ export function FaqAndContact({ onEnquire, onOpenLegal, onNavigate }: FaqAndCont
                   </div>
                 </a>
               </div>
-
-              {/* MahaRERA QR Card */}
-              <Reveal delay={0.18}>
-                <motion.div
-                  whileHover={{ y: -4, boxShadow: '0 24px 60px rgba(255,255,255,0.16)' }}
-                  transition={{ duration: 0.3, ease: EASE_LUXURY }}
-                  className="mt-7 rounded-2xl bg-[#fbfdfb] text-[#1b221e] p-4 sm:p-5 flex items-center gap-3.5 sm:gap-5 max-w-md shadow-2xl border-2 border-[#d5ebdd]/60"
-                >
-                  <img
-                    src={BRAND.reraQr}
-                    alt={`MahaRERA QR Code ${BRAND.reraNumber}`}
-                    className="w-20 h-20 sm:w-24 sm:h-24 rounded-xl border border-[#c7dfd0] p-1 bg-white shrink-0"
-                  />
-                  <div className="min-w-0">
-                    <div className="inline-flex items-center gap-1.5 text-[10px] sm:text-[10.5px] font-bold uppercase tracking-[0.14em] sm:tracking-[0.16em] text-[#2f6f46]">
-                      <ShieldCheck className="w-3.5 h-3.5 shrink-0" />
-                      MahaRERA Registered
-                    </div>
-                    <div className="font-mono text-[12.5px] sm:text-[14.5px] font-bold text-[#2f6f46] mt-1 break-all">
-                      {BRAND.reraNumber}
-                    </div>
-                    <a
-                      href={BRAND.reraPortalUrl}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="mt-2 inline-flex items-center gap-1 text-[11.5px] font-bold text-[#327a4d] hover:underline"
-                    >
-                      Verify on MahaRERA Portal
-                      <ExternalLink className="w-3 h-3" />
-                    </a>
-                  </div>
-                </motion.div>
-              </Reveal>
             </div>
 
             {/* Right Interactive Enquiry Form (Cream White Card) */}

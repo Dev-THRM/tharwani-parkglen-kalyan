@@ -114,7 +114,7 @@ export function EnquiryModal({ open, context, onClose, onSubmitted }: EnquiryMod
                   </p>
                 )}
                 <a
-                  href={`https://wa.me/918369309759?text=${encodeURIComponent(
+                  href={`https://wa.me/919987594226?text=${encodeURIComponent(
                     `Hi, I'm ${fullName}. Requesting: ${context} for Tharwani Parkglen Kalyan West.`
                   )}`}
                   target="_blank"

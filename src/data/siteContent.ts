@@ -6,8 +6,8 @@ export const BRAND = {
   developerAlt: 'Tharwani Realty',
   locationShort: 'Near Khadakpada, Kalyan West',
   address: 'Near Khadakpada, Kalyan West, Thane, Maharashtra – 421301',
-  phoneDisplay: '+91 8369309759',
-  phoneTel: 'tel:+918369309759',
+  phoneDisplay: '+91 9987594226',
+  phoneTel: 'tel:+919987594226',
   reraNumber: 'PM1331012601760',
   reraPortalUrl: 'https://maharera.maharashtra.gov.in/',
   partnerRera: 'A51700004753',
@@ -20,7 +20,7 @@ export const BRAND = {
     'https://mmrda.maharashtra.gov.in/en/projects/transport/metro-line-5/overview#gsc.tab=0',
   youtubeUrl: 'https://www.youtube.com/@salesteam',
   whatsappUrl:
-    'https://wa.me/918369309759?text=Hello..!!%20I%27m%20Interested.%20I%20Would%20Like%20To%20Know%20More%20About%20Tharwani%20Parkglen%20Kalyan%20West.',
+    'https://wa.me/919987594226?text=Hello..!!%20I%27m%20Interested.%20I%20Would%20Like%20To%20Know%20More%20About%20Tharwani%20Parkglen%20Kalyan%20West.',
   logo: '/images/brand/logo.webp',
   reraQr: '/images/brand/rera-qr.webp',
 };
@@ -50,7 +50,7 @@ export const OVERVIEW_PARAGRAPHS = [
 ];
 
 export const CONTACT_CALLOUT =
-  'Contact Tharwani Parkglen Kalyan West on +91 8369309759 for a site visit, appointment, floor plan, brochure, sample flat video, sales office address, virtual tour, cost sheet, payment plan, construction updates, latest project details, and complete property information.';
+  'Contact Tharwani Parkglen Kalyan West on +91 9987594226 for a site visit, appointment, floor plan, brochure, sample flat video, sales office address, virtual tour, cost sheet, payment plan, construction updates, latest project details, and complete property information.';
 
 export interface HighlightItem {
   label: string;
@@ -800,7 +800,7 @@ export const FAQ_ITEMS = [
   },
   {
     q: 'How can I schedule a site visit?',
-    a: 'Contact +91 8369309759 to book a site visit, request a brochure, or receive complete project details.',
+    a: 'Contact +91 9987594226 to book a site visit, request a brochure, or receive complete project details.',
   },
 ];
 
