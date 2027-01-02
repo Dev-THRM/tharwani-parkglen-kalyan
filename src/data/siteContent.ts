@@ -638,7 +638,7 @@ export const CONNECTIVITY_CATEGORIES: ConnectivityCategory[] = [
       { name: 'Kalyan Junction', time: '10 Mins', minutes: 10 },
       {
         name: 'Metro Line 5 (Proposed)',
-        time: 'Within 5 Mins',
+        time: '5 Mins',
         minutes: 5,
         href: BRAND.metroLine5Url,
       },
@@ -649,18 +649,18 @@ export const CONNECTIVITY_CATEGORIES: ConnectivityCategory[] = [
     label: 'Malls & Entertainment',
     items: [
       { name: 'Metro Junction Mall', time: '12 Mins', minutes: 12 },
-      { name: 'Multiplexes', time: 'Within 5 Mins', minutes: 5 },
-      { name: 'Khadakpada / Godrej Hill', time: 'Within 5 Mins', minutes: 5 },
+      { name: 'Multiplexes', time: '5 Mins', minutes: 5 },
+      { name: 'Khadakpada / Godrej Hill', time: '5 Mins', minutes: 5 },
     ],
   },
   {
     id: 'education-health',
     label: 'Education & Healthcare',
     items: [
-      { name: 'International Schools', time: 'Within 5 Mins', minutes: 5 },
-      { name: 'Degree Colleges', time: 'Within 5 Mins', minutes: 5 },
-      { name: 'Multi-Speciality Hospitals', time: 'Within 5 Mins', minutes: 5 },
-      { name: 'Diagnostic Centres', time: 'Within 5 Mins', minutes: 5 },
+      { name: 'International Schools', time: '5 Mins', minutes: 5 },
+      { name: 'Degree Colleges', time: '5 Mins', minutes: 5 },
+      { name: 'Multi-Speciality Hospitals', time: '5 Mins', minutes: 5 },
+      { name: 'Diagnostic Centres', time: '5 Mins', minutes: 5 },
     ],
   },
   {
@@ -670,7 +670,7 @@ export const CONNECTIVITY_CATEGORIES: ConnectivityCategory[] = [
       { name: 'Navi Mumbai Airport', time: '45 Mins*', minutes: 45 },
       { name: 'Thane Business District', time: '30 Mins', minutes: 30 },
       { name: 'Mumbai-Nashik Highway', time: '10 Mins', minutes: 10 },
-      { name: 'Commercial Markets', time: 'Within 5 Mins', minutes: 5 },
+      { name: 'Commercial Markets', time: '5 Mins', minutes: 5 },
     ],
   },
 ];
