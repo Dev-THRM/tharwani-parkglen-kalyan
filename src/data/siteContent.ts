@@ -19,6 +19,7 @@ export const BRAND = {
   metroLine5Url:
     'https://mmrda.maharashtra.gov.in/en/projects/transport/metro-line-5/overview#gsc.tab=0',
   youtubeUrl: 'https://www.youtube.com/@salesteam',
+  instagramUrl: 'https://www.instagram.com/tharwaniparkglenkalyan.in/',
   whatsappUrl:
     'https://wa.me/918369309759?text=Hello..!!%20I%27m%20Interested.%20I%20Would%20Like%20To%20Know%20More%20About%20Tharwani%20Parkglen%20Kalyan%20West.',
   logo: '/images/brand/logo.webp',
@@ -589,7 +590,7 @@ export const FLOOR_PLANS: FloorPlan[] = [
     config: '3 BHK Flat',
     group: '3 BHK',
     carpet: 'On Request',
-    price: '₹1.30 Cr*',
+    price: '₹1.03 Cr*',
     image: '/images/plans/3bhk-865.webp',
     badge: 'Grand Family Home',
     summary:
