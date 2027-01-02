@@ -74,7 +74,7 @@ export function EnquiryModal({ open, context, onClose, onSubmitted }: EnquiryMod
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             onClick={onClose}
-            className="absolute inset-0 bg-[#235535]/78 backdrop-blur-sm"
+            className="absolute inset-0 bg-black/55 backdrop-blur-md"
           />
           <motion.div
             initial={{ opacity: 0, scale: 0.93, y: 20 }}
@@ -223,7 +223,7 @@ export function LightboxModal({ image, onClose }: LightboxProps) {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             onClick={onClose}
-            className="absolute inset-0 bg-[#235535]/92 backdrop-blur-md"
+            className="absolute inset-0 bg-black/85 backdrop-blur-md"
           />
           <motion.div
             initial={{ opacity: 0, scale: 0.93 }}
@@ -270,7 +270,7 @@ export function LegalModal({ docKey, onClose }: LegalModalProps) {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             onClick={onClose}
-            className="absolute inset-0 bg-[#235535]/82 backdrop-blur-sm"
+            className="absolute inset-0 bg-black/60 backdrop-blur-md"
           />
           <motion.div
             initial={{ opacity: 0, y: 20, scale: 0.96 }}
