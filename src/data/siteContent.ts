@@ -636,16 +636,14 @@ export const CONNECTIVITY_CATEGORIES: ConnectivityCategory[] = [
     id: 'rail-metro',
     label: 'Rail & Metro',
     items: [
-      { name: 'Kalyan Junction', distance: '6 Km', time: '15 Mins', minutes: 15 },
+      { name: 'Kalyan Junction', distance: '4 Km', time: '10 Mins', minutes: 10 },
       {
         name: 'Metro Line 5 (Proposed)',
-        distance: '4 Km',
-        time: '10 Mins',
-        minutes: 10,
+        distance: '2 Km',
+        time: '5 Mins',
+        minutes: 5,
         href: BRAND.metroLine5Url,
       },
-      { name: 'Shahad Station', distance: '5 Km', time: '12 Mins', minutes: 12 },
-      { name: 'Ambivli Station', distance: '7 Km', time: '18 Mins', minutes: 18 },
     ],
   },
   {
@@ -653,9 +651,8 @@ export const CONNECTIVITY_CATEGORIES: ConnectivityCategory[] = [
     label: 'Malls & Entertainment',
     items: [
       { name: 'Metro Junction Mall', distance: '5 Km', time: '12 Mins', minutes: 12 },
-      { name: 'Multiplexes', distance: '3 Km', time: '8 Mins', minutes: 8 },
-      { name: 'Khadakpada Market', distance: '2 Km', time: '5 Mins', minutes: 5 },
-      { name: 'Godrej Hills Retail Zone', distance: '4 Km', time: '10 Mins', minutes: 10 },
+      { name: 'Multiplexes', distance: '2 Km', time: '5 Mins', minutes: 5 },
+      { name: 'Khadakpada / Godrej Hill', distance: '2 Km', time: '5 Mins', minutes: 5 },
     ],
   },
   {
@@ -663,8 +660,8 @@ export const CONNECTIVITY_CATEGORIES: ConnectivityCategory[] = [
     label: 'Education & Healthcare',
     items: [
       { name: 'International Schools', distance: '2 Km', time: '5 Mins', minutes: 5 },
-      { name: 'Degree Colleges', distance: '5 Km', time: '12 Mins', minutes: 12 },
-      { name: 'Multi-Speciality Hospitals', distance: '3 Km', time: '8 Mins', minutes: 8 },
+      { name: 'Degree Colleges', distance: '2 Km', time: '5 Mins', minutes: 5 },
+      { name: 'Multi-Speciality Hospitals', distance: '2 Km', time: '5 Mins', minutes: 5 },
       { name: 'Diagnostic Centres', distance: '2 Km', time: '5 Mins', minutes: 5 },
     ],
   },
