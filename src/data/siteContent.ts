@@ -10,11 +10,8 @@ export const BRAND = {
   phoneTel: 'tel:+918369309759',
   reraNumber: 'PM1331012601760',
   reraPortalUrl: 'https://maharera.maharashtra.gov.in/',
-  partnerName: 'The Big Carpet',
-  partnerRep: 'Mr. Vinay Machha',
-  partnerRera: 'A51700021052',
-  partnerPhone: '+91 9156242628',
-  partnerEmail: 'vinaymachha@gmail.com',
+  partnerRera: 'A51700004753',
+  partnerPhone: '+91 9987594226',
   mapsUrl: 'https://maps.app.goo.gl/mPWYp8c4ycPGPvQv6',
   liveLocationUrl: 'https://maps.app.goo.gl/zBWZbgnv46kwWNGo6',
   mapsEmbedUrl:
@@ -811,7 +808,7 @@ export const LEGAL_DOCUMENTS = {
   disclaimer: {
     title: 'Disclaimer',
     paragraphs: [
-      'The information provided on this website is for general informational purposes only and is subject to change without notice. This is not the official website of the builder or developer or realty group and belongs to an authorised marketing partner Mr. Vinay Machha (The Big Carpet) with RERA registration #A51700021052. Contact +91 9156242628 or mail us on vinaymachha@gmail.com. While we strive to ensure the accuracy and reliability of the information presented, we make no representations or warranties of any kind, express or implied, about the completeness, accuracy, reliability, suitability, or availability with respect to the website or the information, products, services, or related graphics contained on the website for any purpose. Any reliance you place on such information is strictly at your own risk.',
+      'Disclaimer - Independent Marketing Partner Website | Not Official Tharwani Realty Website. MahaRERA: A51700004753 | +91 9987594226. The information provided on this website is for general informational purposes only and is subject to change without notice. While we strive to ensure the accuracy and reliability of the information presented, we make no representations or warranties of any kind, express or implied, about the completeness, accuracy, reliability, suitability, or availability with respect to the website or the information, products, services, or related graphics contained on the website for any purpose. Any reliance you place on such information is strictly at your own risk.',
       'The images, floor plans, and other visuals used on this website are for representational purposes only and may not accurately reflect the final product. The actual dimensions, design, and specifications of the properties may vary. All layouts, plans, dimensions, design, and other content are subject to statutory approvals and may change at the discretion of the developer.',
       'This website does not constitute an offer or contract, and the developers or agents are not liable for any direct or indirect loss or damages arising from the use of this information. It is advisable to consult with legal or other professional advisors before making any decision or entering into any contract related to the properties featured on this website.',
       'By accessing and using this website, you agree to the terms of this disclaimer and acknowledge that any decisions made based on the content of this website are your sole responsibility.',

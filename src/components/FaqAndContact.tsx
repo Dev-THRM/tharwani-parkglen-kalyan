@@ -503,6 +503,13 @@ export function FaqAndContact({ onEnquire, onOpenLegal, onNavigate }: FaqAndCont
               </a>
               <span className="text-[#ffffff]/25">|</span>
               <button
+                onClick={() => onOpenLegal('disclaimer')}
+                className="hover:text-[#d5ebdd] transition-colors cursor-pointer"
+              >
+                Disclaimer
+              </button>
+              <span className="text-[#ffffff]/25">|</span>
+              <button
                 onClick={() => onOpenLegal('privacy')}
                 className="hover:text-[#d5ebdd] transition-colors cursor-pointer"
               >
@@ -527,6 +534,20 @@ export function FaqAndContact({ onEnquire, onOpenLegal, onNavigate }: FaqAndCont
                 Admin
               </a>
             </div>
+          </div>
+
+          <div className="mt-7 text-center max-w-4xl mx-auto">
+            <p className="text-[11.5px] leading-[1.7] text-[#ffffff]/78">
+              <strong className="text-[#d5ebdd]">Disclaimer</strong> - Independent Marketing Partner
+              Website | Not Official Tharwani Realty Website. MahaRERA:{' '}
+              <strong className="text-[#d5ebdd]">{BRAND.partnerRera}</strong> |{' '}
+              <a
+                href={`tel:${BRAND.partnerPhone.replace(/\s+/g, '')}`}
+                className="text-[#d5ebdd] hover:underline font-semibold"
+              >
+                {BRAND.partnerPhone}
+              </a>
+            </p>
           </div>
         </div>
       </footer>
