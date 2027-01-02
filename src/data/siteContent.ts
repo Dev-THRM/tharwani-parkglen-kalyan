@@ -592,7 +592,7 @@ export const FLOOR_PLANS: FloorPlan[] = [
     config: '3 BHK Flat',
     group: '3 BHK',
     carpet: 'On Request',
-    price: '₹1 Cr 30 Lakhs*',
+    price: '₹1.30 Cr*',
     image: '/images/plans/3bhk-865.webp',
     badge: 'Grand Family Home',
     summary:
