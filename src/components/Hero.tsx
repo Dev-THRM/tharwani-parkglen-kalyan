@@ -35,6 +35,7 @@ interface HeroSlide {
   alt: string;
   label: string;
   timeOfDay: TimeOfDay;
+  objectPosition: string;
   isDark?: boolean;
 }
 
@@ -44,30 +45,35 @@ const HERO_SLIDES: HeroSlide[] = [
     alt: 'Tharwani Parkglen Kalyan West morning sunrise elevation',
     label: 'Morning Sunrise',
     timeOfDay: 'morning',
+    objectPosition: '50% 10%',
   },
   {
     src: '/images/project/real-elevation-2.jpg',
     alt: 'Tharwani Parkglen Kalyan West bright afternoon blue sky elevation',
     label: 'Afternoon Sky',
     timeOfDay: 'day',
+    objectPosition: '50% 0%',
   },
   {
     src: '/images/project/real-elevation-7.jpg',
     alt: 'Tharwani Parkglen Kalyan West daytime nature waterfront view',
     label: 'Daytime Waterfront',
     timeOfDay: 'day',
+    objectPosition: '50% 0%',
   },
   {
     src: '/images/project/real-elevation-1.jpg',
     alt: 'Tharwani Parkglen Kalyan West evening sunset elevation',
     label: 'Evening Sunset',
     timeOfDay: 'evening',
+    objectPosition: '50% 0%',
   },
   {
     src: '/images/project/real-elevation-8.jpg',
     alt: 'Tharwani Parkglen Kalyan West illuminated night aerial view',
     label: 'Night Aerial',
     timeOfDay: 'night',
+    objectPosition: '50% 38%',
     isDark: true,
   },
 ];
@@ -145,8 +151,8 @@ export function Hero({
     offset: ['start start', 'end start'],
   });
 
-  const bgY = useTransform(scrollYProgress, [0, 1], ['0%', '18%']);
-  const bgScale = useTransform(scrollYProgress, [0, 1], [1.02, 1.08]);
+  const bgY = useTransform(scrollYProgress, [0, 1], ['0%', '14%']);
+  const bgScale = useTransform(scrollYProgress, [0, 1], [1, 1.04]);
   const contentY = useTransform(scrollYProgress, [0, 1], ['0%', '22%']);
   const contentOpacity = useTransform(scrollYProgress, [0, 0.72], [1, 0]);
 
@@ -177,11 +183,12 @@ export function Hero({
             height={810}
             fetchPriority={slideIdx === 0 ? 'high' : 'auto'}
             decoding="async"
-            initial={{ opacity: 0, scale: 1.04 }}
+            initial={{ opacity: 0, scale: 1.01 }}
             animate={{ opacity: 1, scale: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.65, ease: EASE_LUXURY }}
-            className="absolute inset-0 w-full h-full object-cover object-center animate-kenburns"
+            style={{ objectPosition: activeSlide.objectPosition }}
+            className="absolute inset-0 w-full h-full object-cover"
           />
         </AnimatePresence>
 
