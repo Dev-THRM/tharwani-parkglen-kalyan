@@ -231,7 +231,7 @@ export function Navbar({ onEnquire, onNavigate, isNight = false }: NavbarProps) 
               >
                 <Phone className="w-3.5 h-3.5" />
               </span>
-              <span className="tabular-nums">9987594226</span>
+              <span className="tabular-nums">8369309759</span>
             </a>
 
             <MagneticWrap className="hidden sm:inline-block">

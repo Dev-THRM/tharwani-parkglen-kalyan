@@ -41,7 +41,7 @@ export function FaqAndContact({ onEnquire, onOpenLegal, onNavigate }: FaqAndCont
 
   const whatsappPrefill = useMemo(() => {
     const msg = `Hello! I'm ${name || 'interested'}. I would like to know more about Tharwani Parkglen Kalyan West.`;
-    return `https://wa.me/919987594226?text=${encodeURIComponent(msg)}`;
+    return `https://wa.me/918369309759?text=${encodeURIComponent(msg)}`;
   }, [name]);
 
   const handleSubmit = async (e: React.FormEvent) => {
