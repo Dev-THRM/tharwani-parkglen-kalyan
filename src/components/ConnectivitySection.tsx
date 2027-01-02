@@ -105,7 +105,6 @@ export function ConnectivitySection({ onEnquire }: ConnectivitySectionProps) {
                               )}
                             </div>
                             <div className="pl-5.5 sm:pl-0 text-[11.5px] sm:text-[12.5px] text-[#4e5852] whitespace-nowrap font-medium shrink-0">
-                              {item.distance} <span className="mx-1 text-[#327a4d]">|</span>{' '}
                               <span className="text-[#2f6f46] font-bold">{item.time}</span>
                             </div>
                           </div>

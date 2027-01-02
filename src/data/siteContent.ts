@@ -628,7 +628,7 @@ export const LAYOUT_HIGHLIGHTS = [
 export interface ConnectivityCategory {
   id: string;
   label: string;
-  items: { name: string; distance: string; time: string; minutes: number; href?: string }[];
+  items: { name: string; distance?: string; time: string; minutes: number; href?: string }[];
 }
 
 export const CONNECTIVITY_CATEGORIES: ConnectivityCategory[] = [
@@ -636,11 +636,10 @@ export const CONNECTIVITY_CATEGORIES: ConnectivityCategory[] = [
     id: 'rail-metro',
     label: 'Rail & Metro',
     items: [
-      { name: 'Kalyan Junction', distance: '4 Km', time: '10 Mins', minutes: 10 },
+      { name: 'Kalyan Junction', time: '10 Mins', minutes: 10 },
       {
         name: 'Metro Line 5 (Proposed)',
-        distance: '2 Km',
-        time: '5 Mins',
+        time: 'Within 5 Mins',
         minutes: 5,
         href: BRAND.metroLine5Url,
       },
@@ -650,29 +649,29 @@ export const CONNECTIVITY_CATEGORIES: ConnectivityCategory[] = [
     id: 'malls',
     label: 'Malls & Entertainment',
     items: [
-      { name: 'Metro Junction Mall', distance: '5 Km', time: '12 Mins', minutes: 12 },
-      { name: 'Multiplexes', distance: '2 Km', time: '5 Mins', minutes: 5 },
-      { name: 'Khadakpada / Godrej Hill', distance: '2 Km', time: '5 Mins', minutes: 5 },
+      { name: 'Metro Junction Mall', time: '12 Mins', minutes: 12 },
+      { name: 'Multiplexes', time: 'Within 5 Mins', minutes: 5 },
+      { name: 'Khadakpada / Godrej Hill', time: 'Within 5 Mins', minutes: 5 },
     ],
   },
   {
     id: 'education-health',
     label: 'Education & Healthcare',
     items: [
-      { name: 'International Schools', distance: '2 Km', time: '5 Mins', minutes: 5 },
-      { name: 'Degree Colleges', distance: '2 Km', time: '5 Mins', minutes: 5 },
-      { name: 'Multi-Speciality Hospitals', distance: '2 Km', time: '5 Mins', minutes: 5 },
-      { name: 'Diagnostic Centres', distance: '2 Km', time: '5 Mins', minutes: 5 },
+      { name: 'International Schools', time: 'Within 5 Mins', minutes: 5 },
+      { name: 'Degree Colleges', time: 'Within 5 Mins', minutes: 5 },
+      { name: 'Multi-Speciality Hospitals', time: 'Within 5 Mins', minutes: 5 },
+      { name: 'Diagnostic Centres', time: 'Within 5 Mins', minutes: 5 },
     ],
   },
   {
     id: 'airport-highway',
     label: 'Airport, Highway & Business',
     items: [
-      { name: 'Navi Mumbai Airport', distance: '38 Km', time: '45 Mins*', minutes: 45 },
-      { name: 'Thane Business District', distance: '22 Km', time: '30 Mins', minutes: 30 },
-      { name: 'Mumbai-Nashik Highway', distance: '4 Km', time: '10 Mins', minutes: 10 },
-      { name: 'Commercial Markets', distance: '2 Km', time: '5 Mins', minutes: 5 },
+      { name: 'Navi Mumbai Airport', time: '45 Mins*', minutes: 45 },
+      { name: 'Thane Business District', time: '30 Mins', minutes: 30 },
+      { name: 'Mumbai-Nashik Highway', time: '10 Mins', minutes: 10 },
+      { name: 'Commercial Markets', time: 'Within 5 Mins', minutes: 5 },
     ],
   },
 ];
