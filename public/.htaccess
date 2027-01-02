@@ -2,6 +2,9 @@
   RewriteEngine On
   RewriteBase /
 
+  # Block direct web access to private mail config
+  RewriteRule ^mail-config\.php$ - [F,L]
+
   # Force HTTPS
   RewriteCond %{HTTPS} off
   RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
