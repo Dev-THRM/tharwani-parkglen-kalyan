@@ -501,16 +501,33 @@ export function FaqAndContact({ onEnquire, onOpenLegal, onNavigate }: FaqAndCont
             </div>
           </div>
 
-          <div className="mt-7 text-center max-w-4xl mx-auto">
-            <p className="text-[11.5px] leading-[1.7] text-[#ffffff]/78">
-              <strong className="text-[#d5ebdd]">Disclaimer</strong> - Independent Marketing Partner
-              Website | Not Official Tharwani Realty Website. MahaRERA:{' '}
+          <div className="mt-7 text-center max-w-5xl mx-auto">
+            <p className="text-[11.5px] leading-[1.75] text-[#ffffff]/78">
+              <strong className="text-[#d5ebdd]">Disclaimer:</strong> Independent Marketing Partner:{' '}
+              <strong className="text-[#d5ebdd]">{BRAND.partnerName}</strong> | {BRAND.partnerRep} |
+              Not Official Tharwani Realty Website | MahaRERA:{' '}
               <strong className="text-[#d5ebdd]">{BRAND.partnerRera}</strong> |{' '}
               <a
                 href={`tel:${BRAND.partnerPhone.replace(/\s+/g, '')}`}
                 className="text-[#d5ebdd] hover:underline font-semibold"
               >
                 {BRAND.partnerPhone}
+              </a>{' '}
+              |{' '}
+              <a
+                href={`mailto:${BRAND.partnerEmail}`}
+                className="text-[#d5ebdd] hover:underline font-semibold"
+              >
+                {BRAND.partnerEmail}
+              </a>{' '}
+              |{' '}
+              <a
+                href={BRAND.partnerWebsite}
+                target="_blank"
+                rel="noreferrer"
+                className="text-[#d5ebdd] hover:underline font-semibold"
+              >
+                www.proptycoon.com
               </a>
             </p>
           </div>
