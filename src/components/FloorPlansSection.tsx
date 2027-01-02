@@ -28,7 +28,7 @@ export function FloorPlansSection({ onEnquire }: FloorPlansSectionProps) {
           eyebrow="Residences"
           title="Floor Plans &"
           italicAccent="Layouts"
-          subtitle="Tharwani Parkglen offers thoughtfully planned 1, 2 and 3 BHK villa flats in Kalyan West designed for efficient space utilization, cross-ventilation, and comfortable family living. Exact unit dimensions are shared on request."
+          subtitle="Tharwani Parkglen offers thoughtfully planned 1, 2 and 3 BHK flats in Kalyan West designed for efficient space utilization, cross-ventilation, and comfortable family living. Exact unit dimensions are shared on request."
         />
 
         {/* Interactive Config Selector (3 Clean Configurations Side-by-Side on Mobile) */}
@@ -207,7 +207,7 @@ export function FloorPlansSection({ onEnquire }: FloorPlansSectionProps) {
           </div>
         </Reveal>
 
-        {/* Editorial Villa Interior Showcase + Layout Highlights */}
+        {/* Editorial Flat Interior Showcase + Layout Highlights */}
         <div className="mt-20 grid lg:grid-cols-12 gap-10 lg:gap-12 items-center">
           <div className="lg:col-span-6">
             <ParallaxImage

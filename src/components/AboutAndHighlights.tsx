@@ -19,8 +19,8 @@ import {
 } from './MotionPrimitives';
 
 const MARQUEE_WORDS = [
-  '5.19 Acres Royal Green Estate',
-  '1, 2 & 3 BHK Villa Homes',
+  '5.25 Acres Royal Green Estate',
+  '1, 2 & 3 BHK Flats',
   'Tower A Fern · B Flora · C Willow · D Fauna',
   '35+ Legend Lifestyle Amenities',
   'Near Khadakpada, Kalyan West',

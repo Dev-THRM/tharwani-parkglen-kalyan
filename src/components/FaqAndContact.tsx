@@ -503,13 +503,6 @@ export function FaqAndContact({ onEnquire, onOpenLegal, onNavigate }: FaqAndCont
               </a>
               <span className="text-[#ffffff]/25">|</span>
               <button
-                onClick={() => onOpenLegal('disclaimer')}
-                className="hover:text-[#d5ebdd] transition-colors cursor-pointer"
-              >
-                Disclaimer
-              </button>
-              <span className="text-[#ffffff]/25">|</span>
-              <button
                 onClick={() => onOpenLegal('privacy')}
                 className="hover:text-[#d5ebdd] transition-colors cursor-pointer"
               >
@@ -534,26 +527,6 @@ export function FaqAndContact({ onEnquire, onOpenLegal, onNavigate }: FaqAndCont
                 Admin
               </a>
             </div>
-          </div>
-
-          <div className="mt-7 text-center max-w-4xl mx-auto space-y-2">
-            <p className="text-[11.5px] leading-[1.7] text-[#ffffff]/72">
-              <strong className="text-[#d5ebdd]">DISCLAIMER:</strong> {BRAND.partnerName} having
-              RERA <strong>{BRAND.partnerRera}</strong> is a marketing/channel partner of{' '}
-              {BRAND.developerAlt}. This is an independently managed marketing platform and is not
-              the official website or social media platform of {BRAND.name}. Authorised partner:{' '}
-              {BRAND.partnerRep} ({BRAND.partnerPhone} · {BRAND.partnerEmail}). For official
-              information, please refer to {BRAND.developerAlt}’s verified platforms and{' '}
-              <a
-                href={BRAND.reraPortalUrl}
-                target="_blank"
-                rel="noreferrer"
-                className="text-[#d5ebdd] underline"
-              >
-                maharera.maharashtra.gov.in
-              </a>{' '}
-              (Project RERA: {BRAND.reraNumber}).
-            </p>
           </div>
         </div>
       </footer>

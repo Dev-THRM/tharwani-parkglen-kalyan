@@ -17,7 +17,7 @@ export interface BlogPost {
 }
 
 export const BLOG_INTRO =
-  'Explore informative blogs and articles on Tharwani Parkglen Kalyan, covering project updates, residential trends, location benefits, connectivity advantages, and investment insights for choosing a premium 1, 2 & 3 BHK Villa home in Kalyan West.';
+  'Explore informative blogs and articles on Tharwani Parkglen Kalyan, covering project updates, residential trends, location benefits, connectivity advantages, and investment insights for choosing a premium 1, 2 & 3 BHK flat in Kalyan West.';
 
 export const BLOG_POSTS: BlogPost[] = [
   {
@@ -113,7 +113,7 @@ export const BLOG_POSTS: BlogPost[] = [
     readTime: '5 min read',
     image: '/images/project/real-twilight-plaza.jpg',
     excerpt:
-      'A practical breakdown comparing 2 BHK and 3 BHK villa homes across family needs, flexibility, maintenance, and long-term living comfort in Kalyan West.',
+      'A practical breakdown comparing 2 BHK and 3 BHK flats across family needs, flexibility, maintenance, and long-term living comfort in Kalyan West.',
     sections: [
       {
         paragraphs: [

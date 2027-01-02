@@ -1,7 +1,7 @@
 export const BRAND = {
   name: 'Tharwani Parkglen',
   fullTitle: 'Tharwani Parkglen Kalyan West',
-  tagline: 'Supreme Class 1, 2 & 3 BHK Villa Homes',
+  tagline: 'Supreme Class 1, 2 & 3 BHK Flats',
   developer: 'Tharwani Realtors',
   developerAlt: 'Tharwani Realty',
   locationShort: 'Near Khadakpada, Kalyan West',
@@ -40,14 +40,14 @@ export const NAV_LINKS = [
 ];
 
 export const HERO_STATS = [
-  { value: 5.19, decimals: 2, suffix: ' Acres', label: 'Lush Land Parcel' },
+  { value: 5.25, decimals: 2, suffix: ' Acres', label: 'Lush Land Parcel' },
   { value: 425, decimals: 0, suffix: '', label: 'Total Units' },
   { value: 35, decimals: 0, suffix: '+', label: 'Curated Amenities' },
   { value: 4, decimals: 0, suffix: '', label: 'Luxury Towers', noComma: true },
 ];
 
 export const OVERVIEW_PARAGRAPHS = [
-  'Tharwani Parkglen Kalyan is an upcoming premium residential project by Tharwani Realty, offering thoughtfully designed 1, 2 & 3 BHK villa apartments in Khadakpada, Kalyan West. It is crafted to deliver modern urban living with comfort, convenience, and long-term value. The development features well-planned residences designed to support contemporary lifestyles, with a focus on functional spaces, everyday convenience, and a comfortable living environment.',
+  'Tharwani Parkglen Kalyan is an upcoming premium residential project by Tharwani Realty, offering thoughtfully designed 1, 2 & 3 BHK flats in Khadakpada, Kalyan West. It is crafted to deliver modern urban living with comfort, convenience, and long-term value. The development features well-planned residences designed to support contemporary lifestyles, with a focus on functional spaces, everyday convenience, and a comfortable living environment.',
   'Parkglen Kalyan is strategically located in one of the fastest-growing residential corridors of Kalyan West, offering excellent connectivity, lifestyle infrastructure, and promising long-term growth opportunities. Also known as Tharwani Parkglen, the project benefits from its well-connected location in a rapidly developing residential destination.',
   'Currently under construction, Parkglen Kalyan West offers future-ready homes for end-users and investors seeking a well-planned residential option in Kalyan. The project\'s location also benefits from proximity to developing residential areas such as Kolivali, further strengthening its appeal among homebuyers seeking a well-connected address in Kalyan West.',
 ];
@@ -81,11 +81,11 @@ export const PROJECT_HIGHLIGHTS: HighlightItem[] = [
   { label: 'Launch Date', value: 'September 2026', icon: 'calendar' },
   { label: 'Current Status', value: 'Under Construction', icon: 'activity' },
   { label: 'Possession', value: 'June 2031', icon: 'key' },
-  { label: 'Typology', value: '1, 2 & 3 BHK Villas', icon: 'home' },
+  { label: 'Typology', value: '1, 2 & 3 BHK Flats', icon: 'home' },
   { label: 'Towers', value: '9 (Phase Layout: A–D)', icon: 'layers' },
   { label: 'Floors', value: 'Up to 45 Storeys*', icon: 'arrowUp' },
   { label: 'Total Units', value: '425', icon: 'grid' },
-  { label: 'Land Parcel', value: '5.19 Acres', icon: 'trees' },
+  { label: 'Land Parcel', value: '5.25 Acres', icon: 'trees' },
 ];
 
 export interface Hotspot {
@@ -566,19 +566,19 @@ export interface FloorPlan {
 
 export const FLOOR_PLANS: FloorPlan[] = [
   {
-    id: '1bhk-villa',
-    config: '1 BHK Villa',
+    id: '1bhk-flat',
+    config: '1 BHK Flat',
     group: '1 BHK',
     carpet: 'On Request',
     price: '₹41.99 Lakhs*',
     image: '/images/project/real-plan-1bhk.jpg',
     badge: 'Smart Residence',
     summary:
-      'Thoughtfully planned one-bedroom villa home maximizing natural ventilation, daylight, and smart functional space for modern urban living.',
+      'Thoughtfully planned one-bedroom flat maximizing natural ventilation, daylight, and smart functional space for modern urban living.',
   },
   {
-    id: '2bhk-villa',
-    config: '2 BHK Villa',
+    id: '2bhk-flat',
+    config: '2 BHK Flat',
     group: '2 BHK',
     carpet: 'On Request',
     price: '₹62.99 Lakhs*',
@@ -588,8 +588,8 @@ export const FLOOR_PLANS: FloorPlan[] = [
       'Well-proportioned two-bedroom sanctuary with distinct living-dining zones, airy layout, minimal corridor waste, and enhanced family privacy.',
   },
   {
-    id: '3bhk-villa',
-    config: '3 BHK Villa',
+    id: '3bhk-flat',
+    config: '3 BHK Flat',
     group: '3 BHK',
     carpet: 'On Request',
     price: '₹1 Cr 2.99 Lakhs*',
@@ -715,7 +715,7 @@ export const WHY_CHOOSE_POINTS = [
   },
   {
     num: '04',
-    title: 'Spacious 1, 2 & 3 BHK Villa Homes',
+    title: 'Spacious 1, 2 & 3 BHK Flats',
     desc: 'Efficiently designed apartments offering comfortable living spaces, practical layouts, and enhanced residential functionality.',
   },
   {
@@ -746,7 +746,7 @@ export const GALLERY_ITEMS = [
   },
   {
     id: 'gal-4',
-    title: 'Villa Living & Sundeck Vista',
+    title: 'Modern Living & Sundeck Vista',
     category: 'Interiors',
     src: '/images/project/real-podium-temple.jpg',
   },
@@ -783,7 +783,7 @@ export const FAQ_ITEMS = [
   },
   {
     q: 'What configurations are available at this residential project?',
-    a: 'The development gives 1, 2 and 3 BHK villa residences designed for modern families.',
+    a: 'The development offers 1, 2 and 3 BHK flats designed for modern families.',
   },
   {
     q: 'Is the project well-connected?',
