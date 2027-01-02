@@ -185,20 +185,20 @@ export function Hero({
           />
         </AnimatePresence>
 
-        {/* Subtle whisper-light left mist — full building color & sky shine through while letter halo keeps text razor-sharp */}
+        {/* Light feathered left mist on desktop/Mac + soft full-width mobile wash so text stays sharp at every width */}
         <div
           style={{
             background: isNight
-              ? 'linear-gradient(90deg, rgba(13,30,20,0.48) 0%, rgba(13,30,20,0.26) 26%, rgba(13,30,20,0.08) 46%, rgba(13,30,20,0) 60%)'
-              : 'linear-gradient(90deg, rgba(248,250,247,0.34) 0%, rgba(248,250,247,0.20) 24%, rgba(248,250,247,0.06) 42%, rgba(248,250,247,0) 56%)',
+              ? 'linear-gradient(90deg, rgba(13,30,20,0.72) 0%, rgba(13,30,20,0.44) 28%, rgba(13,30,20,0.14) 48%, rgba(13,30,20,0) 64%)'
+              : 'linear-gradient(90deg, rgba(248,250,247,0.68) 0%, rgba(248,250,247,0.48) 24%, rgba(248,250,247,0.18) 42%, rgba(248,250,247,0) 58%)',
           }}
           className="hidden sm:block pointer-events-none absolute inset-0 transition-opacity duration-700"
         />
         <div
           className={`sm:hidden pointer-events-none absolute inset-0 transition-colors duration-700 ${
             isNight
-              ? 'bg-gradient-to-b from-[#0d1e14]/32 via-[#0d1e14]/24 to-[#0d1e14]/38'
-              : 'bg-gradient-to-b from-[#f8faf7]/24 via-[#f8faf7]/16 to-transparent'
+              ? 'bg-gradient-to-b from-[#0d1e14]/45 via-[#0d1e14]/40 to-[#0d1e14]/55'
+              : 'bg-gradient-to-b from-[#f8faf7]/45 via-[#f8faf7]/40 to-[#f8faf7]/25'
           }`}
         />
       </motion.div>
